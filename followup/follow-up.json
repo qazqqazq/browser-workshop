@@ -1,0 +1,149 @@
+{
+  "name": "Follow-up • preflight demo",
+  "nodes": [
+    {
+      "name": "Manual start",
+      "id": "ff70c182-028a-4f52-ab1a-e8dd8a2dfcf0",
+      "position": [
+        -510,
+        20
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Synthetic timers",
+      "id": "ff70c182-028a-4f52-ab1a-e8dd8a2dfcf1",
+      "position": [
+        -285,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function samples() {\n  const qt=(n,changes={})=>({org:'North',branch:'B1',quote:'Q'+n,step:1,version:2,\n    permission:true,status:'open',fresh:true,claim:'none',...changes});\n  return [\n    {event:'T01',row:qt(41)}, {event:'T02',row:qt(42)},\n    {event:'T03',row:qt(43,{status:'accepted'})},\n    {event:'T04',row:qt(44,{permission:false})},\n    {event:'T05',row:qt(45,{fresh:false})},\n    {event:'T06',row:qt(46,{claim:'unknown'})},\n    {event:'T01',row:qt(41)}\n  ];\n}\nfunction timeline(){\n  const timers=samples(),initial=timers.slice(0,6).map(t=>t.row);\n  const edits=initial.map((row,i)=>i===0?{...row,status:'replied',version:3}:i===1?{...row,status:'booked',version:3}:row);\n  return {timers,initial,edits};\n}\nreturn [{json:timeline()}];"
+      }
+    },
+    {
+      "name": "Preview queue",
+      "id": "ff70c182-028a-4f52-ab1a-e8dd8a2dfcf2",
+      "position": [
+        -60,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function check(timers,latest,prior=[]) {\n  const allowed=['org','branch','quote','step','version','permission','status','fresh','claim'];\n  const id=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(s);\n  const number=n=>Number.isSafeInteger(n)&&n>0;\n  const makeKey=r=>r&&id(r.org)&&id(r.branch)&&id(r.quote)&&number(r.step)?\n    JSON.stringify([r.org,r.branch,r.quote,r.step]):null;\n  const queues=new Map(), repeats=new Set(), events=new Map(), conflicts=new Set();\n  const previouslyStopped=new Set(), unsettled=new Set();\n  for(const row of prior){\n    if(row?.permission!==true||['replied','booked','accepted','closed'].includes(row?.status)||row?.claim==='complete')previouslyStopped.add(makeKey(row));\n    if(row?.claim!=='none')unsettled.add(makeKey(row));\n  }\n  for(const t of timers) {\n    const event=t?.event, key=makeKey(t?.row);\n    if(!id(event))continue;\n    if(events.has(event)&&events.get(event)!==key)conflicts.add(event);\n    events.set(event,key);\n  }\n  for(const t of timers) {\n    if(conflicts.has(t?.event))conflicts.add(makeKey(t?.row));\n  }\n  for(const row of [...prior,...latest]) {\n    const key=makeKey(row);\n    if(!key)continue;\n    const slot=queues.get(key)||{seen:null,invalid:false,contradiction:false,current:false};\n    if(!number(row.version))slot.invalid=true;\n    else if(!slot.seen||slot.seen.version<row.version) {\n      slot.seen=row;slot.contradiction=false;\n    } else if(slot.seen.version===row.version&&allowed.some(field=>slot.seen[field]!==row[field]))slot.contradiction=true;\n    queues.set(key,slot);\n  }\n  for(const row of latest) {\n    const slot=queues.get(makeKey(row));\n    if(slot?.seen&&slot.seen.version===row.version)slot.current=true;\n  }\n  return timers.map((t,i)=>{\n    const event=t?.event, key=makeKey(t?.row), bag=queues.get(key), row=bag?.seen;\n    function answer(route,reason){\n      return {timer:i+1,quote:key?t.row.quote:null,event:id(event)?event:null,\n        revision:number(row?.version)?row.version:null,route,reason};\n    }\n    if(!key||!id(event))return answer('review','bad_timer');\n    if(conflicts.has(key))return answer('review','event_conflict');\n    if(repeats.has(key))return answer('ignore','same_step');\n    repeats.add(key);\n    if(!row||!bag.current||bag.invalid||bag.contradiction)return answer('review','no_current_record');\n    if(row.permission!==true)return answer('stop','no_permission');\n    if(['replied','booked','accepted','closed'].includes(row.status))return answer('stop',row.status);\n    if(row.status!=='open'||row.fresh!==true)return answer('review','refresh_needed');\n    if(row.claim==='complete')return answer('stop','done');\n    if(previouslyStopped.has(key))return answer('stop','earlier_stop');\n    if(row.claim!=='none'||unsettled.has(key))return answer('review','uncertain_attempt');\n    return answer('draft','unanswered');\n  });\n}\nconst {timers,initial,edits}=$input.first().json;return [{json:{timers,initial,edits,before:check(timers,initial)}}];"
+      }
+    },
+    {
+      "name": "Read updated records",
+      "id": "ff70c182-028a-4f52-ab1a-e8dd8a2dfcf3",
+      "position": [
+        165,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const {timers,initial,edits,before}=$input.first().json;return [{json:{timers,initial,current:edits,before}}];"
+      }
+    },
+    {
+      "name": "Check before release",
+      "id": "ff70c182-028a-4f52-ab1a-e8dd8a2dfcf4",
+      "position": [
+        390,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function check(timers,latest,prior=[]) {\n  const allowed=['org','branch','quote','step','version','permission','status','fresh','claim'];\n  const id=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(s);\n  const number=n=>Number.isSafeInteger(n)&&n>0;\n  const makeKey=r=>r&&id(r.org)&&id(r.branch)&&id(r.quote)&&number(r.step)?\n    JSON.stringify([r.org,r.branch,r.quote,r.step]):null;\n  const queues=new Map(), repeats=new Set(), events=new Map(), conflicts=new Set();\n  const previouslyStopped=new Set(), unsettled=new Set();\n  for(const row of prior){\n    if(row?.permission!==true||['replied','booked','accepted','closed'].includes(row?.status)||row?.claim==='complete')previouslyStopped.add(makeKey(row));\n    if(row?.claim!=='none')unsettled.add(makeKey(row));\n  }\n  for(const t of timers) {\n    const event=t?.event, key=makeKey(t?.row);\n    if(!id(event))continue;\n    if(events.has(event)&&events.get(event)!==key)conflicts.add(event);\n    events.set(event,key);\n  }\n  for(const t of timers) {\n    if(conflicts.has(t?.event))conflicts.add(makeKey(t?.row));\n  }\n  for(const row of [...prior,...latest]) {\n    const key=makeKey(row);\n    if(!key)continue;\n    const slot=queues.get(key)||{seen:null,invalid:false,contradiction:false,current:false};\n    if(!number(row.version))slot.invalid=true;\n    else if(!slot.seen||slot.seen.version<row.version) {\n      slot.seen=row;slot.contradiction=false;\n    } else if(slot.seen.version===row.version&&allowed.some(field=>slot.seen[field]!==row[field]))slot.contradiction=true;\n    queues.set(key,slot);\n  }\n  for(const row of latest) {\n    const slot=queues.get(makeKey(row));\n    if(slot?.seen&&slot.seen.version===row.version)slot.current=true;\n  }\n  return timers.map((t,i)=>{\n    const event=t?.event, key=makeKey(t?.row), bag=queues.get(key), row=bag?.seen;\n    function answer(route,reason){\n      return {timer:i+1,quote:key?t.row.quote:null,event:id(event)?event:null,\n        revision:number(row?.version)?row.version:null,route,reason};\n    }\n    if(!key||!id(event))return answer('review','bad_timer');\n    if(conflicts.has(key))return answer('review','event_conflict');\n    if(repeats.has(key))return answer('ignore','same_step');\n    repeats.add(key);\n    if(!row||!bag.current||bag.invalid||bag.contradiction)return answer('review','no_current_record');\n    if(row.permission!==true)return answer('stop','no_permission');\n    if(['replied','booked','accepted','closed'].includes(row.status))return answer('stop',row.status);\n    if(row.status!=='open'||row.fresh!==true)return answer('review','refresh_needed');\n    if(row.claim==='complete')return answer('stop','done');\n    if(previouslyStopped.has(key))return answer('stop','earlier_stop');\n    if(row.claim!=='none'||unsettled.has(key))return answer('review','uncertain_attempt');\n    return answer('draft','unanswered');\n  });\n}\nconst {timers,initial,current,before}=$input.first().json;return [{json:{before,after:check(timers,current,initial)}}];"
+      }
+    },
+    {
+      "name": "Compare decisions",
+      "id": "ff70c182-028a-4f52-ab1a-e8dd8a2dfcf5",
+      "position": [
+        615,
+        20
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const {before,after}=$input.first().json;const count=a=>a.filter(r=>r.route===\"draft\").length;return [{json:{draftsBefore:count(before),draftsAfter:count(after),before,after}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Synthetic timers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic timers": {
+      "main": [
+        [
+          {
+            "node": "Preview queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview queue": {
+      "main": [
+        [
+          {
+            "node": "Read updated records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read updated records": {
+      "main": [
+        [
+          {
+            "node": "Check before release",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check before release": {
+      "main": [
+        [
+          {
+            "node": "Compare decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote follow-up · A second check before sending</title>
+<meta name="description" content="Try a second check for late replies, bookings and duplicate timers. Includes a synthetic, offline n8n example.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f8;color:#182844;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(1150px,93%);margin:23px auto 42px}nav,section,.head,footer,.navlinks,.summary,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{font-size:15px;margin-bottom:26px;font-weight:580}.navlinks{gap:20px}a{color:#224c94;text-underline-offset:3px}a:hover{color:#032f6c}nav a{text-decoration:none}nav a:hover{text-decoration:underline}a:focus-visible,button:focus-visible{outline:3px solid #ca720e;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.2vw,52px);font-weight:655;letter-spacing:-.043em;line-height:1.04}.head{margin-bottom:20px}header p{margin-top:11px;color:#516179;font-size:17px}
+.tag{background:#e5e9f2;border-radius:20px;padding:7px 12px;color:#425675;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px}.tag svg{width:12px}
+h2{font-size:18px;font-weight:600;letter-spacing:-.01em}section{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:stretch;gap:18px}
+.container{background:white;border:1px solid #dce1ea;border-radius:19px;overflow:hidden}aside{background:#142c52;border-radius:19px;color:white;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+aside h2{color:#bdd1ee;font-size:15px;font-weight:520;letter-spacing:.01em}.line{align-items:flex-end;justify-content:flex-start;gap:10px;margin-bottom:10px}.line small{color:#c6d6ee;font-size:16px;padding-bottom:4px}
+#count{font-size:64px;letter-spacing:-.04em;font-weight:610;line-height:1.07;font-variant-numeric:tabular-nums}#message{font-size:16px;color:#e0eafd}
+.actions{display:grid;gap:10px}button{border:0;font:inherit;cursor:pointer;font-weight:560;border-radius:11px;background:#dfeafa;color:#082a54;padding:13px 15px;display:flex;align-items:center;gap:11px;font-size:15px;text-align:left}button:hover:enabled{background:white}button:active:enabled{transform:translateY(1px)}button span{font-size:13px;font-weight:570;display:grid;place-items:center;border:1px solid #aebdd4;border-radius:50%;width:23px;height:23px;flex-shrink:0}button:disabled{background:#243d64;color:#c6d4e5;cursor:default}button:disabled span{border-color:#5b7294}button.done{background:#214862;color:#c2f5e1}button.done span{color:#a7f6d5;border-color:#629c9f}button#recheck:not(:disabled){background:#a7f6d5}button#recheck:hover:enabled{background:#c9ffe9}button#recheck:not(:disabled) span{border-color:#55be9d}button#reset{display:inline;padding:0 2px;color:#31578e;background:none;font-size:15px}
+.summary{padding:18px 22px 14px}.summary p{display:flex;align-items:center;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35;table-layout:fixed}td,th{text-align:left;padding:13px 12px;border-top:1px solid #e6e9ef;vertical-align:middle}th{font-size:13px;color:#556780;font-weight:570;background:#f7f9fc;padding-block:10px}
+td:first-child,th:first-child{padding-left:22px;width:13%}td:nth-child(2),th:nth-child(2){width:29%}td:nth-child(3),th:nth-child(3){width:18%}td:first-child{font-weight:565;font-variant-numeric:tabular-nums}
+td:nth-child(2){color:#344c6d}td:last-child{padding-right:17px;color:#3a506d}tr.changed{background:#f0f8ff}tr.changed td:nth-child(2){color:#0e529f;font-weight:600}
+.badge{font-size:14px;font-weight:575;display:inline-block;padding:4px 10px;border-radius:7px;background:#ecf0f7;color:#415774}.stop{background:#e0f6ee;color:#086147}.draft{background:#e1ecff;color:#1b52a7}.review{background:#fff0d3;color:#87500a}.wait{background:#efebff;color:#523d96}#result{color:#3a536f;font-size:15px;padding:14px 21px;border-top:1px solid #e0e7f2;background:#f5f8fe}
+footer{padding:19px 2px;font-size:14px;color:#506480;gap:12px;align-items:baseline}footer p{max-width:660px}footer div{display:flex;gap:18px;flex-wrap:wrap}footer a{font-weight:575}
+dialog{border:none;background:white;color:#1a3352;border-radius:17px;max-width:min(95vw,1100px);padding:16px;margin:auto}dialog::backdrop{background:#0d1d39c7}video{display:block;width:100%;max-height:73vh;border-radius:10px;background:#f3f4f8}dialog .summary{padding:0 3px 13px}dialog p{margin:12px 4px 3px;font-size:15px;color:#41546c}dialog button{padding:8px 12px}
+@media(max-width:990px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr minmax(395px,1.25fr);align-items:center;gap:15px;padding:17px}.actions{grid-template-columns:1fr 1fr}.actions button{height:100%;padding:10px;gap:7px;font-size:14px}.line{margin:3px 0 4px}#count{font-size:43px}#message{font-size:15px}header p{font-size:16px}.head{gap:12px}.tag{font-size:13px;padding:5px 10px}main{margin-top:17px}.navlinks{gap:12px}}
+@media(max-width:745px){aside{display:flex;align-items:stretch}nav{gap:10px;font-size:14px;margin-bottom:20px}.tag{display:none}.summary{padding:14px}.navlinks{gap:12px}.actions{gap:8px}.actions button{padding:10px 8px}#count{font-size:36px}.line{margin:1px 0}.line small{font-size:15px;padding-bottom:0}td,th{font-size:14px;padding:9px 7px}td:first-child,th:first-child{padding-left:12px}.badge{padding:3px 7px;font-size:13px}section{gap:12px}#message{font-size:14px}#result{padding:12px}aside{gap:10px}.summary h2{font-size:16px}footer div{gap:10px 15px}}
+@media(max-width:570px){table,tbody{display:block}tr{display:grid;grid-template-columns:42px 1fr auto;gap:4px;padding:11px 13px;border-top:1px solid #e1e6f0;align-items:center}td,td:first-child,td:last-child,td:nth-child(2),td:nth-child(3){display:block;width:auto;border:0;padding:0}td:last-child{grid-column:2/4;font-size:13px}thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}main{width:94%}dialog{padding:12px}.actions button{font-size:13px}.actions span{width:20px;height:20px}h1{font-size:34px}header p{font-size:15px;margin-top:8px}.head{margin-bottom:15px}button#reset{font-size:14px}}
+@media(max-width:365px){aside{padding:12px}.navlinks{font-size:13px}.actions button{gap:6px;padding:10px 7px}.actions span{font-size:11px;width:17px;height:17px}tr{grid-template-columns:39px 1fr auto}.summary{gap:7px}}
+</style></head>
+<body><main>
+<nav><a href="../">← All examples</a><div class="navlinks"><a id="openVideo" href="#watch">▶ Watch the demo</a><a href="follow-up.json" download>n8n workflow ↓</a></div></nav>
+<header class="head"><div><h1>Should this quote get a reminder?</h1>
+<p>Two reminders are due. See what happens when a customer replies or books at the last minute.</p></div>
+<span class="tag"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="#488471"/></svg>Synthetic data</span></header>
+<section>
+<aside><div aria-live="polite"><h2 id="phase">Before the first check</h2><div class="line"><strong id="count">7</strong><small id="metric">timer events</small></div>
+<p id="message">Run the queue to separate new drafts, stops, uncertain cases and duplicate events.</p></div>
+<div class="actions">
+<button id="run"><span>1</span>Run the queue</button>
+<button id="reply"><span>2</span>Q41 replies</button>
+<button id="book"><span>3</span>Q42 books</button>
+<button id="recheck"><span>4</span>Check again</button>
+</div></aside>
+<div class="container">
+<div class="summary"><h2 id="caption">Six quotes · Seven timers</h2><button id="reset">Reset ↺</button></div>
+<table aria-label="Quote reminders"><thead><tr><th>Quote</th><th>Latest record</th><th>Decision</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="result" aria-live="polite"></p>
+</div></section>
+<footer><p>AI-assisted local simulation. The same rules run in the sample n8n workflow. No real messages, phone calls or CRM connections.</p><div><a href="example-result.json" target="_blank" rel="noopener noreferrer">n8n run output ↗</a><a href="https://github.com/qazqqazq/browser-workshop/tree/main/followup" target="_blank" rel="noopener noreferrer">Source &amp; tests ↗</a></div></footer>
+<dialog id="player" aria-labelledby="videoTitle"><div class="summary"><h2 id="videoTitle">Quote follow-up · Screen recording</h2><button id="close">Close ×</button></div>
+<video id="video" playsinline controls muted preload="none" width="1280" title="Seven timer events and two late updates"></video>
+<p>Seven simulated timers produce two drafts. After a reply and a booking, a final check removes both drafts. No messages are sent. <a href="replay.mp4">Open video separately</a></p></dialog>
+</main><script src="decide.js"></script><script src="ui.js"></script></body></html>

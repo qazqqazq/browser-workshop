@@ -1,0 +1,125 @@
+{
+  "runtime": "n8n 2.50.18",
+  "mode": "cli",
+  "status": "success",
+  "output": {
+    "draftsBefore": 2,
+    "draftsAfter": 0,
+    "before": [
+      {
+        "timer": 1,
+        "quote": "Q41",
+        "event": "T01",
+        "revision": 2,
+        "route": "draft",
+        "reason": "unanswered"
+      },
+      {
+        "timer": 2,
+        "quote": "Q42",
+        "event": "T02",
+        "revision": 2,
+        "route": "draft",
+        "reason": "unanswered"
+      },
+      {
+        "timer": 3,
+        "quote": "Q43",
+        "event": "T03",
+        "revision": 2,
+        "route": "stop",
+        "reason": "accepted"
+      },
+      {
+        "timer": 4,
+        "quote": "Q44",
+        "event": "T04",
+        "revision": 2,
+        "route": "stop",
+        "reason": "no_permission"
+      },
+      {
+        "timer": 5,
+        "quote": "Q45",
+        "event": "T05",
+        "revision": 2,
+        "route": "review",
+        "reason": "refresh_needed"
+      },
+      {
+        "timer": 6,
+        "quote": "Q46",
+        "event": "T06",
+        "revision": 2,
+        "route": "review",
+        "reason": "uncertain_attempt"
+      },
+      {
+        "timer": 7,
+        "quote": "Q41",
+        "event": "T01",
+        "revision": 2,
+        "route": "ignore",
+        "reason": "same_step"
+      }
+    ],
+    "after": [
+      {
+        "timer": 1,
+        "quote": "Q41",
+        "event": "T01",
+        "revision": 3,
+        "route": "stop",
+        "reason": "replied"
+      },
+      {
+        "timer": 2,
+        "quote": "Q42",
+        "event": "T02",
+        "revision": 3,
+        "route": "stop",
+        "reason": "booked"
+      },
+      {
+        "timer": 3,
+        "quote": "Q43",
+        "event": "T03",
+        "revision": 2,
+        "route": "stop",
+        "reason": "accepted"
+      },
+      {
+        "timer": 4,
+        "quote": "Q44",
+        "event": "T04",
+        "revision": 2,
+        "route": "stop",
+        "reason": "no_permission"
+      },
+      {
+        "timer": 5,
+        "quote": "Q45",
+        "event": "T05",
+        "revision": 2,
+        "route": "review",
+        "reason": "refresh_needed"
+      },
+      {
+        "timer": 6,
+        "quote": "Q46",
+        "event": "T06",
+        "revision": 2,
+        "route": "review",
+        "reason": "uncertain_attempt"
+      },
+      {
+        "timer": 7,
+        "quote": "Q41",
+        "event": "T01",
+        "revision": 3,
+        "route": "ignore",
+        "reason": "same_step"
+      }
+    ]
+  }
+}

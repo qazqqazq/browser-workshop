@@ -9,6 +9,7 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Print order simulator](https://qazqqazq.github.io/browser-workshop/print/) demonstrates a single-item order with a local state machine. All events are simulated. Run the tests with `node --test print/routing.test.cjs` (Node.js 22+). A real integration needs authenticated notifications, a persistent per-item record and a reconciliation process.
 - [Quote intake](./intake/) — batch routing example with an offline n8n workflow, synthetic data and reproducible tests.
 - [Pricing examples](./estimates/) — five sample estimates in Russian, including special cases where the right answer is to ask the business for a rule. Run `node --test estimates/rules.test.cjs` to check the arithmetic.
+- [Quote follow-up](./followup/) — a screen recording, an interactive example and a tested offline n8n workflow showing why reminders need a last check.
 
 ## Checks to run
 
