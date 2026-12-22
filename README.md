@@ -12,6 +12,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Quote follow-up](./followup/) — a screen recording, an interactive example and a tested offline n8n workflow showing why reminders need a last check.
 - [Package checks](./packing/) — a Russian training exercise on repeated scans and duplicate labels.
 
+- [Print gallery](./editions/) — compare a layout with its implementation, search a small Russian catalog and preview an email from a selection.
+
 ## Checks to run
 
 1. Switch the fence length from 85 ft to metres and back. The input should return to 85. Set the value to zero and check that copying is disabled. Restore the example.

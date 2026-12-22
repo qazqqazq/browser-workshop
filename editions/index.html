@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поле · Тиражная графика</title>
+<meta name="description" content="Учебная галерея из шести графических работ с поиском, выбором и просмотром письма.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+<a class="top__brand" href="../" aria-label="Поле · Все примеры"><svg width="34" height="34" viewBox="-17 -17 34 34" fill="#4332af" aria-hidden="true">
+<ellipse rx="4" ry="17"/><ellipse rx="4" ry="17" transform="rotate(30)"/><ellipse rx="4" ry="17" transform="rotate(60)"/><ellipse rx="4" ry="17" transform="rotate(90)"/><ellipse rx="4" ry="17" transform="rotate(120)"/><ellipse rx="4" ry="17" transform="rotate(150)"/></svg>Поле</a>
+<span class="top__note">Учебная галерея</span>
+<button class="action top__action" aria-haspopup="dialog" type="button" id="open">Подборка · <span id="amount">0</span></button>
+</header>
+<main class="wrap">
+<div class="intro"><h1>Тиражная графика</h1>
+<p>Отметьте работы и посмотрите, как будет выглядеть письмо с вашей подборкой.</p></div>
+<div class="toolbar">
+<div class="options" role="group" aria-label="Категории">
+<button type="button" aria-pressed="true" class="options__item">Все</button>
+<button type="button" aria-pressed="false" class="options__item">Растения</button>
+<button type="button" aria-pressed="false" class="options__item">Геометрия</button>
+<button type="button" aria-pressed="false" class="options__item">Пейзажи</button>
+</div>
+<label class="search"><svg width="22" height="21" viewBox="0 0 22 21" stroke="#484453" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="7"/><path d="M14 13l6 6"/></svg>
+<input type="search" id="query" placeholder="Название работы" aria-label="Поиск работ" maxlength="86" autocomplete="off"></label>
+</div>
+<div class="sr" role="status" id="live"></div>
+<div class="gallery" id="art"></div>
+<div class="empty" id="empty" hidden><h2>Работ с таким названием нет</h2><p>Попробуйте другую тему или сбросьте поиск. Выбор сохранится.</p><button class="action" id="again" type="button">Сбросить фильтры</button></div>
+<noscript>Для поиска и просмотра подборки нужен JavaScript. <a href="layout.svg">Посмотреть макет</a>.</noscript>
+<section class="preview"><div><h2>Подборка для письма</h2><p id="picked">Можно отметить до шести работ. Письмо останется в браузере.</p></div><button id="review" class="action" type="button">Посмотреть письмо</button></section>
+</main>
+<footer class="wrap foot"><span>Вымышленная галерея. Сделано с помощью ИИ.</span>
+<a href="layout.svg" target="_blank" rel="noopener noreferrer">Исходный макет</a>
+<a href="example.html" target="_blank" rel="noopener noreferrer">Пример письма</a>
+<a href="https://github.com/qazqqazq/browser-workshop/tree/main/editions" target="_blank" rel="noopener noreferrer">Код и проверка</a></footer>
+<!-- All card text comes from the fixed local collection in catalog.js. -->
+<template id="card">
+<article class="card">
+<img class="card__art" src="art/flower.svg" alt="" width="600" height="450">
+<div class="card__info"><div><h2 class="card__name"></h2><p class="card__type"></p></div>
+<button class="card__pick" type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="card__add" d="M2 10h16M10 2v16"/><path class="card__check" d="m3 10 5 5L17 5"/></svg></button></div></article>
+</template>
+<!-- The selection and the sandboxed HTML preview share a native dialog. -->
+<dialog id="dialog" aria-labelledby="heading">
+<div class="dialog__top"><h2 id="heading">Подборка</h2><button class="link" type="button" id="close">Закрыть</button></div>
+<div id="inside" class="dialog__body"></div>
+<div class="dialog__tools">
+<button id="clear" class="link" type="button">Очистить выбор</button>
+<button id="switch" class="action" type="button">Посмотреть письмо</button></div>
+</dialog><script src="catalog.js"></script><script src="letter.js"></script><script src="view.js"></script>
+</body></html>
