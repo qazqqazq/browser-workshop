@@ -10,6 +10,7 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Quote intake](./intake/) — batch routing example with an offline n8n workflow, synthetic data and reproducible tests.
 - [Pricing examples](./estimates/) — five sample estimates in Russian, including special cases where the right answer is to ask the business for a rule. Run `node --test estimates/rules.test.cjs` to check the arithmetic.
 - [Quote follow-up](./followup/) — a screen recording, an interactive example and a tested offline n8n workflow showing why reminders need a last check.
+- [Package checks](./packing/) — a Russian training exercise on repeated scans and duplicate labels.
 
 ## Checks to run
 

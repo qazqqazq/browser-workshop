@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Один заказ, две коробки · Сверка на складе</title>
+<meta name="description" content="Учебный пример. Проверьте два места в одном заказе, отличите повтор сканирования от второй коробки с той же этикеткой.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242f2e;background:#f5f4ed;font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(1060px,93%);margin:23px auto 42px}nav,section,.head,footer,.read,.records,.controls,.choice,.cases{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav{font-size:15px;margin-bottom:35px;font-weight:560;color:#58635a}a{color:#145c52;text-underline-offset:3px}a:hover{color:#8f4615}a:focus-visible,button:focus-visible{outline:3px solid #006bb1;outline-offset:3px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.7vw,54px);font-weight:655;letter-spacing:-.043em;line-height:1.04}header p{margin:13px 0 23px;color:#51605b;font-size:17px;max-width:780px}
+section{display:grid;grid-template-columns:1fr 1.06fr;align-items:start;gap:18px;margin:17px 0}article,aside,.stats{background:white;border:1px solid #dfe0d7;border-radius:20px;overflow:hidden}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;background:#183c38;color:white;border:0;padding:20px 0}
+.stats>div{padding:0 24px;border-right:1px solid #ffffff36}.stats>div:last-child{border:0}.stats p{font-size:15px;color:#cee4d9}.stats b{font-size:34px;display:block;font-weight:610;line-height:1.25;font-variant-numeric:tabular-nums}.stats>div:last-child b{color:#daf095}
+h2{font-size:20px;font-weight:635;letter-spacing:-.025em}.head{padding:17px 20px}.head small{color:#687571;font-size:14px}
+button{font:inherit;cursor:pointer;background:white;color:#1c544e;border:1px solid #cad7cf;border-radius:10px;padding:9px 14px;font-size:15px;font-weight:560}
+button:hover:enabled{background:#e5f1ec;border-color:#789f93}button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}
+.cases{justify-content:flex-start;gap:9px;margin:16px 0}.cases>span{font-size:15px;color:#4b5a56;margin-right:5px}
+.controls{align-items:stretch;padding:0 19px 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.controls button{padding:17px 12px 12px;background:#f8f6f0;color:#32413f;border-color:#e6e2d7;display:grid;gap:7px;justify-items:center}
+.controls button:hover:enabled{background:#eef1e6;border-color:#94a785}.controls svg{height:92px;width:119px;max-width:100%}.controls span{font-size:14px;color:#5a685f;font-weight:480}
+.controls strong{font-weight:580}.read{padding:0 20px 17px;gap:9px}.plain{border:0;color:#4b645c;text-decoration:underline;text-underline-offset:3px;padding:5px 0}
+.note{padding:15px 20px;border-top:1px solid #e8dfce;background:#fff2d6;color:#633e13}.note h3{font-size:18px;font-weight:625;margin-bottom:4px}.note p{font-size:15px}.note.matched{background:#e7f6de;color:#204e28}.note.blocked{background:#fce5de;color:#832c15}.note.incomplete{background:#e7eeed;color:#294742}
+.choice{justify-content:flex-start;margin-top:12px;gap:8px}.choice button{border:1px solid #d8cbb1;padding:9px 10px;font-size:14px}.choice .same{background:#175345;color:white;border-color:#175345}.choice .same:hover{background:#103930}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.35}td,th{text-align:left;padding:13px 10px;border-top:1px solid #e3e5e0;vertical-align:middle}th{font-size:14px;color:#64706c;font-weight:540;background:#f8f9f7;padding-block:10px}td:first-child,th:first-child{width:54px;padding-left:20px;font-variant-numeric:tabular-nums}td:last-child,th:last-child{padding-right:17px}
+.paper{padding:16px 20px;border-top:1px solid #dfe4df}.paper h3{font-size:16px;font-weight:610;margin-bottom:6px}.paper p{font-size:15px;color:#485752;margin:0 0 7px}.paper p:last-child{margin:0}.paper a{font-size:14px}
+#log{max-height:302px;overflow:auto}#log thead{position:sticky;top:0}.warn{color:#8c4310;background:#fffaf0}footer{color:#53635f;align-items:baseline;font-size:14px;gap:11px 20px}footer p{max-width:767px}
+[hidden]{display:none!important}@media(max-width:950px){.head{padding:14px}.controls{gap:9px;padding:0 13px 12px}.controls button{padding:13px 7px}.note,.paper{padding:14px}.read{padding:0 14px 14px}.stats>div{padding:0 14px}table{font-size:14px}td,th{padding:11px 7px}td:first-child,th:first-child{width:38px;padding-left:14px}.stats p{font-size:14px}.choice button{font-size:14px}}
+@media(max-width:800px){nav{margin-bottom:24px}section{grid-template-columns:1fr}#log{max-height:290px}.stats p{font-size:13px}.stats b{font-size:29px}h1{font-size:36px}.cases button{font-size:14px;padding:8px 11px}.cases>span{width:100%}.cases{gap:6px}header p{font-size:16px}.controls svg{height:79px}.controls button{font-size:15px}.head h2{font-size:18px}.stats{padding:16px 0}}
+@media(max-width:495px){.stats>div{padding:0 9px}.stats p{font-size:12px}.stats b{font-size:25px}main{margin:16px auto 33px}nav{gap:8px;font-size:13px}header p{font-size:15px}h1{font-size:33px}.controls button,.read button{font-size:14px}.controls span{font-size:13px}.cases button{padding:7px 9px}.stats{border-radius:14px}td,th{font-size:13px;padding:10px 6px}.head{gap:8px}.head small{font-size:13px}}
+@media(max-width:375px){.controls button,.read button{font-size:13px}.controls button{padding-inline:3px}.cases button{font-size:13px;padding:7px 8px}nav{gap:4px}.head h2{font-size:17px}.stats b{font-size:23px}th,td{font-size:12px;padding:9px 4px}td:first-child,th:first-child{padding-left:9px;width:24px}td:last-child,th:last-child{padding-right:10px}}
+</style></head>
+<body><main><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="parcel" viewBox="0 0 123 102">
+<ellipse cx="62" cy="90" rx="56" ry="9" fill="#e4e0d3"/><path d="M11 28 59 5l52 18-47 26z" fill="#f3c488"/><path d="M11 28l53 21v49L11 75z" fill="#d29558"/><path d="M64 49l47-26v50L64 98z" fill="#ad703a"/><path d="m31 18 11-5 50 21-10 5z" fill="#ffdea4"/><path d="m82 39 10-5v17l-10 6z" fill="#d9a262"/><path d="m16 40 37 15v25L16 65z" fill="#fffdf3"/><path d="M22 44v20M26 46v20M32 48v20M37 50v20M41 51v20M48 54v20" stroke="#48392f" stroke-width="2"/><path d="M29 47v20M46 53v20" stroke="#48392f" stroke-width="1"/></symbol></svg>
+<nav><a href="../">← Другие примеры</a><span>Учебная смена / Заказ 418</span></nav>
+<header><h1>Один заказ, две коробки</h1><p>На столе должны быть коробки А и Б. Что делать, если сканер трижды подал сигнал? Сравните показания и проверьте этикетки на коробках.</p></header>
+<div class="stats" aria-live="polite">
+<div><p>Заказов в плане</p><b>1</b></div><div><p>Сканирований</p><b id="nscan">3</b></div><div><p>Кодов из плана</p><b id="nbox">2 из 2</b></div></div>
+<div class="cases"><span>Разобрать пример</span>
+<button data-play="ААБ">А → А → Б</button><button data-play="АА">А → А</button><button data-play="АБ">А → Б</button><button data-play="АХ">А → чужой</button></div>
+<section><article>
+<div class="head"><h2>Пост проверки</h2><small>План на 2 места</small></div>
+<div class="controls">
+<button class="scan" data-read="А"><svg viewBox="0 0 123 102" aria-hidden="true"><use href="#parcel"/><path d="M22 42v20" stroke="#48392f" stroke-width="4"/><text x="77" y="114" style="font:700 19px Arial" transform="skewY(-26)" fill="#fffbed">А</text></svg><strong>Сканировать А</strong><span id="scanA"></span></button>
+<button class="scan" data-read="Б"><svg viewBox="0 0 123 102" aria-hidden="true"><use href="#parcel"/><path d="M38 49v20" stroke="#48392f" stroke-width="4"/><text x="77" y="114" style="font:700 19px Arial" transform="skewY(-26)" fill="#fffbed">Б</text></svg><strong>Сканировать Б</strong><span id="scanB"></span></button>
+</div>
+<div class="read"><button class="scan" data-read="Х">Считать чужой код</button><button class="plain" id="reset">Начать заново ↺</button></div>
+<div class="note" id="status"><div aria-live="polite"><h3 id="title"></h3><p id="description"></p></div>
+<div class="choice" id="options"><button class="same" id="same">Одна коробка</button><button id="collision">Код на двух коробках</button></div>
+</div></article>
+<aside>
+<div class="head"><h2>Журнал проверки</h2><small id="meter"></small></div>
+<div id="log"><table aria-label="События учебного заказа"><thead><tr><th>№</th><th>Источник</th><th>Код</th><th>Результат</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="paper"><h3>Почему три числа разные</h3>
+<p>Если считать по номеру заказа, вторая коробка потеряется. Если считать сигналы сканера, повтор одной этикетки прибавит лишнюю коробку.</p>
+<p>Список кодов показывает, какие места отметили. Один и тот же код может оказаться на двух коробках. Эту ситуацию проверяет сотрудник у стола.</p></div>
+<div class="paper"><h3>Что здесь условно</h3><p>Буквы А и Б обозначают внутренние этикетки одного заказа на одном посту. В этом примере нет связи со складом. Сброс очищает только учебную смену.</p>
+<p><a href="https://yandex.ru/dev/market/partner-api/doc/ru/reference/orders/setOrderShipmentBoxes" rel="noopener noreferrer" target="_blank">Как Маркет учитывает несколько грузовых мест ↗</a></p></div>
+</aside></section>
+<footer><p>Пример подготовлен с помощью ИИ на вымышленных данных. Проверка не подтверждает состав посылки или факт передачи перевозчику.</p><a href="https://github.com/qazqqazq/browser-workshop/tree/main/packing" rel="noopener noreferrer">Код и тесты ↗</a></footer>
+</main><script src="rules.js"></script><script src="ui.js"></script></body></html>
