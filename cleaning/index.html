@@ -150,7 +150,7 @@ names:["Поддерживающая","Генеральная","После ре�
 units:["м²","окно","м²","кресло"],from:"от ",min:"минимум",included:"Уже входит в уборку",minus:"Уменьшить",plus:"Увеличить",err:"Введите целое число от 1 до 500 м².",
 disclaimer:"Это ориентир. Менеджер подтвердит итоговую стоимость после уточнения объёма работ.",footnote:"Минимальная стоимость применяется отдельно к каждой выбранной услуге. Суммы округляются до сотых.",
 copy:"Скопировать заявку",copy2:"Копировать",wa:"Открыть WhatsApp ↗",preview:"Текст заявки",hide:"Скрыть текст",print:"Печать / PDF",hint:"Скопируйте текст и вставьте в чат с менеджером. Заявка не отправляется автоматически.",waHint:"Откроется черновик в WhatsApp. Проверьте текст перед отправкой.",copied:"Заявка скопирована.",manual:"Выделите текст и скопируйте вручную.",intro:"Здравствуйте! Хочу уточнить стоимость уборки.",outro:"Подтвердите, пожалуйста, стоимость и ближайшее свободное время.",source:"Источник базовых ставок",built:"Демо-модель по публичным ценам. Условия сочетания услуг нужно подтвердить.",custom:"Мой прайс",edit:"Предпросмотр вашего прайса",settingsTitle:"Настройка калькулятора",manageInfo:"Введите цены в одной валюте. Оставьте минимум равным нулю, если ограничения нет.",
-brandLabel:"Название для клиента",currencyLabel:"Валюта",languageLabel:"Язык при открытии",waLabel:"WhatsApp с кодом страны (необязательно)",labelItem:"Услуга",rateHead:"За единицу",minHead:"Минимум",includedLabel:"Мытьё окон включено в уборку после ремонта",save:"Посмотреть",export:"Скачать HTML для клиента",exportHelp:"Файл будет без панели редактора и примеров других фирм. Укажите только публичный номер компании. Без номера останется кнопка копирования. Сохраните файл до закрытия страницы.",downloaded:"Файл с указанными тарифами подготовлен для скачивания.",blank:"Заполните поле",perUnit:"за единицу",perMin:"минимум",extra:"Разница до минимума",rate:"Ставка"
+brandLabel:"Название для клиента",currencyLabel:"Валюта",languageLabel:"Язык при открытии",waLabel:"WhatsApp с кодом страны (необязательно)",labelItem:"Услуга",rateHead:"За единицу",minHead:"Минимум",includedLabel:"Мытьё окон включено в уборку после ремонта",save:"Посмотреть",export:"Скачать HTML для клиента",exportHelp:"Копия с редактором сохранит настройки на компьютере для следующей правки. Клиенту отправьте отдельный HTML без редактора. Укажите только публичный номер компании или оставьте поле пустым. При закрытии вкладки несохранённые изменения пропадут.",downloaded:"Файл с указанными тарифами подготовлен для скачивания.",blank:"Заполните поле",perUnit:"за единицу",perMin:"минимум",extra:"Разница до минимума",rate:"Ставка"
 },
 en:{
 demoLabel:"Preview · sample rates",manage:"Edit rates",pageTitle:"How much will cleaning cost?",subtitle:"Choose a service, enter the floor area and add any extras to see your estimate.",
@@ -261,22 +261,7 @@ async function copyQuote(){
 }
 byId('copy').onclick=copyQuote;byId('copy2').onclick=copyQuote;byId('print').onclick=()=>{if(quote)window.print()};
 </script>
-/g,'')
- .replace(/<script id="data" type="application\/json">[\s\S]*?<\/script>/,()=>'<script id="data" type="application/json">'+serialized+'<\/script>')
- .replace(/<html lang="(ru|en)">/,'<html lang="'+conf.lang+'">');
- const u=URL.createObjectURL(new Blob([text],{type:'text/html;charset=UTF-8'})),a=document.createElement('a');
- a.href=u;a.download='cleaning-quote.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)
-}
-byId('settingsForm').onsubmit=e=>{
- e.preventDefault();
- const rates=Array.from({length:6},(_,i)=>[0,1].map(j=>Math.round(byId('rate'+i+j).valueAsNumber*100)));
- custom={brand:byId('brandInput').value.trim(),currency:byId('currency').value.trim(),lang:byId('firstLang').value,
- phone:byId('phone').value.replace(/^\+/,''),included:byId('included').checked,rates};
- current=-1;conf=custom;language=conf.lang;modal.close();setMode();set('globalNotice','');
- if(e.submitter===byId('export')){downloadClient();set('globalNotice',tx().downloaded)}
-};
-</script>
-<!--AUTHOR_END-->
+
 <script>setMode();</script>
 </body>
 </html>
