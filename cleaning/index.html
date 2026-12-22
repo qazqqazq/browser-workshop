@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Cleaning estimate · Demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b36;--muted:#526c66;--paper:#f5f6ef;--green:#006454;--line:#d8e2d9;--soft:#e9f4e8;--bright:#d9f597;--orange:#ffd29b}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}input,select,button,textarea,a{font:inherit;color:inherit}button,select,a,input[type=range]{cursor:pointer}
+a{color:inherit;text-underline-offset:3px}input,select,button,textarea{border-radius:11px;border:1px solid var(--line);background:#fff;min-width:0}button{background:none;font-weight:600;min-height:44px;padding:8px 14px}button:hover{background:#e8f1e7}
+:focus-visible{outline:3px solid #ca7200;outline-offset:3px}button:disabled,button:disabled:hover{opacity:.42;cursor:default}
+svg{display:block;flex-shrink:0}h1,h2,p{margin:0}main,.foot,.top,.toolbar{max-width:1120px;margin:auto;padding-inline:28px}
+.tools{background:#e1e9de;color:#37594e;font-size:13px;font-weight:600}
+.toolbar,.top,.row,.summaryHead,.sumline,.inline,.flex,.choices,.opts,.topnav,.toolsRight,.brand,.num,.panelActions{display:flex;align-items:center}
+.toolbar,.top,.row,.summaryHead,.sumline,.panelActions{justify-content:space-between;gap:14px}
+.toolbar{min-height:54px;padding-block:7px}.toolsRight,.topnav{gap:10px}.toolsRight button,.toolsRight select{background:#f8faf5;min-height:36px;border-color:#c3d4c6;padding:6px 11px;border-radius:9px}
+.toolsRight button:hover{background:white}.demoLabel{display:flex;gap:9px;align-items:center}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#167153}
+.top{padding-block:27px 24px}.brand{gap:10px;font-size:19px;font-weight:750;letter-spacing:-.7px;line-height:1.16;overflow-wrap:anywhere}
+.logo{background:var(--green);padding:8px;border-radius:13px;color:var(--bright)}
+.topnav{font-size:14px}.topnav select{padding:9px 10px;background:transparent;border-color:#c9d5ca;min-height:42px}
+h1{font-size:clamp(34px,4.4vw,55px);font-weight:620;letter-spacing:-2.3px;line-height:1.09;max-width:920px}
+.sub{margin:10px 0 25px;color:var(--muted);max-width:780px;font-size:16px}
+.grid{display:grid;grid-template-columns:1.38fr 1fr;gap:24px;align-items:start}
+.editor{background:#fff;border:1px solid #e0e7dc;border-radius:24px;padding:26px 28px 17px}
+.panel+.panel{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+h2{font-size:20px;letter-spacing:-.5px;line-height:1.2;font-weight:650}
+.choices{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.service{position:relative;cursor:pointer;min-width:0;display:block}
+.service input{position:absolute;width:1px;height:1px;left:10px;opacity:0}
+.service .svc{cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;flex-direction:column;border:1px solid var(--line);border-radius:14px;padding:13px;min-height:130px;gap:5px;height:100%}
+.service:hover .svc{border-color:var(--green)}
+.service input:focus-visible+.svc{outline:3px solid #ca7200;outline-offset:3px}
+.service input:checked+.svc{background:#eaf5e8;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.svc .mark{display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:3px;color:var(--green)}
+.ring{border:1.5px solid #b0c1b6;border-radius:50%;width:17px;height:17px;background:white}
+.service input:checked+.svc .ring{border:5px solid var(--green)}
+.svc strong{font-size:15px;font-weight:650;line-height:1.22;letter-spacing:-.3px;overflow-wrap:anywhere}
+small,.small{font-size:13px;line-height:1.4;color:var(--muted)}
+.price{margin-top:auto;font-size:13px}
+.areaNum{padding:5px 12px 5px 0;border-radius:10px;border:1px solid #c5d5c9;display:flex;align-items:baseline;color:var(--muted);gap:7px;white-space:nowrap}
+#area{width:72px;color:var(--ink);text-align:right;font-size:20px;font-weight:650;padding:1px 0;background:none;border:0;border-radius:0;-moz-appearance:textfield;appearance:textfield}
+#area::-webkit-inner-spin-button,#area::-webkit-outer-spin-button{appearance:none;margin:0}
+#bar{width:100%;margin:12px 0 0;accent-color:var(--green);min-height:23px}
+.axis{display:flex;justify-content:space-between;font-size:12px;margin:0;color:var(--muted)}
+#extras{margin-top:9px}.extra{display:flex;align-items:center;gap:10px;padding-block:11px;min-height:66px}
+.extra+.extra{border-top:1px solid #ebefe9}.extra .description{flex:1;min-width:0}
+.description strong,.description small{display:block}.description strong{font-size:15px;font-weight:610}
+.description small{margin-top:2px}.opts{gap:7px}.opts button{font-size:22px;padding:0;width:38px;min-height:38px;font-weight:400;background:#f4f7f2;border:1px solid #e2e8df}
+.opts button:hover{background:#e2edde}.opts output{width:28px;text-align:center;font-weight:650;font-size:16px}
+.summary{background:#103f39;border-radius:24px;color:#fff;padding:27px 27px 25px;align-self:start;position:sticky;top:16px;overflow-wrap:anywhere}
+.summaryHead{color:#d8e9df}.summaryHead h2{font-size:17px;letter-spacing:-.15px}
+.summaryHead svg{color:var(--bright)}
+#total{font-size:clamp(32px,3.8vw,46px);line-height:1.12;letter-spacing:-1.6px;font-weight:640;color:var(--bright);margin:9px 0 17px}
+#lines{border-block:1px solid #38605b;margin:0 0 15px;padding-block:11px 12px}
+.sumline{padding-block:6px;align-items:flex-start;font-size:14px;line-height:1.34}
+.sumline b{font-weight:580;white-space:nowrap}.sumline span{flex:1}
+.sumline small{display:block;font-size:12px;color:#b9d1c9;margin-top:4px}
+#disclaimer{font-size:13px;line-height:1.4;color:#c0d8d0}
+.cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:var(--bright);color:#103f39;font-weight:650;border:0;padding:14px;text-decoration:none;border-radius:12px}
+.cta:hover{background:#e9ffc0}#mainAction{margin-top:20px}
+#secondary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.weak{border:0;font-size:13px;color:#d4e6df;display:flex;align-items:center;gap:6px;padding:6px 3px;text-decoration:underline;text-underline-offset:4px}
+.weak:hover{background:none;color:#fff}
+#hint{font-size:13px;color:#bad3c8;margin-top:12px}#msg{padding:15px;font:14px/1.45 inherit;width:100%;margin-top:8px;resize:vertical;color:var(--ink);min-height:175px}
+#copyState{font-size:14px;color:var(--bright);padding-top:6px}
+.foot{font-size:13px;line-height:1.5;color:var(--muted);padding-block:19px 32px}.foot p+p{margin-top:6px}
+#err{font-size:14px;color:#923b17}#reset{font-size:13px;padding:2px 6px;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:34px}
+@media(max-width:980px){.grid{gap:18px;grid-template-columns:1.32fr 1fr}.editor,.summary{padding:22px}.choices{gap:7px}.service .svc{padding:10px}.svc strong{font-size:14px}}
+@media(max-width:870px){.grid{grid-template-columns:1fr}.summary{position:static}.service .svc{min-height:113px}.top,.foot,main,.toolbar{max-width:680px;padding-inline:18px}.svc strong{font-size:16px}.editor{padding-bottom:10px}#total{font-size:42px}.top{padding-block:18px}.toolbar{flex-wrap:wrap;gap:5px;padding-block:9px}.toolsRight{flex-wrap:wrap}.sub{margin-bottom:17px}}
+@media(max-width:560px){.toolbar{display:grid;grid-template-columns:1fr;gap:8px}.toolsRight{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.demoLabel{font-size:12px}.toolsRight>*{font-size:13px}.top,.foot,main,.toolbar{padding-inline:14px}.topnav{gap:5px;font-size:13px}.topnav select{padding-inline:7px}.top{gap:7px}.brand{font-size:17px;gap:7px}.logo{padding:6px}.logo svg{width:22px;height:22px}h1{letter-spacing:-1.4px;font-size:36px}.sub{font-size:14px}.editor,.summary{border-radius:19px;padding:18px 15px}.editor{padding-bottom:8px}.service .svc{padding:10px 12px;min-height:53px;align-items:center;flex-direction:row;gap:9px}.svc .mark{width:23px;flex-shrink:0;margin:0}.mark svg{width:21px}.svc .mark .ring{display:none}.svc strong{font-size:15px;text-align:left;flex:1}.svc .price{margin:0;font-size:12px;text-align:right}.choices{grid-template-columns:auto;gap:7px;margin-top:13px}
+.panel+.panel{padding-top:16px;margin-top:15px}.summary{padding:22px 19px}.summaryHead h2,h2{font-size:18px}
+.opts{gap:4px}.opts output{width:26px}.opts button{min-height:40px;width:39px}.extra{gap:7px}.description strong{font-size:14px}.description small{font-size:12px}
+dialog{padding:16px}.formFields{grid-template-columns:1fr}.numGrid input{padding:7px 5px}.numGrid span{font-size:12px}.panelActions{gap:10px}.foot{padding-bottom:25px}#total{font-size:37px}.cta{font-size:15px}}
+@media print{body{background:white;color:#111}.tools,.topnav,.editor,dialog,.foot,#mainAction,#secondary,#msg,#hint,#copyState,.sub,.logo,.summary svg{display:none!important}.summary,.grid{display:block;background:white;color:#112;position:static;padding:0}.summaryHead h2,#total,.sumline small,#disclaimer{color:#112}h1{font-size:28px;margin-bottom:28px}#total{font-size:32px}.sumline{font-size:16px}.brand{font-size:20px}}
+.mini{display:none}
+@media(min-width:871px) and (max-width:1020px){.svc strong{font-size:13px}.grid{grid-template-columns:1.55fr 1fr}.service .svc{padding:10px 7px}.summary{padding:19px}}
+@media(max-width:870px){
+.mini{position:sticky;top:0;z-index:3;display:flex;background:#103f39;color:white;border:0;border-radius:12px;padding:12px 15px;justify-content:space-between;align-items:center;font-size:13px;text-decoration:none;margin:0 0 12px;gap:12px}
+.mini b{color:#d9f597;font-size:17px;text-align:right}.summary{scroll-margin:65px}}
+@media print{.mini{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+ <div class="brand"><div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16 15 5l6 5M6 14v13h19v-8"/><path d="M16 12c.5 4 1.8 5.3 6 6-4.2.6-5.5 1.9-6 6-.6-4.1-1.9-5.4-6-6 4.1-.7 5.4-2 6-6ZM26 3v9m-4.5-4.5h9"/></svg></div><span id="company"></span></div>
+ <div class="topnav"><a href="../" aria-label="All examples / Все примеры" title="All examples / Все примеры">←</a>
+ <select aria-label="Язык / Language" id="lang"><option value="ru">Русский</option><option value="en">English</option></select>
+ </div>
+</div>
+<main>
+<h1 id="pageTitle"></h1><p class="sub" id="subtitle"></p>
+<a class="mini" href="#summary"><span id="miniLabel"></span><b id="miniTotal"></b></a>
+<div class="grid">
+<section class="editor">
+  <section class="panel">
+    <div class="row"><h2 id="serviceLabel"></h2><button id="reset"></button></div>
+    <div class="choices" id="services" role="radiogroup" aria-labelledby="serviceLabel"></div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <h2><label id="sizeLabel" for="area"></label></h2>
+      <div class="areaNum"><input inputmode="numeric" id="area" type="number" step="1" min="1" max="500" value="60" required aria-describedby="err"><span class="unit"></span></div>
+    </div>
+    <input id="bar" type="range" min="1" max="500" value="60" step="1" aria-labelledby="sizeLabel">
+    <div class="axis"><span>1 <span class="unit"></span></span><span>500 <span class="unit"></span></span></div>
+    <p id="err" role="alert" hidden></p>
+  </section>
+  <section class="panel"><h2 id="extrasLabel"></h2><div id="extras"></div></section>
+</section>
+<aside class="summary" id="summary">
+  <div class="summaryHead"><h2 id="totalLabel"></h2><svg width="34" height="34" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M15 5c.6 9 2.5 12 12 13-9.5 1-11.4 4-12 13C14 22 12 19 3 18c9-1 11-4 12-13Z"/><path d="M30 2v10m-5-5h10M29 24v10m-5-5h10"/></svg></div>
+  <div id="total" role="status" aria-live="polite"></div>
+  <div id="lines"></div>
+  <p id="disclaimer"></p>
+  <div id="mainAction">
+    <a class="cta" id="wa" href="#" rel="noopener noreferrer" target="_blank" hidden></a>
+    <button class="cta" id="copy"></button>
+  </div>
+  <div id="secondary">
+    <button class="weak" id="preview" aria-controls="msg" aria-expanded="false"></button>
+    <button class="weak" id="print"></button>
+    <button class="weak" id="copy2" hidden></button>
+  </div>
+  <textarea readonly id="msg" hidden></textarea>
+  <p id="copyState" role="status"></p><p id="hint"></p>
+</aside>
+</div>
+</main>
+<footer class="foot">
+<p id="footnote"></p>
+
+</footer>
+
+<noscript>Для расчёта включите JavaScript. Enable JavaScript to calculate the estimate.</noscript>
+<script id="data" type="application/json">{"initial":{"brand":"Cleaning demo","lang":"en","currency":"$","phone":"","included":false,"rates":[[120,6500],[200,11000],[300,15000],[900,1800],[400,1600],[2200,2200]]}}</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const set=(id,content)=>{const a=byId(id);if(a)a.textContent=content};
+const words={
+ru:{
+demoLabel:"Демонстрация · тарифы для примера", manage:"Настроить тарифы",pageTitle:"Сколько стоит уборка?",subtitle:"Выберите услугу, укажите площадь и добавьте нужные работы. Сумма изменится сразу.",
+serviceLabel:"Вид уборки",reset:"Сбросить",sizeLabel:"Площадь",extrasLabel:"Дополнительные услуги",totalLabel:"Предварительная стоимость",
+names:["Поддерживающая","Генеральная","После ремонта","Мытьё окон","Чистка ковров","Химчистка кресел"],
+units:["м²","окно","м²","кресло"],from:"от ",min:"минимум",included:"Уже входит в уборку",minus:"Уменьшить",plus:"Увеличить",err:"Введите целое число от 1 до 500 м².",
+disclaimer:"Это ориентир. Менеджер подтвердит итоговую стоимость после уточнения объёма работ.",footnote:"Минимальная стоимость применяется отдельно к каждой выбранной услуге. Суммы округляются до сотых.",
+copy:"Скопировать заявку",copy2:"Копировать",wa:"Открыть WhatsApp ↗",preview:"Текст заявки",hide:"Скрыть текст",print:"Печать / PDF",hint:"Скопируйте текст и вставьте в чат с менеджером. Заявка не отправляется автоматически.",waHint:"Откроется черновик в WhatsApp. Проверьте текст перед отправкой.",copied:"Заявка скопирована.",manual:"Выделите текст и скопируйте вручную.",intro:"Здравствуйте! Хочу уточнить стоимость уборки.",outro:"Подтвердите, пожалуйста, стоимость и ближайшее свободное время.",source:"Источник базовых ставок",built:"Демо-модель по публичным ценам. Условия сочетания услуг нужно подтвердить.",custom:"Мой прайс",edit:"Предпросмотр вашего прайса",settingsTitle:"Настройка калькулятора",manageInfo:"Введите цены в одной валюте. Оставьте минимум равным нулю, если ограничения нет.",
+brandLabel:"Название для клиента",currencyLabel:"Валюта",languageLabel:"Язык при открытии",waLabel:"WhatsApp с кодом страны (необязательно)",labelItem:"Услуга",rateHead:"За единицу",minHead:"Минимум",includedLabel:"Мытьё окон включено в уборку после ремонта",save:"Посмотреть",export:"Скачать HTML для клиента",exportHelp:"Файл будет без панели редактора и примеров других фирм. Укажите только публичный номер компании. Без номера останется кнопка копирования. Сохраните файл до закрытия страницы.",downloaded:"Файл с указанными тарифами подготовлен для скачивания.",blank:"Заполните поле",perUnit:"за единицу",perMin:"минимум",extra:"Разница до минимума",rate:"Ставка"
+},
+en:{
+demoLabel:"Preview · sample rates",manage:"Edit rates",pageTitle:"How much will cleaning cost?",subtitle:"Choose a service, enter the floor area and add any extras to see your estimate.",
+serviceLabel:"Cleaning service",reset:"Reset",sizeLabel:"Floor area",extrasLabel:"Extra services",totalLabel:"Estimated total",names:["Regular clean","Deep clean","After renovation","Window cleaning","Carpet cleaning","Armchair cleaning"],units:["m²","window","m²","chair"],from:"from ",min:"minimum",included:"Included in the service",minus:"Remove",plus:"Add",err:"Enter a whole number between 1 and 500 m².",
+disclaimer:"This is an estimate. The cleaning team will confirm the final price after reviewing the scope of work.",footnote:"A minimum charge applies to each selected service separately. Prices are rounded to two decimal places.",
+copy:"Copy request",copy2:"Copy",wa:"Open WhatsApp ↗",preview:"View request",hide:"Hide request",print:"Print / PDF",hint:"Paste the copied text into your chat with the cleaning team. Nothing is sent automatically.",waHint:"WhatsApp will open with a draft. Review the request before sending.",copied:"Request copied.",manual:"Select the text and copy it manually.",intro:"Hello! I’d like to confirm a cleaning estimate.",outro:"Please confirm the price and your next available time.",
+}};
+const inputData=JSON.parse(byId('data').textContent);
+let conf=inputData.initial;
+let language=conf.lang, service=0, counts=[0,0,0], quote='', timer;
+const tx=()=>words[language],isIncluded=()=>service===2&&conf.included;
+const cash=amount=>{
+ const n=new Intl.NumberFormat(language==='ru'?'ru-RU':'en-GB',{maximumFractionDigits:2}).format(amount/100);
+ return language==='en'&&['$','€','£'].includes(conf.currency)?conf.currency+n:n+'\u00a0'+conf.currency;
+};
+const ico=(k)=>'<svg width="25" height="25" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+[
+'M2 12 13 3l11 9M5 10v12h16V10M10 22v-8h6v8',
+'M10 2c1 7 2 9 9 10-7 1-8 3-9 10-1-7-2-9-9-10 7-1 8-3 9-10ZM21 2v6m-3-3h6M20 17v7m-3.5-3.5h7',
+'M4 4h15v6H4ZM19 7h3v6H11v3m-2 0h4v7H9Z'
+][k]+'"/></svg>';
+function node(tag,cls,label){const n=document.createElement(tag);if(cls)n.className=cls;if(label!==undefined)n.textContent=label;return n}
+function setMode(){
+  const t=tx();document.documentElement.lang=language;document.title=conf.brand+' · '+t.pageTitle;byId('lang').value=language;
+  ['pageTitle','subtitle','serviceLabel','sizeLabel','extrasLabel','totalLabel','reset','err','disclaimer','copy','copy2','wa','print','footnote'].forEach(k=>set(k,t[k]));
+  set('miniLabel',language==='ru'?'К расчёту ↓':'View estimate ↓');set('company',conf.brand);document.querySelectorAll('.unit').forEach(n=>n.textContent=t.units[0]);
+  byId('msg').setAttribute('aria-label',t.preview);set('preview',byId('msg').hidden?t.preview:t.hide);
+  byId('copy').hidden=!!conf.phone;byId('copy2').hidden=!conf.phone;byId('wa').hidden=!conf.phone;
+  set('hint',conf.phone?t.waHint:t.hint);
+  const el=byId('services');el.replaceChildren();
+  t.names.slice(0,3).forEach((label,i)=>{
+   const card=node('label','service'),radio=node('input'),body=node('span','svc'),mark=node('span','mark');
+   radio.type='radio';radio.name='service';radio.value=i;radio.checked=service===i;radio.onchange=()=>{service=i;extras();update()};
+   mark.innerHTML=ico(i)+'<span class="ring"></span>';
+   body.append(mark,node('strong',null,label),node('small','price',t.from+cash(conf.rates[i][0])+' / '+t.units[0]));card.append(radio,body);el.append(card);
+  });
+  
+  extras();update();
+}
+function extras(){
+ const t=tx(),list=byId('extras');list.replaceChildren();
+ counts.forEach((value,i)=>{
+   const j=i+3,[rate,min]=conf.rates[j],s=t.names[j],included=isIncluded()&&i===0;
+   const box=node('div','extra'),descr=node('div','description'),ctrl=node('div','opts');
+   descr.append(node('strong',null,s),node('small',null,included?t.included:t.from+cash(rate)+' / '+t.units[i+1]+(min>rate?' · '+t.min+' '+cash(min):'')));
+   box.append(descr);
+   if(!included){
+    const minus=node('button','dec','−'),plus=node('button','inc','+'),qty=node('output','',value),max=i===1?500:99;
+    minus.setAttribute('aria-label',t.minus+' · '+s);plus.setAttribute('aria-label',t.plus+' · '+s);
+    qty.setAttribute('aria-label',s);
+    const refresh=()=>{qty.textContent=counts[i];minus.disabled=counts[i]===0;plus.disabled=counts[i]===max};
+    const modify=d=>{counts[i]=Math.max(0,Math.min(max,counts[i]+d));refresh();update()};
+    minus.onclick=()=>modify(-1);plus.onclick=()=>modify(1);
+    ctrl.append(minus,qty,plus);refresh();box.append(ctrl)
+   }
+   list.append(box)
+ });
+}
+function compute(area){
+ const t=tx();let sum=0;
+ const parts=[];
+ function add(k,n,u){
+  const [rate,min]=conf.rates[k],base=rate*n,due=Math.max(base,min);
+  const title=t.names[k]+' · '+n+' '+u;
+  const detail=n+' × '+cash(rate)+(min>base?' · '+t.min+' '+cash(min):'');
+  parts.push({title,detail,amount:cash(due)});
+  sum+=due;
+ }
+ add(service,area,t.units[0]);
+ counts.forEach((v,i)=>{if(v>0&&!(isIncluded()&&i===0))add(i+3,v,t.units[i+1])});
+ return {parts,sum}
+}
+function togglePreview(v){
+ byId('msg').hidden=!v;byId('preview').setAttribute('aria-expanded',v?'true':'false');set('preview',v?tx().hide:tx().preview)
+}
+function update(){
+ const t=tx(),size=byId('area').valueAsNumber,ok=Number.isInteger(size)&&size>=1&&size<=500;
+ byId('area').setAttribute('aria-invalid',String(!ok));
+ byId('err').hidden=ok;byId('mainAction').hidden=!ok;byId('secondary').hidden=!ok;byId('hint').hidden=!ok;
+ const lines=byId('lines');lines.replaceChildren();set('copyState','');clearTimeout(timer);
+ if(!ok){set('total','—');set('miniTotal','—');quote='';togglePreview(false);byId('msg').value='';byId('wa').removeAttribute('href');return}
+ byId('bar').value=size;
+ const {sum,parts}=compute(size),total=t.from+cash(sum);
+ parts.forEach(item=>{
+   const line=node('div','sumline'),text=node('span',null,item.title);
+   text.append(node('small',null,item.detail));line.append(text,node('b',null,item.amount));lines.append(line)
+ });
+ if(isIncluded())lines.append(node('div','sumline',t.names[3]+' · '+t.included.toLowerCase()));
+ set('total',total);set('miniTotal',total);
+ quote=[t.intro,...parts.map(item=>item.title+' — '+item.amount),...(isIncluded()?[t.names[3]+' · '+t.included.toLowerCase()]:[]),t.totalLabel+' — '+total,t.outro].join('\n');
+ byId('msg').value=quote;
+ if(conf.phone)byId('wa').href='https://wa.me/'+conf.phone+'?text='+encodeURIComponent(quote)
+}
+byId('preview').onclick=()=>togglePreview(byId('msg').hidden);
+byId('area').oninput=update;byId('bar').oninput=e=>{byId('area').value=e.target.value;update()};
+byId('reset').onclick=()=>{resetQuote();setMode()};
+function resetQuote(){service=0;counts=[0,0,0];byId('area').value=60;togglePreview(false)}
+byId('lang').onchange=e=>{language=e.target.value;setMode()};
+async function copyQuote(){
+ if(!quote)return;
+ let copied=false;
+ try{await navigator.clipboard.writeText(quote);copied=true}catch{}
+ if(!copied){
+  togglePreview(true);const el=byId('msg');el.focus();el.select();el.setSelectionRange(0,el.value.length);
+  try{copied=document.execCommand('copy')}catch{}
+ }
+ set('copyState',copied?tx().copied:tx().manual);
+ if(copied){clearTimeout(timer);timer=setTimeout(()=>set('copyState',''),3600)}
+}
+byId('copy').onclick=copyQuote;byId('copy2').onclick=copyQuote;byId('print').onclick=()=>{if(quote)window.print()};
+</script>
+/g,'')
+ .replace(/<script id="data" type="application\/json">[\s\S]*?<\/script>/,()=>'<script id="data" type="application/json">'+serialized+'<\/script>')
+ .replace(/<html lang="(ru|en)">/,'<html lang="'+conf.lang+'">');
+ const u=URL.createObjectURL(new Blob([text],{type:'text/html;charset=UTF-8'})),a=document.createElement('a');
+ a.href=u;a.download='cleaning-quote.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)
+}
+byId('settingsForm').onsubmit=e=>{
+ e.preventDefault();
+ const rates=Array.from({length:6},(_,i)=>[0,1].map(j=>Math.round(byId('rate'+i+j).valueAsNumber*100)));
+ custom={brand:byId('brandInput').value.trim(),currency:byId('currency').value.trim(),lang:byId('firstLang').value,
+ phone:byId('phone').value.replace(/^\+/,''),included:byId('included').checked,rates};
+ current=-1;conf=custom;language=conf.lang;modal.close();setMode();set('globalNotice','');
+ if(e.submitter===byId('export')){downloadClient();set('globalNotice',tx().downloaded)}
+};
+</script>
+<!--AUTHOR_END-->
+<script>setMode();</script>
+</body>
+</html>

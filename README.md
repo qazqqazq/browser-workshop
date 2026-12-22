@@ -1,0 +1,17 @@
+# Small browser tools
+
+[Open the interactive examples](https://qazqqazq.github.io/browser-workshop/)
+
+Standalone, AI-assisted examples of user interface behavior. Open each folder’s `index.html` in a browser, or serve this directory as a static site. The demos need no accounts, payment details, third-party scripts or backend services.
+
+- [Fence planner](https://qazqqazq.github.io/browser-workshop/fence/) changes a simple SVG preview, converts units without accumulating round-off and creates a project summary for copying.
+- [Cleaning estimate](https://qazqqazq.github.io/browser-workshop/cleaning/) calculates in integer cents, applies per-service minimums only when selected, and exposes English and Russian interfaces with a print view.
+
+## Checks to run
+
+1. Switch the fence length from 85 ft to metres and back. The input should return to 85. Set the value to zero and check that copying is disabled. Restore the example.
+2. Enter 20 square metres for regular cleaning. The sample minimum is $65. Add one window to reach $83 and a second to stay at $83. A third window brings the estimate to $92.
+3. Switch languages. The quantities and selected service should remain in place.
+4. Open print preview. Only the estimate should be printable, with no editor or action buttons.
+
+All figures and identities are illustrative. No live orders or enquiries are sent. The prototypes are independent and unaffiliated with any vendor.

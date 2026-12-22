@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fence planner · An enquiry form prototype</title>
+<meta name="description" content="An interactive fence enquiry form with a live diagram, unit conversion and a copyable project summary. A browser-only prototype.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--green:#20463e;--ink:#172e29;--stone:#f5f3ed;--stroke:#dddcd3;--mid:#5a6c64;--gold:#ffdf89}
+body{margin:0;color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--stone)}
+header,main,footer{max-width:1120px;padding-inline:30px;margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:94px}.mark{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:650;letter-spacing:-.7px}.mark svg{color:var(--green)}
+header a,footer a{color:var(--green);font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,5.1vw,65px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-2.2px;margin:12px 0}
+.intro{color:var(--mid);max-width:660px;margin:14px 0 30px}
+.grid{display:grid;grid-template-columns:1fr 1.18fr;gap:25px;align-items:start}
+form,.result{border-radius:20px;overflow:hidden}form{background:white;padding:25px;border:1px solid #e6e3db}
+fieldset{border:0;margin:0;padding:0;min-width:0}fieldset+fieldset,.separate{margin-top:22px;border-top:1px solid var(--stroke);padding-top:20px}
+legend,label,strong,h2{font-size:16px;font-weight:640;letter-spacing:-.2px}legend{float:left;width:100%;margin-bottom:13px;padding:0}
+input,button,select{font:inherit;color:inherit;min-width:0}input,select{width:100%;padding:11px 12px;border:1px solid #b9c7bf;border-radius:10px;background:white}select,button{cursor:pointer}button{border:none;background:none;min-height:44px;color:var(--green);font-weight:550;padding:9px 13px;border-radius:10px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c1742a;outline-offset:3px}
+.choice{clear:both;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice label{position:relative;cursor:pointer;font-size:14px;font-weight:550}
+.choice input{width:1px;height:1px;opacity:0;position:absolute;left:8px;top:7px}
+.choice span{display:grid;justify-items:center;gap:8px;border:1px solid var(--stroke);padding:13px 3px 9px;border-radius:11px;line-height:1.2}
+.choice svg{height:40px;width:62px;max-width:100%;fill:var(--green)}
+.choice input:checked+span{background:#e8f0e9;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.choice input:focus-visible+span{outline:3px solid #c1742a;outline-offset:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.field{display:grid;gap:7px}small,.hint{font-size:13px;line-height:1.42;color:var(--mid);display:block}.hint{margin-top:8px}
+#units{width:86px}.lengthBox{display:flex;gap:9px}#msg{color:#993715}
+#restore{font-size:14px;background:var(--stone);margin-top:18px;width:100%}#restore:hover{background:#eeebe2}
+.result{background:#163e36;color:white}
+.figure{position:relative;background:#d1dfd4;color:#264138}.figure svg{width:100%;height:auto;display:block}
+.body{padding:23px 26px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:650;color:#bfd6ca}
+#size{font-size:33px;line-height:1.12;letter-spacing:-1.1px;font-weight:570;color:var(--gold);margin-block:6px 12px}
+#desc{font-size:15px;line-height:1.55;border-top:1px solid #42635b;padding-top:14px;min-height:86px}
+#copy{width:100%;background:var(--gold);color:var(--ink);min-height:50px;margin-top:18px}#copy:hover{background:#ffe9ac}#copy:disabled{opacity:.55}
+#status{color:#d0dfd6;font-size:13px;margin-top:11px}footer{margin-top:25px;padding-bottom:30px;align-items:flex-start}footer small{max-width:750px}footer span{font-size:12px;text-align:right}
+@media(max-width:850px){.grid{grid-template-columns:1fr}header,main,footer{max-width:620px;padding-inline:18px}header{height:68px}h1{font-size:45px;letter-spacing:-1.6px}.intro{margin:12px 0 22px}.mark{font-size:18px}.body,form{padding:20px}footer{display:grid}footer span{text-align:left}}
+@media(max-width:430px){.choice{gap:7px}.choice label{font-size:13px}header,main,footer{padding-inline:13px}header a{font-size:12px}#size{font-size:28px}.split{gap:10px}.field label{font-size:14px}.body,form{padding:17px}h1{font-size:41px}}
+@media(max-width:350px){.mark{font-size:16px}.mark svg{width:24px}.split{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="mark"><svg width="32" height="32" viewBox="0 0 34 34" fill="currentColor" aria-hidden="true"><path d="M1 8 6 3l5 5v21H1zm11 0 5-5 5 5v21H12zm11 0 5-5 5 5v21H23z"/></svg>Fence planner</div><a href="../">All examples ↗</a></header>
+<main><h1>Plan a fence project</h1><p class="intro">Pick a style and enter your rough measurements. Copy the summary into a request for an estimate, or keep it for your site visit.</p>
+<div class="grid"><form id="plan" autocomplete="off" onsubmit="return false">
+<fieldset><legend>What style do you like?</legend><div class="choice">
+<label><input name="style" type="radio" value="privacy" checked><span><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M1 1h5v39H1zm57 0h5v39h-5zM7 5h50v4H7zm0 28h50v4H7zM8 10h9v22H8zm10 0h9v22h-9zm10 0h8v22h-8zm9 0h9v22h-9zm10 0h9v22h-9z"/></svg>Privacy</span></label>
+<label><input name="style" type="radio" value="picket"><span><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M3 11h58v4H3zm0 18h58v4H3zM4 5l4-4 4 4v34H4zm12 0 4-4 4 4v34h-8zm12 0 4-4 4 4v34h-8zm12 0 4-4 4 4v34h-8zm12 0 4-4 4 4v34h-8z"/></svg>Picket</span></label>
+<label><input name="style" type="radio" value="rail"><span><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M1 1h6v39H1zm56 0h6v39h-6zM7 6h50v5H7zm0 11h50v5H7zm0 11h50v5H7z"/></svg>Rail</span></label>
+</div></fieldset>
+<div class="separate field"><label for="distance">Total length, including gates</label>
+<div class="lengthBox"><input id="distance" type="number" step="any" min="0.1" max="100000" value="85" inputmode="decimal" aria-describedby="hint msg" required><select id="units" aria-label="Length unit"><option value="ft">ft</option><option value="m">m</option></select></div>
+<small id="hint">A rough estimate is fine. Switch units to convert your measurement.</small><small id="msg" role="alert"></small>
+</div>
+<div class="split">
+<div class="field"><label for="height">Preferred height</label><select id="height"><option value="">Not sure</option><option>3 ft</option><option>4 ft</option><option>5 ft</option><option selected>6 ft</option><option>7 ft</option><option>8 ft</option></select></div>
+<div class="field"><label for="gates">Gates</label><select id="gates"><option value="0">No gates</option><option value="1" selected>1 gate</option><option value="2">2 gates</option><option value="3">3 gates</option><option value="">Not sure</option></select></div>
+</div>
+<div class="split">
+<div class="field"><label for="job">Scope</label><select id="job"><option>New installation</option><option>Replacement</option><option>Materials only</option></select></div>
+<div class="field"><label for="timing">Timing</label><select id="timing"><option>Flexible</option><option>This month</option><option>Next 3 months</option><option>Just planning</option></select></div>
+</div>
+<button type="button" id="restore">Restore example</button></form>
+<section class="result" aria-label="Project preview">
+<div class="figure">
+<svg viewBox="0 0 540 246" role="img" aria-label="Illustration of the selected fence style">
+<rect width="540" height="246" fill="#dbe6dd"/><circle cx="414" cy="61" r="32" fill="#ffdd8a"/>
+<path d="M0 94 82 48 213 114 309 54l70 41 110-23 51 9V246H0" fill="#b5cec0"/><path d="M0 127Q121 60 286 110T540 94v152H0" fill="#8eb399"/>
+<path d="M0 181q160-45 540-24v89H0" fill="#70937b"/>
+<path d="M90 62v115m382-125v120" stroke="#416655" stroke-width="8"/><g fill="#4a7861"><ellipse cx="92" cy="72" rx="37" ry="48"/><ellipse cx="45" cy="119" rx="38" ry="42"/><ellipse cx="481" cy="70" rx="29" ry="54"/><ellipse cx="508" cy="116" rx="54" ry="31"/></g>
+<path d="M26 195 485 193l53 28H93Z" fill="#527861"/>
+<g id="drawing" fill="#fffdf3" stroke="#d4d7c6" stroke-width=".75"></g>
+<g stroke="#fffdf4" stroke-width="1.25" fill="none"><path d="M33 217v11m0-5h167m140 0h167m0-6v11"/></g>
+<text fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" id="line" x="270" y="228"></text>
+</svg></div>
+<div class="body">
+<h2 class="eyebrow">Your project summary</h2>
+<p id="size"></p><p id="desc" role="status" aria-live="polite"></p>
+<button type="button" id="copy">Copy project brief</button>
+<p id="status" role="status">Interactive sample. No information is sent or saved.</p>
+</div>
+</section>
+</div>
+</main>
+<footer><small>The drawing illustrates the style only. Length includes any gates. Final dimensions, installation details and pricing require a site assessment.</small><span>Independent prototype · No affiliation with a contractor</span></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let unit='ft',ft=85;
+const fmt=n=>n.toLocaleString('en-CA',{maximumFractionDigits:2});
+const displayed=()=>unit==='ft'?ft:ft*.3048;
+function draw(style,level){
+ const bottom=193, top=bottom-(Number.parseInt(level)||6)*12-22;
+ let s='';
+ const rect=(x,y,w,h,fill='#fffdf3')=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="1" fill="'+fill+'"/>'};
+ for(let block=0;block<4;block++){
+  const x=33+block*118;
+  if(style==='privacy'){
+   for(let i=0;i<10;i++)rect(x+5+i*10.8,top+5,10.8,bottom-top-15);
+  }
+  for(const p of style==='rail'?[.05,.41,.77]:style==='picket'?[.24,.73]:[0,.83]){
+   rect(x+3,top+(bottom-top)*p,112,style==='rail'?10:9,'#eff0e5')
+  }
+  if(style==='picket')for(let i=0;i<7;i++){
+   const k=x+8+i*15;s+='<path d="M'+k+' '+(top+5)+'l5-6 5 6V'+(bottom-3)+'h-10Z"/>'
+  }
+ }
+ for(let i=0;i<=4;i++){let x=33+118*i;rect(x-6,top-5,12,bottom-top+6);rect(x-8,top-9,16,5)}
+ $('drawing').innerHTML=s
+}
+function refresh(){
+ const style=document.querySelector('input[name=style]:checked').value;
+ const height=$('height').value,gates=$('gates').value,job=$('job').value,timing=$('timing').value;
+ draw(style,height);$('status').textContent='Interactive sample. No information is sent or saved.';
+ const valid=Number.isFinite(ft)&&ft>=.1&&ft<=100000;
+ $('distance').setAttribute('aria-invalid',String(!valid));$('copy').disabled=!valid;
+ $('msg').textContent=valid?'':unit==='ft'?'Enter a length from 0.1 to 100,000 ft.':'Enter a length from 0.03048 to 30,480 m.';
+ $('line').textContent=valid?fmt(displayed())+' '+unit:'—';
+ $('size').textContent=valid?fmt(displayed())+' '+unit+' of '+style+' fence':'Check the length';
+ if(!valid){$('desc').textContent='Add a valid measurement to see the summary.';return}
+ $('desc').textContent='I’m planning '+({'New installation':'a new installation','Replacement':'a replacement','Materials only':'a materials-only project'})[job]+' with about '+fmt(ft)+' ft ('+fmt(ft*.3048)+' m) of '+style+' fencing. '+(height?'Preferred height is '+height+'.':'I’d like help deciding the height.')+' '+(gates===''?'Gate count is undecided.':gates==='0'?'No gates needed.':'The total length includes '+gates+(gates==='1'?' gate.':' gates.'))+' '+({'Flexible':'My timing is flexible.','This month':'I’m aiming for this month.','Next 3 months':'I’m aiming for the next three months.','Just planning':'I’m exploring options.'})[timing]
+}
+$('plan').oninput=e=>{
+ const id=e.target.id;
+ if(id==='distance')ft=$('distance').valueAsNumber/(unit==='ft'?1:.3048);
+ if(id==='units'){
+  unit=e.target.value;
+  $('distance').min=unit==='ft'?'.1':'.03048';$('distance').max=unit==='ft'?'100000':'30480';
+  if(Number.isFinite(ft))$('distance').value=+displayed().toFixed(5);
+ }
+ refresh()
+};
+$('restore').onclick=()=>{$('plan').reset();ft=85;unit='ft';$('distance').min='.1';$('distance').max='100000';refresh()};
+$('copy').onclick=async()=>{
+ if($('copy').disabled)return;
+ try{await navigator.clipboard.writeText($('desc').textContent);$('status').textContent='Copied. Paste the brief into an email or a quote form.'}
+ catch{const r=document.createRange();r.selectNodeContents($('desc'));getSelection().removeAllRanges();getSelection().addRange(r);$('status').textContent='The brief is selected. Use your device’s Copy command.'}
+};refresh();
+</script></body></html>
