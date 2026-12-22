@@ -8,6 +8,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Cleaning estimate](https://qazqqazq.github.io/browser-workshop/cleaning/) calculates in integer cents, applies per-service minimums only when selected, and exposes English and Russian interfaces with a print view.
 - [Print order simulator](https://qazqqazq.github.io/browser-workshop/print/) demonstrates a single-item order with a local state machine. All events are simulated. Run the tests with `node --test print/routing.test.cjs` (Node.js 22+). A real integration needs authenticated notifications, a persistent per-item record and a reconciliation process.
 
+- [Quote intake](./intake/) — batch routing example with an offline n8n workflow, synthetic data and reproducible tests.
+
 ## Checks to run
 
 1. Switch the fence length from 85 ft to metres and back. The input should return to 85. Set the value to zero and check that copying is disabled. Restore the example.

@@ -1,0 +1,99 @@
+{
+  "name": "Quote intake • offline batch demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "0b99a0f4-f272-4ed1-b170-a0fc1052e220",
+      "name": "Manual start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function example() {\n  const request = (eventId, quoteId, service, area, requested = true, urgency = 'normal') =>\n    ({ eventId, quoteId, service, area, requested, urgency });\n  return [\n    request('E-01', 'Q-101', 'regular', 60),\n    request('E-01', 'Q-101', 'regular', 60),\n    request('E-02', 'Q-101', 'regular', 60),\n    request('E-03', 'Q-102', 'deep', null),\n    request('E-04', 'Q-103', 'regular', 33, false),\n    request('E-05', 'Q-104', 'deep', 77),\n    request('E-06', 'Q-104', 'deep', 97),\n    request('E-07', 'Q-105', 'post-renovation', 84, true, 'rush'),\n    request('E-08', 'Q-106', 'regular', 52),\n    request('E-09', 'Q-106', 'regular', 52, false),\n  ];\n}\nreturn example().map(json=>({json}));"
+      },
+      "id": "0b99a0f4-f272-4ed1-b170-a0fc1052e221",
+      "name": "Ten sample events",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -375,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function triage(records) {\n  function validId(value) {\n    return typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,62}$/i.test(value);\n  }\n  const groups = new Map(), owners = new Map(), blocked = new Set();\n  const normalized = records.map(raw => {\n    const row = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};\n    const id = validId(row.quoteId) ? row.quoteId : null;\n    const event = validId(row.eventId) ? row.eventId : null;\n    const fieldsOk = ['regular','deep','post-renovation'].includes(row.service) &&\n      Number.isInteger(row.area) && row.area >= 1 && row.area <= 500 &&\n      ['normal','rush'].includes(row.urgency);\n    const signature = fieldsOk ? JSON.stringify([row.service,row.area,row.urgency]) : null;\n    if (event) {\n      if (owners.has(event) && owners.get(event) !== id) blocked.add(event);\n      owners.set(event,id);\n    }\n    const clean = {id,event,signature,requested:row.requested === true,priority:row.urgency === 'rush'};\n    if (id) {\n      if (!groups.has(id)) groups.set(id, []);\n      groups.get(id).push(clean);\n    }\n    return clean;\n  });\n  const decisions = new Map();\n  for (const [id, rows] of groups) {\n    let result;\n    if (rows.some(x => !x.requested)) result = ['hold','no_reply_requested'];\n    else if (rows.some(x => !x.event || !x.signature)) result = ['review','invalid_fields'];\n    else if (rows.some(x => blocked.has(x.event))) result = ['review','event_id_conflict'];\n    else if (new Set(rows.map(x => x.signature)).size > 1) result = ['review','changed_quote'];\n    else result = ['draft',rows[0].priority ? 'priority_request' : 'ready_for_review'];\n    decisions.set(id,result);\n  }\n  const handled = new Set(), seen = new Set();\n  return normalized.map(({id,event,requested}, i) => {\n    let [route,reason] = id ? decisions.get(id) : requested ? ['review','invalid_fields'] : ['hold','no_reply_requested'];\n    if (route === 'draft') {\n      if (handled.has(id)) {\n        route='ignore';\n        reason=seen.has(event) ? 'event_replay' : 'repeat_quote';\n      }\n      seen.add(event);\n      handled.add(id);\n    }\n    return {row:i+1,quoteId:id,eventId:event,route,reason};\n  });\n}\nreturn triage($input.all().map(i=>i.json)).map((json,item)=>({json,pairedItem:{item}}));"
+      },
+      "id": "0b99a0f4-f272-4ed1-b170-a0fc1052e222",
+      "name": "Route quote requests",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -130,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows=$input.all().map(r=>r.json);\nconst counts={draft:0, review:0, hold:0, ignore:0};\nfor(const r of rows)counts[r.route]++;\nreturn [{json:{processed:rows.length,counts,rows}}];"
+      },
+      "id": "0b99a0f4-f272-4ed1-b170-a0fc1052e223",
+      "name": "Summarize decisions",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        115,
+        80
+      ]
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Ten sample events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ten sample events": {
+      "main": [
+        [
+          {
+            "node": "Route quote requests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route quote requests": {
+      "main": [
+        [
+          {
+            "node": "Summarize decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

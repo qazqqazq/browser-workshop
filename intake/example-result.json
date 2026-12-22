@@ -1,0 +1,86 @@
+{
+  "runtime": "n8n 2.50.18",
+  "mode": "cli",
+  "status": "success",
+  "output": {
+    "processed": 10,
+    "counts": {
+      "draft": 2,
+      "review": 3,
+      "hold": 3,
+      "ignore": 2
+    },
+    "rows": [
+      {
+        "row": 1,
+        "quoteId": "Q-101",
+        "eventId": "E-01",
+        "route": "draft",
+        "reason": "ready_for_review"
+      },
+      {
+        "row": 2,
+        "quoteId": "Q-101",
+        "eventId": "E-01",
+        "route": "ignore",
+        "reason": "event_replay"
+      },
+      {
+        "row": 3,
+        "quoteId": "Q-101",
+        "eventId": "E-02",
+        "route": "ignore",
+        "reason": "repeat_quote"
+      },
+      {
+        "row": 4,
+        "quoteId": "Q-102",
+        "eventId": "E-03",
+        "route": "review",
+        "reason": "invalid_fields"
+      },
+      {
+        "row": 5,
+        "quoteId": "Q-103",
+        "eventId": "E-04",
+        "route": "hold",
+        "reason": "no_reply_requested"
+      },
+      {
+        "row": 6,
+        "quoteId": "Q-104",
+        "eventId": "E-05",
+        "route": "review",
+        "reason": "changed_quote"
+      },
+      {
+        "row": 7,
+        "quoteId": "Q-104",
+        "eventId": "E-06",
+        "route": "review",
+        "reason": "changed_quote"
+      },
+      {
+        "row": 8,
+        "quoteId": "Q-105",
+        "eventId": "E-07",
+        "route": "draft",
+        "reason": "priority_request"
+      },
+      {
+        "row": 9,
+        "quoteId": "Q-106",
+        "eventId": "E-08",
+        "route": "hold",
+        "reason": "no_reply_requested"
+      },
+      {
+        "row": 10,
+        "quoteId": "Q-106",
+        "eventId": "E-09",
+        "route": "hold",
+        "reason": "no_reply_requested"
+      }
+    ]
+  }
+}
