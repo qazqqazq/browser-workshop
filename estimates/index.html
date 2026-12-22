@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Примеры расчётов · Мастерская</title>
+<meta name="description" content="Пять независимых примеров расчёта стоимости для небольших компаний. Тарифы условные.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#242f32;font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(1060px,93%);margin:29px auto 50px}
+a{color:#355059;text-underline-offset:4px}header,.row,.top,nav,.line,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:35px;font-size:14px}header a{font-weight:620;text-decoration:none}header span,footer{color:#596769}header i{display:inline-block;width:8px;height:8px;background:#a8651f;border-radius:50%;margin-right:8px}
+nav{justify-content:flex-start;gap:7px;margin:12px 0 25px}nav a{font-size:14px;padding:8px 14px;border:1px solid #ccd1cd;border-radius:25px;text-decoration:none;font-weight:560;background:#fff}nav [aria-current]{background:#293e43;color:#fff;border-color:#293e43}nav a:hover{border-color:#223b3e}
+h1{font-size:clamp(34px,4.6vw,51px);line-height:1.04;letter-spacing:-.043em;font-weight:680;margin:0 0 16px}
+.lead{max-width:785px;font-size:18px;margin:0 0 26px;color:#516366}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+section,aside{background:white;border-radius:22px;border:1px solid #dfe1da;padding:26px;min-width:0}aside{background:#193a3c;color:#fff;border:none}h2{font-size:18px;margin:0;letter-spacing:-.018em}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #d28d33;outline-offset:3px}
+#reset{font-size:14px;background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#506364;padding:4px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:19px 15px;margin-top:22px}label{min-width:0;display:grid;gap:8px;font-size:14px;color:#3b494d;font-weight:540;align-content:end}
+select,input:not([type=checkbox]){background:white;border:1px solid #b5c5c6;border-radius:10px;height:50px;width:100%;min-width:0;max-width:100%;padding:0 11px;font-size:16px;font-weight:550;color:#19383d}
+.check,.wide{grid-column:1/-1}.check{display:flex;align-items:center;font-size:16px;cursor:pointer}.check input{accent-color:#193a3c;width:19px;height:19px;margin:1px 5px 1px 0}.check:has(input:disabled){opacity:.6;cursor:auto}
+#art{display:block;width:100%;background:#eef1ed;border-radius:13px;margin:23px 0 0;color:#355555}#art svg{display:block;width:100%;height:auto;max-height:156px}figure{margin:0}figcaption{font-size:14px;color:#536264;margin-top:13px}#calculatedTotal{color:#ffe09f;line-height:1.2;font-size:clamp(29px,3.8vw,42px);font-weight:655;letter-spacing:-.04em;margin:8px 0 20px;overflow-wrap:anywhere}#calculatedTotal[data-state=review]{font-size:30px}
+#lines{padding:10px 0;border-top:1px solid #436162;border-bottom:1px solid #436162;margin:0}.line{padding:6px 0;align-items:baseline;gap:6px 15px;font-size:15px}.line dt{color:#c6d9d4}.line dd{font-weight:580;margin:0;font-variant-numeric:tabular-nums}#note{font-size:14px;color:#dce5e1;margin:15px 0 18px}
+#copy{border:0;border-radius:11px;background:#ffe09f;color:#153333;height:49px;min-width:100%;font-weight:650}#copy:hover{background:#ffebb9}#copy:disabled{opacity:.5;cursor:default}
+.alt{background:none;color:#f6fbf9;border:0;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.actions{margin-top:11px}textarea{width:100%;border-radius:8px;background:white;color:#1b3334;border:none;padding:12px;font-size:15px;margin-top:12px;resize:vertical;min-height:180px}#notice{font-size:14px;color:#ffe09f}
+footer{border-top:1px solid #ccd4d2;padding-top:18px;margin-top:26px;font-size:14px;align-items:flex-start}footer span{max-width:764px}
+[hidden]{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:1fr}section,aside{padding:19px}main{max-width:680px}#fields{gap:13px}header{margin-bottom:22px}.lead{font-size:16px}nav a{padding:7px 12px}.lead{margin-bottom:17px}#art svg{max-height:124px}}
+@media(max-width:500px){main{margin:18px auto 38px}header{font-size:13px;gap:5px}.grid{gap:13px}section,aside{padding:16px;border-radius:16px}nav{gap:6px;margin-bottom:21px}nav a{font-size:13px;padding:6px 10px}#fields{gap:12px;margin-top:16px}label{gap:5px}h1{font-size:32px}.line{font-size:14px}#calculatedTotal{font-size:32px}}
+@media(max-width:385px){#fields{grid-template-columns:1fr}label{font-size:14px}#calculatedTotal[data-state=review]{font-size:25px}nav a{font-size:12px;padding:5px 8px}#art svg{max-height:85px}}
+@media print{body{background:white;color:#111;font-size:13px}header,nav,.actions,button,textarea,#notice,figure,section,footer a{display:none!important}main{width:100%;margin:12px auto}.grid{display:block}aside{border:1px solid #bbb;background:white;color:#111}#calculatedTotal,#note,.line dt{color:#111}.lead{font-size:15px}h1{font-size:26px}#calculatedTotal{font-size:25px}aside{break-inside:avoid}footer{margin-top:18px}}
+</style></head>
+<body><main>
+<header><a href="../">← Другие примеры</a><span><i></i>Демо · условные тарифы</span></header>
+<nav aria-label="Примеры расчёта"></nav>
+<h1 id="title"></h1><p class="lead" id="intro"></p>
+<div class="grid">
+<section>
+<div class="top"><h2>Параметры</h2><button id="reset">Сбросить</button></div>
+<div id="fields"></div>
+<figure><div id="art" aria-hidden="true"></div><figcaption id="caption"></figcaption></figure>
+</section>
+<aside aria-label="Расчёт"><h2>Предварительная стоимость</h2>
+<div id="calculatedTotal" aria-live="polite"></div><dl id="lines"></dl>
+<p id="note"></p>
+<button id="copy">Скопировать расчёт</button>
+<div class="row actions"><button class="alt" id="view">Показать текст</button><button class="alt" id="print">Печать / PDF</button></div>
+<textarea id="message" readonly hidden aria-label="Текст расчёта"></textarea><div role="status" id="notice"></div>
+</aside>
+</div>
+<footer><span>Учебная модель. Все суммы приведены для примера. Расчёт выполняется в браузере. Ничего не отправляется автоматически. Размеры и состав заказа нужно согласовать со специалистом.</span><a href="../">Все демоверсии ↗</a></footer>
+</main><script src="rules.js"></script><script src="ui.js"></script></body></html>
