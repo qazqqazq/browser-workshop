@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Разлом Эхо · Глубина / Игровой интерфейс</title>
+<meta name="description" content="Пример меню снаряжения для вымышленной подводной экспедиции. Соберите комплект, сравните модули и проверьте готовность.">
+<link rel="stylesheet" href="screen.css"><script defer src="gear.js"></script><script defer src="panel.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 46" aria-hidden="true"><path d="M4 13 21 24 38 13M4 24 21 35 38 24M4 3l17 11L38 3" fill="none" stroke="currentColor" stroke-width="4"/><path d="m18 41 3 2 3-2" stroke="currentColor" stroke-width="3"/></svg>ГЛУБИНА</div>
+<span class="mode">СКАФАНДР <span> / </span> 07</span>
+<div class="menu"><button id="restart">Сбросить</button><button id="help"><span aria-hidden="true">?</span> Как играть</button></div></header>
+<main>
+<section class="figure" aria-labelledby="zone">
+<div class="tag"><span></span> ЭКСПЕДИЦИЯ <b id="num">02</b></div>
+<div class="route"><h1 id="zone">Разлом Эхо</h1><p id="objective"></p><button id="change">Сменить маршрут <span aria-hidden="true">↗</span></button></div>
+</section>
+<section class="store" aria-labelledby="modules">
+<div class="intro"><h2 id="modules">Снаряжение</h2><span class="key"><b>✓</b> Установлено</span></div>
+<div id="cells"></div>
+<div class="tip"><span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> Выбор</span> <span><kbd>Enter</kbd> Установить</span></div>
+</section>
+<section class="side" aria-label="Сведения о выбранном модуле">
+<div id="card" aria-live="polite" aria-atomic="true"></div>
+<div id="actions"><button id="apply" class="cta"></button><button id="hint" class="link"></button></div>
+</section>
+</main>
+<footer><span>Игровой прототип · Alesha × Codex · Иллюстрация создана ИИ</span><button id="notes">Разбор интерфейса ↗</button></footer>
+<dialog id="modal" aria-labelledby="modal-heading">
+<div class="modal-head"><h2 id="modal-heading"></h2><button id="close" aria-label="Закрыть" autofocus>×</button></div><div id="body"></div></dialog>
+<noscript>Для выбора модулей включите JavaScript.</noscript>
+</body></html>

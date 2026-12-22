@@ -14,6 +14,9 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Print gallery](./editions/) — compare a layout with its implementation, search a small Russian catalog and preview an email from a selection.
 
+- [Dive kit](./sonar/) lets you compare, equip and inspect modules for an original fictional game.
+- [Graphic design studies](./studies/) includes four slides, two story layouts and a poster for fictional companies.
+
 ## Checks to run
 
 1. Switch the fence length from 85 ft to metres and back. The input should return to 85. Set the value to zero and check that copying is disabled. Restore the example.
