@@ -6,6 +6,7 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Fence planner](https://qazqqazq.github.io/browser-workshop/fence/) changes a simple SVG preview, converts units without accumulating round-off and creates a project summary for copying.
 - [Cleaning estimate](https://qazqqazq.github.io/browser-workshop/cleaning/) calculates in integer cents, applies per-service minimums only when selected, and exposes English and Russian interfaces with a print view.
+- [Print order simulator](https://qazqqazq.github.io/browser-workshop/print/) demonstrates a single-item order with a local state machine. All events are simulated. Run the tests with `node --test print/routing.test.cjs` (Node.js 22+). A real integration needs authenticated notifications, a persistent per-item record and a reconciliation process.
 
 ## Checks to run
 

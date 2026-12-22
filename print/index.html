@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One book, one job · Print order simulator</title>
+<meta name="description" content="Walk through an order, repeated payment alerts, rejected files and uncertain print requests. A simulation using synthetic events.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#17243a;--blue:#263f73;--muted:#52647d;--line:#dce1ea;--paper:#f0f3f8}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(1060px,93%);margin:29px auto 42px}a{color:inherit;text-underline-offset:4px}
+header,.head,.btns,.row,.data,.title,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin-bottom:40px;font-size:15px}.title{font-weight:670;gap:10px;font-size:18px}h1,h2,p{margin:0}
+h1{font-size:clamp(35px,5vw,58px);letter-spacing:-.047em;line-height:1.04;font-weight:650}
+.lede{margin:14px 0 26px;color:var(--muted);max-width:680px;font-size:17px}
+.grid{display:grid;grid-template-columns:310px 1fr;gap:21px;align-items:start}
+section{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.scenarios{padding:21px}h2{font-size:18px;letter-spacing:-.4px;font-weight:650}
+button{color:var(--ink);font:inherit;font-weight:600;cursor:pointer;background:white;border-radius:12px;border:1px solid var(--line);padding:11px 15px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid #a35402;outline-offset:3px}
+#cases{display:grid;gap:9px;margin:17px 0}
+#cases button{display:grid;gap:3px;text-align:left}
+#cases button[aria-pressed=true]{background:#e8eefb;border-color:#26487c;box-shadow:inset 0 0 0 1px #26487c;color:#163665}
+#cases button:hover{border-color:#26487c}small{display:block;color:var(--muted);font-size:13px;font-weight:425;line-height:1.4}
+.header{background:#1b335c;padding:23px 26px 21px;color:#fff}
+.head{margin-bottom:23px}.head small{color:#c7d7f3}#state{color:#ffdc8c;padding:5px 11px;text-align:center;border-radius:24px;background:#ffffff13;font-weight:600;font-size:14px}
+.data{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;gap:9px}
+.data small{font-size:13px;color:#c5d5ef}.data b{font-size:28px;line-height:1.2;font-weight:600}
+.controls{padding:18px 24px}.row{align-items:flex-start;margin-bottom:15px}
+.btns{gap:7px;flex-wrap:wrap;justify-content:flex-start}.btns button{font-size:14px;padding-inline:14px}
+#run{background:#214584;color:white;border:1px solid #214584}#run:hover{background:#102e65}#next:disabled{opacity:.5;cursor:default}
+#reset{border:0;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding-inline:3px;color:var(--muted)}
+#explain{font-size:14px;color:#435879;border-radius:10px;padding:12px 14px;background:#f3f6fb;margin:0 0 18px}
+ol{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:15px}
+li{display:flex;gap:12px;align-items:flex-start;line-height:1.25}li strong{font-size:15px;font-weight:635}li small{font-size:14px;margin-top:3px}li>span:first-child{width:26px;height:26px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;font-weight:650;font-size:13px;background:#e6edf9;color:#24487b}li.warn>span:first-child{background:#ffe5d5;color:#8f3506}li.hold>span:first-child{background:#ffefb5;color:#684906}li.ok>span:first-child{background:#d6f1db;color:#1c6030}
+footer{margin-top:24px;color:var(--muted);font-size:13px;align-items:start}footer p{max-width:700px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#cases{grid-template-columns:1fr 1fr}.scenarios{padding:17px}.grid{gap:14px}#cases button{font-size:15px;padding:11px}header{margin-bottom:25px}main{margin-top:19px}.controls,.header{padding:18px}.data small{font-size:12px}.data b{font-size:24px}.lede{font-size:16px;margin-bottom:17px}.head{margin-bottom:15px}footer{flex-wrap:wrap}header{font-size:14px}.title{font-size:16px}}
+@media(max-width:400px){#cases button{font-size:14px}#cases button small{font-size:12px}.btns button{padding-inline:10px}.header,.controls{padding:14px}.data{gap:7px}.data small{overflow-wrap:anywhere}.head{gap:6px}.head h2{font-size:16px}#state{font-size:12px}#cases button{padding:9px}}
+</style></head>
+<body><main>
+<header><div class="title"><svg width="30" height="32" viewBox="0 0 30 32" fill="none" aria-hidden="true"><rect x="3" y="2" width="24" height="28" rx="4" fill="#204581"/><path d="M8 3v26" stroke="#b9cff1" stroke-width="2"/><path d="M13 9h9m-9 5h6" stroke="#ffdc8c" stroke-width="2" stroke-linecap="round"/></svg>Print simulator</div><a href="../">All examples ↗</a></header>
+<h1>One book, one print job</h1>
+<p class="lede">A shop receives two payment notifications for the same book. Does it print twice? Step through the decision or run the entire example.</p>
+<div class="grid">
+<section class="scenarios"><h2>Choose a scenario</h2>
+<div id="cases"><button data-case="duplicate">Duplicate payment event<small>One order, three notifications.</small></button>
+<button data-case="timeout">Printer timeout<small>The printer may have accepted the job.</small></button>
+<button data-case="rejected">Invalid cover<small>Hold the order until files pass.</small></button>
+<button data-case="normal">Normal order<small>From payment to shipment.</small></button></div>
+<small>Each scenario uses one fictional order for one book. All files and network responses are simulated.</small>
+</section>
+<section>
+<div class="header" aria-live="polite">
+<div class="head"><div><small>ORDER #1042</small><h2>Personalized book × 1</h2></div><div id="state"></div></div>
+<div class="data"><div><small>Requests</small><b id="attempts"></b></div><div><small>Print jobs</small><b id="jobs"></b></div><div><small>Blocked</small><b id="held"></b></div><div><small>Alerts</small><b id="notices"></b></div></div>
+</div>
+<div class="controls">
+<div class="row"><div class="btns"><button id="run">Run all steps</button><button id="next">Next step</button></div><button id="reset">Reset</button></div>
+<p id="explain"></p><div class="row"><h2>Event log</h2><small id="progress"></small></div>
+<ol id="events" aria-live="polite"></ol>
+</div>
+</section></div>
+<footer><p>Local simulation only. Reloading resets the order. Production use would require persistent storage, verified incoming events, an actual printer integration and reconciliation with its records.</p><a href="https://github.com/qazqqazq/browser-workshop/tree/main/print">Code & tests ↗</a></footer>
+</main>
+<script src="routing.js"></script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const messages={normal:'Only confirmed payments with valid cover and interior files can proceed.',duplicate:'Track each delivery and the underlying order item. A new event ID for an existing book must not create another print job.',timeout:'An unanswered request may already have reached the printer. Check the existing job before sending anything again.',rejected:'Hold the job, flag the file problem and resume after the corrected files pass.'};
+const labels={created:'Waiting',paid:'Paid',ready:'Files ready',rejected:'Check files',unknown:'Unconfirmed',accepted:'Accepted',shipped:'Shipped'};
+let chosen='duplicate',order,step;
+function render(){
+ document.querySelectorAll('[data-case]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.case===chosen)));
+ for(const k of ['attempts','jobs','held','notices'])$(k).textContent=order[k];
+ $('state').textContent=labels[order.state];$('progress').textContent=step+' of '+sequences[chosen].length;
+ $('next').disabled=step>=sequences[chosen].length;$('run').textContent=step===0?'Run all steps':'Replay all';
+ $('explain').textContent=messages[chosen];
+ $('events').replaceChildren();const events=order.history.length?order.history:[{kind:'normal',label:'Ready to begin',reason:'Choose Next step to inspect the first event.'}];
+ events.forEach((v,i)=>{
+  const li=document.createElement('li'),num=document.createElement('span'),txt=document.createElement('span'),label=document.createElement('strong'),desc=document.createElement('small');
+  label.textContent=v.label;desc.textContent=v.reason;num.textContent=order.history.length?i+1:'–';
+  li.className=v.kind;txt.append(label,desc);li.append(num,txt);$('events').append(li)
+ });
+}
+function reset(){step=0;order=newOrder();render()}
+function advance(){if(step<sequences[chosen].length)order=route(order,sequences[chosen][step++]);render()}
+document.querySelectorAll('[data-case]').forEach(n=>n.onclick=()=>{chosen=n.dataset.case;reset()});
+$('reset').onclick=reset;$('next').onclick=advance;$('run').onclick=()=>{reset();while(step<sequences[chosen].length)advance()};reset();
+</script></body></html>
