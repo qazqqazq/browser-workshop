@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Парк 06 · Сверка ведомостей</title>
+<meta name="description" content="Шесть вагонов в двух ведомостях. Найдите лишние и пропущенные записи, сравните первичные данные и сохраните сверку. Учебная задача с вымышленными номерами.">
+<style>
+*{box-sizing:border-box}html{--bg:#f4f4ef;--ink:#172a2a;--grey:#4a625e;--line:#cbd4ce;--accent:#d8f485;--green:#006151;--red:#a9351a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1150px,93%);margin:0 auto;padding:18px 0 42px}header,.row,.cap,.stats,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:0 0 16px}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.7px}.logo svg{width:37px}
+small,.small,.muted,footer{font-size:14px;color:var(--grey)}.up{font-size:11px;letter-spacing:1.55px;font-weight:700;text-transform:uppercase}
+h1,h2,p{margin:0}h1{font-size:clamp(34px,4vw,55px);line-height:1.06;font-weight:620;letter-spacing:-.052em}
+h2{font-size:23px;letter-spacing:-.04em;font-weight:650;line-height:1.16}p{line-height:1.45}
+.head{margin:26px 0 22px;align-items:end;flex-wrap:wrap}.head p{margin:10px 0 0;font-size:17px}
+button{color:inherit;border:1px solid #aebfb7;min-height:44px;background:white;border-radius:9px;font:inherit;font-weight:550;font-size:15px;cursor:pointer;padding:9px 16px;display:inline-flex;align-items:center;gap:10px;justify-content:center}
+button:hover{border-color:var(--green);box-shadow:0 1px 5px #224e4714}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #2777d8;outline-offset:3px}
+button:active{transform:translateY(1px)}.download{background:var(--ink);color:white;border-color:transparent}.download:hover{background:#234e44}
+.dark{background:var(--ink);color:white;padding:23px 26px 18px;border-radius:17px;overflow:hidden}
+.stats{align-items:flex-start;justify-content:flex-start;gap:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{border-left:1px solid #47605b;padding-left:clamp(15px,3vw,40px);display:flex;align-items:center;gap:18px;min-height:58px}.stat:first-child{padding-left:0;border-left:0}.stat b{font:500 clamp(41px,5.3vw,67px)/1 Arial;letter-spacing:-3px}
+.stat span{font-size:15px;color:#dfe9e6;line-height:1.22}.stat:last-child b{color:#ffb194}.done .stat:last-child b{color:var(--accent)}
+.lineup{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));column-gap:5px;margin:17px 0 0}
+.wagon{color:var(--accent);text-align:center;min-width:0}.wagon svg{display:block;width:100%;margin:auto}
+.wagon p{font-size:14px;color:#deebe6;margin-top:3px}.wagon.repeat{color:#ffbf66}.wagon.missing{color:#97b3af}.wagon.more{color:#ff9173}
+.wagon:not(.same) p{color:currentColor;font-weight:520}.notice{margin:17px 0 0;padding-top:13px;border-top:1px solid #45615b;display:flex;gap:9px;align-items:baseline;color:#eff4ed;font-size:15px}.notice b{color:var(--accent)}
+.panels{margin:18px 0 20px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article{padding:21px 23px 22px;border:1px solid var(--line);background:#fff;border-radius:16px;min-width:0;display:flex;align-items:flex-start;flex-direction:column}
+article .cap{width:100%;margin-bottom:13px}article .up{color:#905006}article+article .up{color:var(--red)}article.ok .up{color:var(--green)}
+article p{margin:9px 0 17px;color:var(--grey);max-width:54ch;font-size:16px}article button{margin-top:auto;background:#e6eee9;color:#163f35;border:1px solid #e6eee9;text-align:left}article.ok button{border-color:var(--line);background:white}
+.num,td{font-variant-numeric:tabular-nums}.num{font-size:14px;color:var(--grey)}.num b{color:var(--ink)}
+summary{cursor:pointer;min-height:44px;padding:12px 0;font-size:18px;font-weight:630;letter-spacing:-.03em}
+details{border-top:1px solid #bfcfc4}details>p{margin:0 0 12px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:15px}th,td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:middle}th{font-size:13px;color:var(--grey);font-weight:550}
+tr.flag td:last-child{color:#9e3f17}td:last-child{font-weight:530}td.lost{color:var(--red)}tfoot td{font-weight:580}
+footer{align-items:flex-start;margin-top:15px;padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}a{color:var(--green);text-underline-offset:3px}footer p{max-width:74ch}
+@media(max-width:870px){
+.stat{gap:12px;padding-left:13px}.stat span{font-size:13px}.dark{padding:19px 17px}.wagon p{font-size:12px}
+article{padding:18px}.row.head{align-items:flex-start}.head p{font-size:16px}.panels{gap:12px}
+}
+@media(max-width:690px){
+body{font-size:15px}main{width:92%;padding-top:12px}.logo{font-size:17px}.logo svg{width:30px}
+header .small{font-size:12px}.head{margin:20px 0 14px;gap:14px}.head .pair{justify-content:flex-start;width:100%}.head p{font-size:15px}
+button{padding:9px 14px;font-size:14px}.head button{flex:1}
+.dark{padding:16px 14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:11px}.stat:nth-child(odd){padding-left:0;border:0}
+.stat{min-height:40px}.stat b{font-size:42px}
+.lineup{display:flex;justify-content:center;flex-wrap:wrap;row-gap:8px;column-gap:0;margin-top:18px}.wagon{width:25%}.wagon svg{max-width:115px}.wagon p{font-size:11px;letter-spacing:-.25px}.lineup.six .wagon{width:33.333%}
+.notice{font-size:14px;line-height:1.35;align-items:flex-start;display:block;margin-top:13px}.notice b{display:block;margin-bottom:4px}
+.panels{grid-template-columns:1fr;margin-top:13px}.up{font-size:10px;letter-spacing:.72px}.num{font-size:12px}.cap{gap:7px}article p{font-size:15px;margin-bottom:12px}article button{width:100%}
+th,td{padding:8px 4px;font-size:13px}th{font-size:12px}th:last-child{width:37%}
+table{table-layout:fixed}th:first-child{width:12%}th:nth-child(2){width:24%}th:nth-child(3){width:27%}td,th{overflow-wrap:anywhere;line-height:1.35}footer,.muted{font-size:13px}
+}
+@media(max-width:360px){.dark{padding:14px 10px}.stat span{font-size:12px}.stat{gap:10px}.wagon p{font-size:10px}.head .pair{gap:8px}.pair button{padding:8px 7px}.num{font-size:11px}.head h1{font-size:32px}.cap{align-items:baseline;flex-wrap:wrap}.panels article{padding:15px}}
+</style></head>
+<body><main>
+<header><div class="logo"><svg viewBox="0 0 42 32" aria-hidden="true"><rect width="42" height="32" fill="#172a2a" rx="8"/><path d="M7 22L15 10H22L14 22ZM20 22L28 10H35L27 22Z" fill="#d8f485"/></svg>Парк 06</div><span class="small">Учебные данные · 1 ведомость</span></header>
+<div class="row head"><div><h1>Сверка вагонов</h1><p>Сравните номера в реестре и в ведомости. Подтвердите каждую правку отдельно.</p></div>
+<div class="pair"><button type="button" id="reset">Сначала</button><button type="button" class="download" id="save"><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1V12M4 8L8 12L12 8M1 14V17H15V14" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>Скачать CSV</button></div></div>
+<div class="dark" id="dashboard"><div class="stats">
+<div class="stat"><b id="expected">6</b><span>Вагонов<br>в реестре</span></div>
+<div class="stat"><b id="active">7</b><span>Строк<br>в расчёте</span></div>
+<div class="stat"><b id="distinct">6</b><span>Разных<br>номеров</span></div>
+<div class="stat"><b id="diff">3</b><span>Номеров<br>на проверку</span></div></div>
+<div class="lineup" id="lineup"></div>
+<div class="notice" role="status" id="notice"></div></div>
+<div class="panels">
+<article id="dup"><div class="cap"><span class="up">01 · Повтор</span><span class="num">Строки <b>2 и 3</b></span></div>
+<h2>Две записи с номером В-202</h2>
+<p>Обе строки ссылаются на один талон № 82. В учебной задаче строка 3 — копия. Её можно исключить из итога, сохранив исходник.</p>
+<button type="button" id="dedupe">Исключить повтор</button></article>
+<article id="number"><div class="cap"><span class="up">02 · Расхождение</span><span class="num">Строка <b>7</b></span></div>
+<h2>В-207 вместо В-205</h2><p>В реестре есть В-205, а в ведомости на его месте В-207. В учебном акте № 14 указан В-205. Исправление требует подтверждения.</p>
+<button type="button" id="repair">Исправить по акту</button></article>
+</div>
+<details open><summary>Исходные строки и результат</summary><p class="muted">Порядок строк не влияет на результат. В реестре шесть записей от В-201 до В-206.</p>
+<table><thead><tr><th>№</th><th>Было</th><th>В расчёте</th><th>Проверка</th></tr></thead><tbody id="source"></tbody></table>
+</details>
+<footer><p>Иллюстрация на вымышленных номерах. Все изменения действуют до перезагрузки. Сервис работает локально, без подключения к системам перевозчика.</p><span>Пример с помощью ИИ · <a href="../" id="back">Другие работы</a></span></footer>
+</main>
+<script>
+'use strict';
+const Inventory=(()=>{
+  const reference=Object.freeze(['В-201','В-202','В-203','В-204','В-205','В-206']);
+  const rows=Object.freeze(['В-201','В-202','В-202','В-203','В-204','В-206','В-207']);
+  function compare(plan,raw,corrections={}){
+    const valid=s=>typeof s==='string'&&/^В-[0-9]{3}$/.test(s);
+    if(!(Array.isArray(plan)&&plan.length&&plan.every(valid)&&new Set(plan).size===plan.length&&Array.isArray(raw)&&raw.every(valid)))throw TypeError('Неверные данные');
+    for(let [k,v] of Object.entries(corrections)){
+      if(!(Number.isInteger(+k)&&String(+k)===k&&+k>=1&&+k<=raw.length&&(v===null||valid(v))))throw TypeError('Неверная правка');
+    }
+    const items=raw.map((value,i)=>({line:i+1,value,current:Object.hasOwn(corrections,i+1)?corrections[i+1]:value}));
+    const ids=items.map(x=>x.current).filter(x=>x!==null);
+    const group=[...new Set([...plan,...ids])].map(code=>{
+      const lines=items.filter(x=>x.current===code).map(x=>x.line),listed=plan.includes(code);
+      const note=!listed?'Вне списка':!lines.length?'Пропущен':lines.length===1?'Совпадает':'Повтор';
+      return {code,lines,listed,note,repeat:Math.max(0,lines.length-1)};
+    });
+    const extra=group.filter(g=>!g.listed),missing=group.filter(g=>!g.lines.length),duplicates=group.filter(g=>g.repeat>0);
+    const distinct=new Set(ids).size, repeated=ids.length-distinct;
+    return {group,items,expected:plan.length,active:ids.length,distinct,repeated,extra,missing,duplicates,matched:plan.length-missing.length,ok:!extra.length&&!missing.length&&!duplicates.length};
+  }
+  function report({dup=false,number=false}={}){
+    const edit={};
+    if(dup)edit[3]=null;
+    if(number)edit[7]='В-205';
+    return compare(reference,rows,edit);
+  }
+  function csv(s){
+    const body=[['Строка','Исходный номер','После сверки','Решение','Результат сверки']];
+    s.items.forEach(({line,value,current})=>{
+      const g=s.group.find(k=>k.code===current);
+      body.push([line,value,current||'',current===null?'Исключена из итога':current===value?'Без изменений':'Исправлен номер',!g?'Копия':g.note+(g.repeat&&!g.listed?' и повтор':'')]);
+    });
+    for(const g of s.missing)body.push(['','','','Нет в фактической ведомости',g.note+' '+g.code]);
+    return '\ufeff'+body.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n')+'\r\n';
+  }
+  return {reference,rows,compare,report,csv};
+})();
+if(typeof module!=='undefined')module.exports=Inventory;
+const $=id=>document.getElementById(id);
+const state={dup:false,number:false};
+function wagon(g){
+ let type=g.repeat?'repeat':!g.listed?'more':!g.lines.length?'missing':'same';
+ let light=type==='missing', c=light?'#cee1d7':'#162c28';
+ const body=light?'fill="none" stroke="currentColor" stroke-width="2.3" stroke-dasharray="6 4"':'fill="currentColor"';
+ const art='<svg viewBox="0 0 142 84" role="img" aria-label="'+g.code+'">'+
+ '<path d="M0 79H142" stroke="#68827d" stroke-width="2"/>'+
+ '<g stroke="#adbfba" stroke-width="2.3" fill="none"><path d="M7 64H135M0 61H9M133 61H142"/><circle cx="23" cy="71" r="6"/><circle cx="39" cy="71" r="6"/><circle cx="103" cy="71" r="6"/><circle cx="119" cy="71" r="6"/></g>'+
+ '<path d="M9 10Q9 5 14 5H128Q133 5 133 10V47L124 59H18L9 47Z" '+body+'/>'+
+ '<path d="M13 13H129M21 5V15M121 5V15M19 48H123M32 48V57M106 48V57M70 48V57" fill="none" opacity=".55" stroke="'+c+'" stroke-width="2"/>'+
+ '<text fill="'+c+'" x="71" y="40" font-weight="700" font-family="Arial,sans-serif" font-size="26" text-anchor="middle" letter-spacing="-0.6">'+g.code+'</text></svg>';
+ return '<div class="wagon '+type+'">'+art+'<p>'+({same:'В списке',missing:'Пропущен',repeat:'2 записи',more:'Вне списка'})[type]+'</p></div>'
+}
+function draw(){
+ const s=Inventory.report(state);
+ for(let key of ['expected','active','distinct'])$(key).textContent=s[key];
+ $('diff').textContent=s.group.filter(g=>g.note!=='Совпадает').length;
+ $('lineup').innerHTML=s.group.map(wagon).join('');
+ $('lineup').classList.toggle('six',s.group.length===6);
+ $('dashboard').classList.toggle('done',s.ok);
+ const msg=s.ok?['Ведомости совпали.','Все шесть номеров на месте, повтор исключён. В отчёте сохранены все исходные строки.']
+ :state.number?['Остался повтор.','Все шесть номеров совпали. В-202 встречается дважды. Проверьте строки 2 и 3.']
+ :state.dup?['Совпадают только пять номеров.','Строк теперь шесть, но в ведомости по-прежнему отсутствует В-205 и есть лишний В-207.']
+ :['Совпадают только пять номеров.','В обоих списках шесть разных номеров. Один повтор, один пропуск и один лишний номер.'];
+ $('notice').innerHTML='<b>'+msg[0]+'</b><span>'+msg[1]+'</span>';
+ for(const [k,id,title,closed,action,undo] of [['dup','dedupe','01 · Повтор','01 · Копия исключена','Исключить повтор','Вернуть строку 3'],['number','repair','02 · Расхождение','02 · Номер уточнён','Исправить по акту','Отменить исправление']]){
+  $(id).textContent=state[k]?undo:action;$(k).classList.toggle('ok',state[k]);$(k).querySelector('.up').textContent=state[k]?closed:title;
+ }
+ $('source').innerHTML=s.items.map(({line,value,current})=>{
+  const g=s.group.find(k=>k.code===current);
+  const flag=!!g&&g.note!=='Совпадает';
+  const label=!g?'Копия исключена':current!==value?'Сверено по акту':g.note;
+  return '<tr class="'+(flag?'flag':'')+'"><td>'+line+'</td><td>'+value+'</td><td>'+(current||'—')+'</td><td>'+label+'</td></tr>'
+ }).join('')+s.missing.map(g=>'<tr class="flag"><td>—</td><td>—</td><td class="lost">—</td><td>Нет '+g.code+'</td></tr>').join('');
+}
+$('dedupe').onclick=()=>{state.dup=!state.dup;draw()};
+$('repair').onclick=()=>{state.number=!state.number;draw()};
+$('reset').onclick=()=>{state.dup=state.number=false;draw()};
+$('save').onclick=()=>{
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([Inventory.csv(Inventory.report(state))],{type:'text/csv;charset=utf-8'}));
+ link.href=url;link.download='register-check.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
+};
+if(location.protocol==='file:')$('back').parentElement.textContent='Пример подготовлен с помощью ИИ';
+draw();
+
+</script>
+</body></html>

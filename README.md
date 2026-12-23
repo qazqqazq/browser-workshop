@@ -28,6 +28,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [One scale](./measure/) compares two treadmill belts on a shared scale. The interactive example shows how the speed increment differs between models. Only the diagram uses published product dimensions. References appear below the comparison.
 
+- [Wagon inventory](./register/) compares two lists of fictitious asset IDs. Approve or undo each correction independently and download a local report with the original values and the decisions. The included checks cover every sequence of up to six rows with three reference codes and one out-of-list code.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
