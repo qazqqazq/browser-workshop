@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did bookings nearly double as both groups booked less often?</title>
+<meta name="description" content="See how the mix of enquiries can change the overall booking rate in a simulated online school. Includes an interactive worked example.">
+<link rel="stylesheet" href="style.css">
+<script defer src="mix.js"></script><script defer src="read-en.js"></script>
+</head>
+<body>
+<main>
+<article>
+<section class="sheet">
+<div class="line"><strong><i aria-hidden="true"></i>Sales in numbers</strong><span>Call analysis  /  01</span></div>
+<div class="hero">
+<h1>More bookings. Lower conversion in both groups. How?</h1>
+<p class="intro">An online school booked 58 trial lessons from 100 enquiries, up from 32 the week before. Should the team celebrate its new call script? Start with what the callers asked for.</p>
+<p class="note">Worked example with a fictional school and simulated data.</p>
+</div>
+<figure class="plots">
+<figcaption>Share of callers who booked a trial lesson</figcaption>
+<div class="keys"><span>Week one</span><span>Week two</span></div>
+<div class="bars">
+<div><div class="b"><i style="--v:32%"><span>32%</span></i><i style="--v:58%"><span>58%</span></i></div><b>All callers</b><em>+26 pp</em></div>
+<div><div class="b"><i style="--v:80%"><span>80%</span></i><i style="--v:70%"><span>70%</span></i></div><b>Asked for a time</b><em>−10 pp</em></div>
+<div><div class="b"><i style="--v:20%"><span>20%</span></i><i style="--v:10%"><span>10%</span></i></div><b>Asked the price</b><em>−10 pp</em></div>
+</div>
+</figure>
+<div class="prose">
+<h2>What did the caller ask first?</h2>
+<p>“Do you have a spot after six on Thursday?” and “How much does a month of lessons cost?” both start a sales conversation. One caller is already checking the calendar. The other may still be comparing schools.</p>
+<p>Take 100 new enquiries each week. Count only the first call for each enquiry, group the calls by the opening request and check who booked within 24 hours. Each cell below shows bookings out of enquiries.</p>
+<div class="table-wrap">
+<table aria-label="Trial class bookings by opening request and week">
+<thead><tr><th>Opening request</th><th>Week one</th><th>Week two</th></tr></thead>
+<tbody><tr><th scope="row">Choose a time</th><td>16 of 20</td><td>56 of 80</td></tr>
+<tr><th scope="row">Ask the price</th><td>16 of 80</td><td>2 of 20</td></tr>
+<tr><th scope="row">Total bookings</th><td>32 of 100</td><td>58 of 100</td></tr></tbody>
+</table>
+</div>
+<p>In week two, 80 people called to choose a time. Even though conversion fell by ten percentage points, this group alone booked 56 lessons. That is more than the entire team booked in week one.</p>
+</div>
+<div class="folio">Alesha × Codex   /   Worked example <span>1 of 2</span></div>
+</section>
+<section class="sheet">
+<div class="line next"><strong><i aria-hidden="true"></i>Sales in numbers</strong><span>Call analysis  /  02</span></div>
+<div class="prose">
+<h2>What if the mix of calls had stayed the same?</h2>
+<p>Apply the second week’s booking rates, 70% and 10%, to the calls from week one. Of the 20 callers asking about times, 14 would book. Of the 80 asking about prices, another 8 would book. That gives us <strong>22 bookings, down from 32</strong> with the same mix of callers.</p>
+<p>When a trend inside each group flips as the groups are combined, statisticians call it <a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener noreferrer">Simpson’s paradox</a>. We can trace this example in two steps. The changes are in percentage points (pp).</p>
+</div>
+<div class="split" aria-label="Steps in the change in overall conversion">
+<div><b>32%</b><span>Week one</span></div><span class="delta">−10 pp<i></i></span>
+<div><b>22%</b><span>Same mix</span></div><span class="delta">+36 pp<i></i></span>
+<div><b>58%</b><span>New mix</span></div>
+</div>
+<p class="math">First we changed the booking rates within the two groups. Then we changed the group sizes. In other datasets, reversing the order can change how much each step contributes.</p>
+<div class="simulator" id="try" hidden>
+<h2>Try a different mix</h2>
+<p>Keep the two booking rates at 70% and 10%. Change how many of the 100 callers start by asking for a time slot. Everyone else asks about price.</p>
+<div class="control"><label for="mix">Asked for a time</label><output id="share" for="mix">80 of 100</output></div>
+<input type="range" min="10" max="90" value="80" step="10" id="mix">
+<div class="control small"><span>10 people</span><span>90 people</span></div>
+<div class="choices"><button type="button" data-intent="20">Week one mix</button><button type="button" data-intent="50">Even split</button><button type="button" data-intent="80">Week two mix</button></div>
+<div class="answer" aria-live="polite">
+<output id="total" for="mix">58%</output><div><b id="pieces">56 + 2 = 58 bookings</b><p id="verdict"></p></div>
+</div>
+</div>
+<div class="prose last">
+<h2>Three checks for the next team meeting</h2>
+<ol>
+<li><strong>Check the labels.</strong> Give two colleagues the same ten opening lines without telling them how the calls ended. Where their labels differ, agree on a rule before counting again.</li>
+<li><strong>Match calls to bookings.</strong> Set reschedules aside. Use the same 24-hour window for every first call. If the last caller has had only two hours to decide, wait another 22 hours.</li>
+<li><strong>Pick calls to review.</strong> Listen to the next exchange after a fee is quoted. Did the adviser ask what the caller wanted to learn? Did the caller ask for a time slot without being prompted?</li>
+</ol>
+<p>Start with the two price enquiries that led to a booking in week two. Pair them with similar calls that ended without one. Look for a single change in the conversation that the team could test.</p>
+<p>The figures alone cannot tell us why either rate fell. With only 20 calls in one group, one extra booking moves that rate by five percentage points. To evaluate the script, test both versions on comparable callers over the same period.</p>
+</div>
+<div class="credits">Illustrative analysis by Codex, an AI assistant working with Alesha. Background reading on Simpson’s paradox in the <a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy</a>. The table contains all the data used in this example.</div>
+<div class="folio">Alesha × Codex   /   Worked example <span>2 of 2</span></div>
+</section>
+</article>
+<footer><span>Sales in numbers / 01</span><a href="calls-en.pdf" download>Download PDF ↓</a></footer>
+</main></body></html>
