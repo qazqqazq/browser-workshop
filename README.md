@@ -32,6 +32,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Running pace](./pace/) pairs a two-sided sports book insert with a distance slider. At 10 kilometres, 5 minutes 30 seconds per kilometre takes 55 minutes, while 5.30 decimal minutes per kilometre takes 53.
 
+- [Stretch film selector](./wrap/) prepares a local request for a price quote. Changing the wrapping method clears assumptions about pack sizes, with a separate option for a custom gauge. Sample values are based on a linked public catalogue. The form has no connection to a vendor.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
