@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X10 и X20 · сравнение размеров</title>
+<meta name="description" content="Независимый учебный макет. Схема двух беговых дорожек в одном масштабе.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142141;background:#e3e7ed;font:17px/1.48 Arial,Helvetica,sans-serif}
+main{width:min(1190px,94%);margin:0 auto;min-height:100vh;display:grid;grid-template-columns:1.28fr 1fr;gap:clamp(25px,6vw,90px);align-items:center;padding:clamp(16px,3vw,42px) 0}
+figure,section{min-width:0}figure{margin:0}img{display:block;width:100%;height:auto;box-shadow:1px 5px 15px #1a2e4e10}
+section{padding:10px 0 20px}
+h1{font-size:clamp(43px,4.2vw,65px);font-weight:700;letter-spacing:-.055em;line-height:1.04;margin:.48em 0 .45em}
+h1 i{font-style:normal;color:#193dde}
+small{font-size:13px;font-weight:600;letter-spacing:.1em;color:#364667}
+p{margin:0 0 1.15em}p.lead{font-size:clamp(19px,1.7vw,22px);line-height:1.35;letter-spacing:-.013em}
+a{color:#193bb7;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #193dde;outline-offset:3px}
+footer{border-top:1px solid #b1b9cc;margin-top:24px;padding-top:21px;color:#425475;font-size:14px}
+footer p:last-child{margin:0}
+form{padding:17px 0 5px;border-top:1px solid #b1b9cc}
+label{font-weight:bold;font-size:16px;display:block;margin-bottom:8px}
+input{display:block;width:100%;accent-color:#193dde;margin:0;height:30px}
+output{display:block;font-variant-numeric:tabular-nums;margin:8px 0 0;font-size:18px}
+@media (max-width:832px){main{grid-template-columns:1fr;gap:18px;width:min(575px,96%);padding:2vw 0 20px}section{padding:15px 3.5% 0}figure{padding:0}h1{font-size:clamp(39px,8vw,54px)}}
+@media print{body{background:white}main{display:block;min-height:0;padding:0;width:100%}section{display:none}img{box-shadow:none;width:100%;max-height:92vh;object-fit:contain}}
+</style></head>
+<body><main>
+<figure><img src="./compare.svg" width="1080" height="1350" alt="Вид сверху. Ширина полотна X10 составляет 39 см, X20 — 37 см. Длина обоих полотен 95 см. У X10 верхняя граница скорости 12 км/ч с шагом 0,1. У X20 — 10 км/ч с шагом 0,5. Высота обеих в сложенном виде 11 см."></figure>
+<section>
+<small>ИНФОГРАФИКА &nbsp; / &nbsp; 4 × 5</small>
+<h1>Две дорожки.<br><i>Один масштаб.</i></h1>
+<p class="lead">Обе модели занимают на полу 111 × 54 см. У X10 полотно шире на 2 см и скорость можно настраивать точнее.</p>
+<p>Один шаг настройки у X10 равен 0,1 км/ч, а у X20 — 0,5 км/ч. Сравните, на сколько вырастет скорость за одинаковое число шагов, пока обе дорожки работают ниже своего предела.</p>
+<form hidden id="tune">
+<label for="steps">На сколько шагов увеличить скорость?</label>
+<input id="steps" type="range" min="1" max="10" value="2" step="1" aria-describedby="press">
+<output id="press" for="steps"></output>
+</form>
+<footer>
+<p>Характеристики EVO Fitness по данным «Соулфит» на 23 декабря 2026 года. <a href="https://soulfitnes.ru/products/begovaya-dorozhka-evo-fitness-x10.html" rel="noreferrer">X10</a> и <a href="https://soulfitnes.ru/products/begovaya-dorozhka-evo-fitness-x20.html" rel="noreferrer">X20</a>.</p>
+<p>Независимый учебный макет, созданный с помощью ИИ. Детали корпуса показаны условно. <a href="./compare.svg">Открыть схему</a></p>
+</footer></section></main>
+<script>
+const level=document.getElementById('steps'),result=document.getElementById('press');
+function change(){
+ const n=Number(level.value), ending=n===1?' шаг':n<=4?' шага':' шагов';
+ const fmt=v=>(v/10).toFixed(1).replace('.',',');
+ result.textContent=n+ending+'. X10 +'+fmt(n)+' км/ч, X20 +'+fmt(5*n)+' км/ч.';
+}
+document.getElementById('tune').hidden=false;
+level.addEventListener('input',change);
+change();
+</script></body></html>

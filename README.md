@@ -26,6 +26,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Shift report](./crew/) shows how a short daily work message becomes one approved row. A small local classifier suggests one of four job types. Rule-based checks and a confirmation step handle missing or ambiguous quantities. This example runs entirely in memory and has no Telegram connection.
 
+- [One scale](./measure/) compares two treadmill belts on a shared scale. The interactive example shows how the speed increment differs between models. Only the diagram uses published product dimensions. References appear below the comparison.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
@@ -35,4 +37,4 @@ Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22
 3. Switch languages. The quantities and selected service should remain in place.
 4. Open print preview. Only the estimate should be printable, with no editor or action buttons.
 
-All figures and identities are illustrative. No live orders or enquiries are sent. The prototypes are independent and unaffiliated with any vendor.
+Most figures are illustrative. Public information used in individual examples is attributed on the relevant page. No live orders or enquiries are sent. The prototypes are independent and unaffiliated with any vendor.
