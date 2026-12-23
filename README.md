@@ -22,6 +22,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Minimum charges](./minimum/) compares three ways of pricing the same job. The rates in each language are independent teaching examples.
 - [Berry express](./train/) is a printable railway puzzle. Try the six possible routes, then look for the only one that costs exactly ten pieces of coal.
 
+- [Midnight Post](./midnight/) is an illustrated bilingual quiz. Read the postcard, ask the room to vote and press 1, 2 or 3. Enter advances after voting. The clock is optional. The help panel links to the sources.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
