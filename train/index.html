@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Морс-экспресс · Задача в дорогу</title>
+<meta name="description" content="Помогите паровозу довезти морс до маяка. Головоломка для детского меню с интерактивной проверкой маршрута.">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1440px,94%);background:#f5f2e7;color:#152f46;font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,footer,.between,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{margin:30px 0 24px}footer{margin:21px 0 30px;font-size:14px;color:#405a65}
+header b,header span,.small{font-size:13px;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
+header b:before{display:inline-block;content:'';height:12px;width:12px;border-radius:20px;background:#b13921;margin-right:8px}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#b13921}
+main{display:grid;grid-template-columns: minmax(0,1fr) minmax(300px,26%);gap:clamp(20px,3vw,52px);align-items:start}
+figure{margin:0;position:relative;box-shadow:0 10px 24px #172f441b;background:#fff9e8}
+figure img,figure svg{width:100%;height:auto;display:block}figure svg{position:absolute;inset:0;pointer-events:none}
+h1,h2,p{margin:0}
+h1{font:normal clamp(34px,3vw,51px)/1.07 Georgia,serif;letter-spacing:-.04em;margin-bottom:12px}
+h2{font-size:22px;letter-spacing:-.025em;margin-bottom:12px}
+section>p{margin:0 0 19px;font-size:17px}
+.panel{padding:14px 0 15px;border-block:1px solid #aeb8b6;margin:0 0 18px}
+.progress{margin:6px 0 10px;display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.progress span{background:#e3e3da;border:1px solid #acb6b1;height:14px;border-radius:3px}
+.progress .used{background:#2c705e;border-color:#235b51}
+.over .progress span{background:#bc3f28;border-color:#ac3928}
+.over .sum{color:#af371f}
+.sum{font-size:23px;font-weight:740;font-variant-numeric:tabular-nums}
+#route{font-size:15px;margin-top:8px;line-height:1.55}
+#formula{font-size:20px;font-weight:630;letter-spacing:.01em}
+button{color:inherit;background:transparent;border:none;cursor:pointer;font:inherit;padding:0}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #b13921;outline-offset:3px}
+#choose{display:grid;gap:9px}
+#choose button{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;padding:12px 16px;color:#fff9e8;background:#152f46;font-weight:580;font-size:18px;min-height:51px}
+#choose button:hover{background:#285a71}
+#choose span{color:#ffcd6d;font-size:16px}
+.actions{margin-top:13px;flex-wrap:wrap;justify-content:flex-start;gap:10px 20px}
+.actions button{font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:37px}
+#verdict{margin-bottom:12px}
+#verdict.ok{color:#216454;font-weight:600}
+#verdict.warn{color:#a6361e}
+aside{margin-top:16px;font-size:15px;color:#385463}aside strong{display:block;color:#152f46}
+@media(max-width:1050px){
+ main{grid-template-columns:100%;max-width:880px;margin:auto}section{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+ #buttons{grid-column:2;grid-row:1/5}header,footer{max-width:880px;margin-inline:auto}aside{margin:0}
+}
+@media(max-width:670px){
+ body{width:93%}header{margin:17px 0}header b{font-size:12px}header a{font-size:14px}
+ section{display:block;padding:0 4px}section>p{font-size:16px;margin-bottom:12px}h1{font-size:35px}h2{font-size:19px}
+ .panel{padding-block:8px;margin-bottom:12px}#choose{grid-template-columns:repeat(auto-fit,minmax(121px,1fr))}
+ #choose button{font-size:16px;padding:9px 10px;gap:4px;flex-wrap:wrap}
+ #choose span{font-size:15px}.actions{margin-top:5px}
+ footer{align-items:flex-start;flex-direction:column;gap:9px}aside{margin-top:13px}
+}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ body{width:296mm;height:209mm;display:grid;place-items:center;background:#fff9e8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,footer,section,figure svg{display:none}
+ main{width:294mm;max-width:none;display:block}figure{box-shadow:none}
+}
+</style>
+<script defer src="rail.js"></script><script defer src="driver.js"></script>
+</head>
+<body>
+<header><b>Детское меню</b><a href="map.svg" target="_blank" rel="noopener noreferrer">Открыть карту ↗</a></header>
+<main>
+<figure><img src="map.svg" width="1485" height="1050" alt="Морс-экспресс. Поезд везёт вишнёвый морс из кухни к маяку. Выберите станции в форме, чтобы пройти маршрут."><svg id="routeLayer" viewBox="0 0 1485 1050" aria-hidden="true"></svg></figure>
+<section>
+<h1>Едем к маяку</h1>
+<p>Выбери остановки так, чтобы потратить ровно 10 угольков. На карте можно ехать только по стрелкам.</p>
+<div class="panel" aria-live="polite">
+<div class="between"><span class="small">Потрачено</span><span class="sum" id="sum">0 из 10</span></div>
+<div class="progress" aria-hidden="true"></div>
+<div id="formula" hidden></div>
+<p id="route"></p>
+</div>
+<div id="buttons">
+<h2 id="question">Куда поедем?</h2>
+<p id="verdict" aria-live="polite" hidden></p>
+<div id="choose"></div>
+<div class="actions"><button type="button" id="undo">Шаг назад</button><button type="button" id="reset">Снова на кухню</button></div>
+</div>
+<aside><strong>Ещё одна задача</strong><span id="bonus">Сможешь найти путь, на котором паровоз сожжёт меньше всего угольков?</span></aside>
+</section>
+</main>
+<footer><span>Вымышленная железная дорога · Пример задания для бумажной салфетки, созданный с помощью ИИ Codex.</span><button style="text-decoration:underline;text-underline-offset:4px" id="print" type="button">Печать на А4</button></footer>
+</body></html>

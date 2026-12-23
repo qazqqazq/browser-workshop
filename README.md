@@ -17,7 +17,14 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Dive kit](./sonar/) lets you compare, equip and inspect modules for an original fictional game.
 - [Graphic design studies](./studies/) includes four slides, two story layouts and a poster for fictional companies.
 
+- [Sales mix](./mix/en.html) includes a chart and a short article in English and Russian. Adjust the share of each type of enquiry to test how the total changes.
+- [Orchard and Orbit](./stationery/) demonstrates fitting short and long names on illustrated place cards and gift stationery.
+- [Minimum charges](./minimum/) compares three ways of pricing the same job. The rates in each language are independent teaching examples.
+- [Berry express](./train/) is a printable railway puzzle. Try the six possible routes, then look for the only one that costs exactly ten pieces of coal.
+
 ## Checks to run
+
+Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
 
 1. Switch the fence length from 85 ft to metres and back. The input should return to 85. Set the value to zero and check that copying is disabled. Restore the example.
 2. Enter 20 square metres for regular cleaning. The sample minimum is $65. Add one window to reach $83 and a second to stay at $83. A third window brings the estimate to $92.
