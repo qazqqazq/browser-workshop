@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swell · NURBS sculpture</title>
+<meta name="description" content="A doubly periodic sculptural form. Compare a smooth rendering and knot isocurves, then check how the 3DM, STEP and STL files were verified.">
+<style>
+*{box-sizing:border-box}
+:root{color:#152f33;background:#f8f8f4;font:16px/1.49 'Helvetica Neue',Arial,sans-serif}
+body{margin:0 auto;width:min(93%,1300px)}
+a{color:inherit;text-underline-offset:.2em}
+header,footer,.tags,.figtop,nav,.legend{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{margin-top:19px;border-bottom:1px solid #bec7c6;padding-bottom:18px}
+header>a{font-weight:550}nav{gap:20px}
+article{display:grid;grid-template-columns:1fr minmax(280px,.52fr);gap:clamp(23px,5vw,81px);align-items:center;padding:clamp(24px,3vw,54px) 0}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font:normal clamp(78px,9vw,146px)/.93 Georgia,serif;letter-spacing:-.08em;margin-left:-.04em}
+sup{font-size:.55em;vertical-align:super}
+.label{font-size:13px;font-weight:600;letter-spacing:.115em;text-transform:uppercase;margin-bottom:12px;color:#297465}
+.intro{font-size:clamp(17px,1.51vw,22px);line-height:1.41;letter-spacing:-.015em;margin:19px 0 29px;max-width:620px}
+#plate{position:relative;line-height:0;overflow:hidden;--pct:52%;cursor:ew-resize;touch-action:pan-y}
+#plate img{display:block;position:absolute;inset:0;width:100%;height:auto;pointer-events:none;user-select:none}
+#plate img:first-child{position:relative}
+#smooth{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+#plate i{position:absolute;height:100%;width:2px;inset:0 auto 0 var(--pct);background:#fff;pointer-events:none;box-shadow:0 0 5px #102e421e}
+#plate i::after{position:absolute;top:50%;content:"";width:13px;height:31px;border:2px solid #fff;background:#15363c;border-radius:20px;transform:translate(-45%,-50%)}
+#plate[data-alone=true]{cursor:auto}#plate[data-alone=true] i,#plate[data-alone=true] #smooth,[hidden]{display:none!important}
+#plate[data-edge=true] i{display:none}
+fieldset{display:flex;margin:0 0 13px;padding:0;gap:6px;border:0;min-width:0;flex-wrap:wrap}
+button{color:inherit;font:inherit;cursor:pointer;background:transparent;border:1px solid #bdc5c2;border-radius:40px;padding:8px 17px;font-size:15px;min-height:42px}
+button[aria-pressed=true]{background:#15363c;color:#fff;border-color:#15363c}button:hover{border-color:#15363c}
+:focus-visible{outline:3px solid #a34925;outline-offset:3px}
+#angle{width:100%;display:block;accent-color:#216b60;min-height:32px;margin:6px 0 0;cursor:ew-resize}
+.legend{font-size:14px;color:#405858}
+#oblique{font-size:15px;line-height:1.4;margin-top:12px;min-height:47px;color:#405858}
+dl{margin-bottom:20px}
+dl>div{border-top:1px solid #bec7c6;padding:12px 0;display:grid;grid-template-columns:47px 1fr;gap:12px;align-items:baseline}
+dl>div.wide{display:block}
+dt{font-weight:620;letter-spacing:-.02em;color:#205653}
+.wide dt{font-size:14px;font-weight:500;letter-spacing:0}
+.wide dd{font-size:clamp(19px,1.57vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.035em;margin-top:4px}
+aside p:last-child{font-size:15px;color:#476365}
+section{padding:26px 0 31px;border-top:1px solid #bec7c6;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:40px}
+h2{font:normal clamp(34px,3vw,55px)/1.07 Georgia,serif;letter-spacing:-.055em}
+strong{font-variant-numeric:tabular-nums}footer{font-size:14px;border-top:1px solid #bec7c6;padding:20px 0 28px}
+@media(max-width:920px){article{grid-template-columns:1fr}aside{grid-row:1;display:grid;grid-template-columns:1fr 1.02fr;gap:0 24px}aside>div{grid-row:1/3;align-self:start}dl{margin-bottom:6px}section{grid-template-columns:1fr 1fr;gap:20px}h2{grid-column:1/-1}}
+@media(max-width:600px){header{font-size:14px;margin-top:16px;padding-bottom:13px}nav{gap:10px}article{display:flex;flex-direction:column;align-items:stretch;gap:14px}aside{display:contents}aside>div{order:1}figure{order:2}dl{order:3}aside>p{order:4}.intro{margin:12px 0 6px}section{display:block}section p{padding-top:16px}button{padding:7px 12px;font-size:14px}h1{font-size:70px}.legend{font-size:13px}#oblique{min-height:0}}
+</style></head>
+<body>
+<header><a href="../" data-ru="← Все работы">← All studies</a><nav><a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a></nav></header>
+<main>
+<article>
+<figure>
+<fieldset id="views" aria-label="View">
+<button aria-pressed="true" data-ru="Сравнить">Compare</button><button aria-pressed="false" data-ru="Поверхность">Surface</button><button aria-pressed="false" data-ru="Изолинии">Isocurves</button><button aria-pressed="false" data-ru="Другой ракурс">Other angle</button>
+</fieldset>
+<div id="plate"><img id="isomap" width="1840" height="1503" src="net.jpg" alt="Curved form with isocurves on a dark blue surface"><img id="smooth" width="1840" height="1503" src="hero.jpg" alt="A smooth green loop with a triangular opening"><i></i></div>
+<div id="comparison"><input type="range" id="angle" min="0" max="100" step="1" value="52" aria-label="Share showing the smooth surface"><div class="legend"><span data-ru="Слева · поверхность">Left · smooth surface</span><span data-ru="Справа · изолинии">Right · knot isocurves</span></div></div>
+<div hidden id="oblique" data-ru="Ракурс сверху и слева показывает переменную глубину формы.">A higher view from the left shows how the loop changes in depth.</div>
+</figure>
+<aside>
+<div><div class="label" data-ru="Скульптурная форма">Sculptural form</div><h1>Swell</h1>
+<p class="intro" data-ru="Одна гладкая поверхность огибает треугольный проём и замыкается в двух направлениях. Толщина и поворот сечения меняются по контуру.">One smooth surface wraps around a triangular opening and closes in both directions. The cross-section twists and changes thickness along the loop.</p></div>
+<dl>
+<div class="wide"><dt data-ru="Габариты STEP по осям X, Y, Z">STEP extents · X, Y, Z</dt><dd data-ru="223,55 × 90,08 × 175,75 мм">223.55 × 90.08 × 175.75 mm</dd></div>
+<div><dt>3DM</dt><dd data-ru="Одно замкнутое тело. Периодическая поверхность NURBS степени 3 × 3.">One closed solid. Periodic NURBS surface of degree 3 in each direction.</dd></div>
+<div><dt>STEP</dt><dd data-ru="Одно тело, одна грань. Проверено в Open CASCADE.">A single solid with one face, checked in Open CASCADE.</dd></div>
+<div><dt>STL</dt><dd data-ru="76 010 треугольников, без открытых рёбер. Размеры в миллиметрах.">76,010 triangles with no open edges. Interpret coordinates in millimetres.</dd></div>
+</dl>
+<p data-ru="Изолинии построены по файлу 3DM в узлах сплайна. Материал, освещение и линии добавлены для показа в Blender.">Isocurves follow the knots of the reopened 3DM surface. The finish, lighting and lines are for the Blender renders.</p>
+</aside>
+</article>
+<section>
+<h2 data-ru="Проверка формы">Geometry checks</h2>
+<p data-ru="После повторного открытия 3DM и STEP сравнил поверхности в 41 472 точках с одинаковыми параметрами. Во всех точках расхождение меньше 0,000001 мм. Сравнение выборочное.">After reopening the 3DM and STEP files, I compared the two surfaces at 41,472 matching parameter pairs. Every sampled distance was below 0.000001 mm. This is a sample check.</p>
+<p data-ru="Объём STL меньше объёма STEP на 0,082%. Модель создана кодом с помощью ИИ, rhino3dm и Open CASCADE. Проверка в настольном Rhino и на станке не проводилась.">The STL volume is 0.082% smaller than the STEP volume. Built with AI-generated code, rhino3dm and Open CASCADE. Desktop Rhino and machining remain untested.</p>
+</section>
+</main>
+<footer><span data-ru="Учебный проект · Codex">Independent study · Codex</span><a href="net.jpg" id="large" data-ru="Открыть изолинии целиком">Open full isocurve view</a></footer>
+<script>
+const $=s=>document.getElementById(s),buttons=Array.from(document.querySelectorAll('button')),range=$('angle'),plate=$('plate');
+let mode=0,split=52,ru=false,drag;
+function draw(i,pct){
+ mode=i;if(i===0)split=Math.max(0,Math.min(100,Math.round(pct)));
+ range.value=i===1?100:i===2?0:split;
+ for(let j=0;j<buttons.length;j++)buttons[j].setAttribute('aria-pressed',String(i===j));
+ plate.dataset.alone=String(i===3);
+ $('comparison').hidden=i===3;$('oblique').hidden=i!==3;
+ plate.style.setProperty('--pct',range.value+'%');plate.dataset.edge=String(range.value==='100'||range.value==='0');
+ const filename=i===3?'curve.jpg':'net.jpg';
+ if($('isomap').getAttribute('src')!==filename)$('isomap').src=filename;
+ $('isomap').alt=i===3?(ru?'Тот же объект сверху и слева':'View of the loop from above and left'):(ru?'Золотистые изолинии на синей поверхности':'Curved form with isocurves on a dark blue surface');
+ $('smooth').alt=ru?'Гладкая зелёная форма с треугольным проёмом':'A smooth green loop with a triangular opening';
+ $('isomap').setAttribute('aria-hidden',String(i===1));$('smooth').setAttribute('aria-hidden',String(i===2||i===3));
+ $('large').href=i===1?'hero.jpg':filename;
+ $('large').textContent=ru?(i===0||i===2?'Открыть изолинии целиком':'Открыть в полном размере'):(i===0||i===2?'Open full isocurve view':'Open full-size render');
+}
+function translate(){
+ ru=location.hash==='#ru';document.documentElement.lang=ru?'ru':'en';document.title=ru?'Swell · Скульптура NURBS':'Swell · NURBS sculpture';
+ for(const el of document.querySelectorAll('[data-ru]')){
+  el.dataset.en=el.dataset.en||el.textContent;el.textContent=ru?el.dataset.ru:el.dataset.en;
+ }
+ range.setAttribute('aria-label',ru?'Доля гладкой поверхности':'Share showing the smooth surface');
+ $('views').setAttribute('aria-label',ru?'Ракурс':'View');
+ draw(mode,split);
+}
+function move(e){
+ const b=plate.getBoundingClientRect();draw(0,(e.clientX-b.left)*100/b.width);
+}
+plate.onpointerdown=e=>{if(mode===3||e.button!==0||!e.isPrimary)return;drag=e.pointerId;plate.setPointerCapture(drag);move(e)};
+plate.onpointermove=e=>{if(e.pointerId===drag)move(e)};
+plate.onpointerup=plate.onpointercancel=plate.onlostpointercapture=()=>{drag=undefined};
+range.oninput=()=>draw(0,Number(range.value));
+buttons.forEach((b,i)=>b.onclick=()=>draw(i,i===0&&(split===0||split===100)?52:split));
+window.addEventListener('hashchange',translate);translate()
+</script>
+</body></html>

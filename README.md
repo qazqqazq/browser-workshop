@@ -40,6 +40,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [BAY 09](./bay/) presents one fictional exhibition brand across five layouts and two branch editions. It links to independent visual studies only.
 
+- [Swell](./swell/) compares two renders of a single doubly periodic NURBS surface and shows it from another angle. The technical note reports checks on reopened 3DM, STEP and STL files. Only renders are included.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
