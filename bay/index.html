@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAY 09 · Exhibition stand graphics</title>
+<meta name="description" content="A visual identity for a fictional exhibition company. Five graphics, three formats, two branch editions.">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1240px,93%);background:#faf9f5;color:#101925;font:17px/1.5 'Helvetica Neue',Arial,sans-serif}
+header,footer,.title,.tools,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-top:24px;padding-bottom:18px;border-bottom:1px solid #10192542}
+a{color:inherit;text-underline-offset:.2em}
+header a:first-child{font-weight:600}
+nav{gap:20px}
+h1,h2,p,figure{margin:0}
+.title{align-items:flex-end;margin:clamp(22px,6vw,78px) 0 30px}
+h1{font-size:clamp(60px,10.3vw,133px);letter-spacing:-.056em;line-height:.89;font-weight:600}
+.title p{max-width:470px;font-size:clamp(16px,1.56vw,20px);line-height:1.32}
+h2{font-size:clamp(28px,3vw,43px);font-weight:500;line-height:1.08;letter-spacing:-.035em}
+h2 span{font-size:14px;letter-spacing:0;font-weight:400;vertical-align:middle;margin-left:10px;color:#405169;white-space:nowrap;display:inline-block}
+.tools{margin:0 0 20px;align-items:center;padding-top:22px;border-top:1px solid #10192542}
+#editions{display:flex;align-items:center;gap:6px;max-width:100%}
+button{color:inherit;border:1px solid #10192555;padding:9px 16px;font:inherit;font-size:16px;border-radius:26px;background:none;min-height:44px;cursor:pointer}
+button[aria-pressed=true]{background:#101925;color:white;border-color:#101925}
+:focus-visible{outline:3px solid #2447ff;outline-offset:3px}
+.series,.vertical{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px auto 55px}
+figure a{display:block}
+img{width:100%;height:auto;display:block}
+figcaption{font-size:15px;margin-top:8px;color:#435165}
+.vertical{grid-template-columns:1fr .703125fr .69fr}
+aside{padding:10px 0 0 18px;font-size:17px;line-height:1.38}
+aside p{margin:0 auto 15px}
+footer{padding:20px 0 35px;font-size:14px;border-top:1px solid #10192545}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:940px){.series{gap:8px}.vertical{grid-template-columns:1fr .703125fr}aside{grid-column:1/-1;padding:8px 0}.title p{max-width:100%}.title{gap:21px}}
+@media(max-width:660px){.series,.vertical{grid-template-columns:1fr;gap:25px;margin-bottom:32px}.tools{gap:17px}header{font-size:14px}nav{gap:12px}figcaption{font-size:16px}button{padding:8px 14px}h2 span{margin-left:3px}.title{margin-top:34px}}
+</style>
+</head>
+<body>
+<header><a href="../" data-ru="← Все работы">← All studies</a><nav aria-label="Language"><a href="#en" lang="en">English</a><a href="#ru" lang="ru">Русский</a></nav></header>
+<main>
+<section class="title"><h1>BAY 09</h1><p data-ru="Проект для вымышленной выставочной компании. Показываем, как на тех же девяти квадратных метрах представить товары, провести демонстрацию или встречу.">A study for a fictional exhibition company. A product display, a live demo and a meeting for four all use the same nine square metres.</p></section>
+<section>
+<div class="tools"><h2><bdi data-ru="Карусель">Carousel</bdi> <span>1080 × 1080</span></h2>
+<div id="editions" role="group" aria-label="City"><button type="button" aria-pressed="true" data-ru="Дубай">Dubai</button><button type="button" aria-pressed="false" data-ru="Абу-Даби">Abu Dhabi</button></div></div>
+<p class="sr" id="status" role="status"></p>
+<div class="series">
+<figure><a href="display.jpg"><img src="display.jpg" data-id="display" alt="Display with three product plinths" data-ru="Витрина с тремя подиумами для образцов" width="1080" height="1080"></a><figcaption data-ru="01   Витрина">01   Product display</figcaption></figure>
+<figure><a href="demo.jpg"><img src="demo.jpg" data-id="demo" alt="Presentation screen with counter and two stools" data-ru="Экран для презентации и стойка на двоих" width="1080" height="1080"></a><figcaption data-ru="02   Демонстрация">02   Live demo</figcaption></figure>
+<figure><a href="meeting.jpg"><img src="meeting.jpg" data-id="meeting" alt="Round table with four seats" data-ru="Круглый стол на четверых" width="1080" height="1080"></a><figcaption data-ru="03   Переговоры">03   Meeting</figcaption></figure>
+</div></section>
+<section><h2><bdi data-ru="Вертикальные форматы">Vertical formats</bdi></h2>
+<div class="vertical">
+<figure><a href="poster.jpg"><img src="poster.jpg" data-id="poster" alt="Poster with a display stand under a two-line headline" data-ru="Афиша с витриной и заголовком в две строки" width="1080" height="1350"></a><figcaption>4:5   /   1080 × 1350</figcaption></figure>
+<figure><a href="story.jpg"><img src="story.jpg" data-id="story" alt="Vertical layout with a meeting table and extra margins for interface controls" data-ru="Вертикальный макет с переговорным столом и полями для элементов интерфейса" width="1080" height="1920"></a><figcaption>9:16   /   1080 × 1920</figcaption></figure>
+<aside>
+<p data-ru="Переключите филиал над каруселью, чтобы заменить город на всех пяти макетах. Нажмите на картинку, чтобы посмотреть её в полном размере.">Select a branch above the carousel to change the city in all five layouts. Open any image to see it at full size.</p>
+<p data-ru="Иллюстрации и типографика заданы кодом в SVG. При смене формата перестраиваются расположение стенда, текст и поля.">The illustrations and typography are built in SVG with code. The stand, copy and margins move to suit each aspect ratio.</p>
+<p data-ru="Концепция, английские тексты и графика созданы с помощью ИИ. Схемы предназначены для иллюстрации идеи.">Concept, copy and graphics created with AI. The illustrations are for visual discussion only.</p>
+</aside></div>
+</section>
+</main>
+<footer><span data-ru="Учебный проект · Codex">Independent study · Codex</span><a href="#editions" data-ru="Выбрать город ↑">Choose a city ↑</a></footer>
+<script>
+const pair=[...document.querySelectorAll('button')],images=[...document.images],statusLine=document.getElementById('status');
+let city=0,ru=false;
+function setCity(n){
+ city=n;pair.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ for(const im of images){
+ const name=im.dataset.id+(city?'-auh':'')+'.jpg';
+ if(im.getAttribute('src')!==name){im.src=name;im.parentNode.href=name}
+ }
+ statusLine.textContent=pair[n].textContent+(ru?' · 5 макетов':' · 5 layouts');
+}
+pair.forEach((b,i)=>b.addEventListener('click',()=>setCity(i)));
+function lang(){
+ if(!['#ru','#en',''].includes(location.hash))return;
+ ru=location.hash==='#ru';document.documentElement.lang=ru?'ru':'en';
+ document.title=ru?'BAY 09 · Выставочные стенды':'BAY 09 · Exhibition stand graphics';
+ document.querySelector('nav').setAttribute('aria-label',ru?'Язык':'Language');
+ document.getElementById('editions').setAttribute('aria-label',ru?'Город':'City');
+ for(const el of document.querySelectorAll('[data-ru]')){
+ const prop=el.tagName==='IMG'?'alt':'textContent';
+ if(!el.dataset.en)el.dataset.en=el[prop];
+ el[prop]=ru?el.dataset.ru:el.dataset.en;
+ }
+ setCity(city);
+}
+lang();addEventListener('hashchange',lang);
+</script>
+</body></html>

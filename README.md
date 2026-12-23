@@ -38,6 +38,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [City rhythm](./rooftop/) is a three-round visual clapping game for a shared screen. It has a manual mode and needs no sound or network access.
 
+- [BAY 09](./bay/) presents one fictional exhibition brand across five layouts and two branch editions. It links to independent visual studies only.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
