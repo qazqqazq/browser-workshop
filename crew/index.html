@@ -1,0 +1,118 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смена · Отчёт бригады</title><style>
+:root{color-scheme:light;--text:#142635;--gray:#566872;--orange:#ff713d;--line:#cbd2d5;--light:#eff2f1;--dark:#142835;font:16px/1.4 Arial,Helvetica,sans-serif;color:var(--text);background:#f5f4ee}*{box-sizing:border-box}body{margin:0}main{width:min(1120px,91.5vw);margin:auto}h1,h2,p{margin:0}
+header,.brand,.intro,.bar,.sheethead,.line,.bottom{display:flex;align-items:center}header{min-height:77px;gap:21px;border-bottom:1px solid var(--line)}.brand{font-weight:900;letter-spacing:-.05em;gap:.38em;font-size:26px}header small{border-left:1px solid #aeb8b6;padding:3px 0 3px 18px;font-size:15px;color:var(--gray)}
+button,input{color:inherit;font:inherit;min-height:43px;min-width:0}button{border:none;background:none;cursor:pointer;font-weight:600;touch-action:manipulation}
+button:hover:enabled{text-decoration:underline;text-underline-offset:3px}button:disabled{opacity:.55;cursor:default}input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #0a70a5;outline-offset:3px}header button{margin-left:auto;font-size:15px;padding:5px 0}
+.intro{justify-content:space-between;margin:33px 0 26px;gap:22px}
+.intro p{max-width:455px;color:var(--gray);font-size:17px}
+h1{font-size:clamp(39px,5.2vw,71px);letter-spacing:-.065em;font-weight:700;line-height:1.04}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(14px,2.4vw,36px);align-items:start}
+section{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 2px 0 #15294b08}
+.chat{border-color:var(--dark);background:#f9fbfa}
+.bar{background:var(--dark);color:white;min-height:59px;gap:12px;padding:0 22px}
+.dot{width:9px;height:9px;background:var(--orange);border-radius:50%}#status{margin-left:auto;color:#f8bf97;font:14px/1.2 monospace}
+#messages{background-color:#e6eceb;background-image:radial-gradient(circle,#172c3920 1px,transparent 1px);background-size:16px 16px;height:clamp(205px,31vh,345px);padding:19px;overflow:auto;scrollbar-width:thin}
+.bubble{width:fit-content;max-width:92%;background:#fff;border-radius:12px 12px 12px 0;padding:13px 15px;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 1px 2px #1426321c;font-size:17px}.bubble+.bubble{margin-top:11px}.mine{background:var(--dark);color:white;margin-left:auto;border-radius:12px 12px 0 12px}.message{background:#ffefd6;font-size:15px}.success{background:#d1f6e2;color:#123629}
+#choices{padding:15px 19px;display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line)}
+#choices button{border:1px solid #729093;border-radius:8px;padding:6px 12px;background:white;min-height:43px;font-size:15px}
+#choices button[data-a=cancel]{border:none;background:transparent;color:var(--gray)}
+#choices button[data-a=save],.submit{background:var(--orange);border:1px solid var(--orange);color:#152331;font-weight:700}
+form{padding:0 19px 19px}
+label,.label{font-size:13px;letter-spacing:.04em;font-weight:700;color:var(--gray)}
+.line{gap:7px;margin-top:6px}
+input{flex:1;background:#fff;border:1px solid #a5b2b7;border-radius:8px;padding:0 12px}input::placeholder{color:#60717d}.submit{padding:0 13px;border-radius:8px}
+.sheethead,.bottom{padding:20px 24px;gap:10px;justify-content:space-between}
+.label{margin-bottom:3px;color:#495f67}h2{font-size:clamp(21px,2vw,27px);line-height:1.12;letter-spacing:-.04em}
+#count{min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:9px;background:var(--light);font-size:23px}
+.table{max-height:230px;min-height:155px;overflow:auto;border-block:1px solid var(--line)}table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{font-size:16px;padding:11px 6px;border-bottom:1px solid var(--line)}th{background:#edf1f0;font-weight:600;color:#455960;font-size:14px;position:sticky;top:0}th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padding-right:24px;text-align:right;font-weight:700}
+tr:first-child td{background:#e8faf0}#empty{margin:23px auto;text-align:center;max-width:270px;color:var(--gray);font-size:16px}
+.bottom{padding-block:11px}#csv{padding:0}#result{color:#155a39;text-align:right;font-size:14px}
+.try{padding:22px 4px 8px}.try b{font-size:20px;letter-spacing:-.03em}.try p,details{font-size:15px;color:var(--gray);max-width:490px;margin:6px 0 11px}
+#shortcuts{display:flex;flex-direction:column;align-items:flex-start}#shortcuts button{text-align:left;color:#1c4f6b;padding:7px 0;min-height:34px;font-size:15px}#shortcuts button:before{content:'↳ ';color:#9e3b15}
+details{margin:24px 0 36px;max-width:850px}summary{cursor:pointer}details p{margin:10px 0} [hidden]{display:none!important}
+@media(max-width:980px){header{min-height:68px}.intro{margin:26px 0 20px}.intro p{max-width:42vw;font-size:16px}.sheethead,.bottom{padding-inline:15px}#choices{padding:13px;gap:6px}#choices button{padding-inline:9px}form{padding:0 13px 13px}th:first-child,td:first-child{padding-left:14px}th:last-child,td:last-child{padding-right:14px}.bar{padding:0 15px;gap:8px}#messages{padding:13px}.bubble{font-size:16px}.submit{padding-inline:10px;font-size:15px}}
+@media(max-width:770px){main{width:min(520px,92vw)}.split{display:block}.intro,.intro p{display:block;max-width:100%}.intro{margin:22px 0 15px}.intro p{font-size:15px;margin-top:7px}header small{display:none}.brand{font-size:23px}.brand svg{width:34px}header button{font-size:14px}.chat{margin-bottom:16px}.bar{min-height:52px;font-size:15px}#messages{height:200px}#status{font-size:12px}#choices button{font-size:14px;min-height:42px}.sheethead{padding-block:15px}#empty{padding:0 8px}.table{min-height:120px}.bottom{padding-block:7px}.line{flex-wrap:wrap}th,td{font-size:14px;padding-inline:4px}#csv{font-size:14px}.dot{display:none}#result{font-size:13px}.bubble{max-width:95%;padding:12px}#shortcuts button{min-height:41px}}
+@media(max-width:370px){.bar{padding:0 11px;font-size:14px}.line{display:grid;grid-template-columns:1fr}.brand{font-size:21px}#status{font-size:11px}th,td{font-size:13px;padding:9px 3px}th:first-child,td:first-child{padding-left:9px}th:last-child,td:last-child{padding-right:9px}}
+#manual{text-align:left;color:#142635;padding:4px 11px;background:#ffe4d5;border:1px solid #e8ad95;border-radius:8px;min-height:40px;margin-bottom:4px;font-size:15px}</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 42 42" width="38" aria-hidden="true"><rect width="42" height="42" rx="8" fill="#fd6531"/><path d="M5 23H37V29H5ZM9 21a12 12 0 0 1 24 0" fill="#101e29"/><path d="M18 7h6v12h-6Z" fill="#fd6531" stroke="#fd6531" stroke-width="3"/><path d="M19 6h4v11h-4Z" fill="#101e29"/></svg>Смена</div><small>Пробный диалог</small><button id="restart">Сбросить пример</button></header>
+<div class="intro"><h1>Отчёт за смену</h1><p>Уточните объект и площадь, проверьте черновик и подтвердите запись. До подтверждения запись остаётся в чате.</p></div>
+<div class="split">
+<section class="chat"><div class="bar"><span class="dot"></span><b>Помощник бригады</b><span id="status"></span></div>
+<div id="messages" role="log" aria-live="polite" aria-label="История диалога" tabindex="0"></div>
+<div id="choices" role="group" aria-label="Выберите ответ"></div>
+<form id="send"><label for="field" id="label">Что сделали за день?</label><div class="line"><input id="field" maxlength="280" required autocomplete="off" placeholder="Например, уложили плитку"><button class="submit" type="submit" aria-label="Отправить сообщение">Отправить</button></div></form>
+</section>
+<div class="right">
+<section class="sheet"><div class="sheethead"><div><div class="label">Журнал работ</div><h2>Подтверждённые записи</h2></div><b id="count" aria-label="Количество записей">0</b></div>
+<div class="table"><table><thead><tr><th>Объект</th><th>Работа</th><th>м²</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="empty">Пока пусто. До подтверждения можно изменить любое поле.</p></div>
+<div class="bottom"><button id="csv" disabled>Скачать CSV ↓</button><span id="result" aria-live="polite">Записей нет</span></div></section>
+<div class="try"><b>Разные ситуации</b><p>Выберите фразу для нового черновика. Старый черновик заменится, записи сохранятся.</p>
+<button id="manual">Написать свою фразу</button><div id="shortcuts"></div></div>
+</div></div>
+<details><summary>Как устроен пример и где хранятся данные</summary><p>Это автономная модель диалога. В браузере работает небольшой классификатор по сходству фраз с примерами для четырёх видов работ. Объект и площадь ищутся по словарю и правилам. Возможны ошибки, поэтому итог всегда проверяет человек.</p><p>Все данные вымышлены. Для примеров используйте названия «Север», «Парк» и «Берёзовая». Не вводите личные данные и рабочую информацию. Строки хранятся в памяти открытой страницы до её перезагрузки. В CSV попадают только подтверждённые значения. Файл остаётся на вашем устройстве.</p><p>Подключение Telegram, сервер и общая таблица в этой демонстрации отсутствуют. Исходный код и оформление подготовлены с помощью ИИ.</p></details>
+</main><script src="logic.js"></script><script>
+const $=id=>document.getElementById(id)
+let current=Crew.fresh(0),saved=[],counter=0
+function bubble(msg,cls=''){
+ const e=document.createElement('p');e.className='bubble '+cls;e.textContent=msg
+ $('messages').append(e);while($('messages').children.length>24)$('messages').firstChild.remove()
+ $('messages').scrollTop=$('messages').scrollHeight
+}
+function table(){
+ $('rows').replaceChildren()
+ for(const r of saved.slice().reverse()){
+  const tr=document.createElement('tr')
+  for(const a of [r.site,r.work,Crew.amount(r.amount)]){
+   const td=document.createElement('td');td.textContent=a;tr.append(td)
+  }
+  $('rows').append(tr)
+ }
+ $('count').textContent=saved.length;$('empty').hidden=!!saved.length;$('csv').disabled=!saved.length
+ $('result').textContent=saved.length?'Последняя запись · '+Crew.amount(saved.at(-1).amount)+' м²':'Записей нет'
+ document.querySelector('.table').scrollTop=0
+}
+function ask(note=''){
+ const {buttons,prompt}=Crew.view(current)
+ if(note)bubble(note,'message')
+ bubble(prompt,current.step==='done'?'success':'')
+ $('choices').replaceChildren()
+ for(const b of buttons){
+  const btn=document.createElement('button');btn.textContent=b.text;btn.dataset.a=b.callback_data.split(':')[1];btn.onclick=()=>respond({callback_data:b.callback_data},b.text);$('choices').append(btn)
+ }
+ $('choices').hidden=!buttons.length
+ const amount=current.step==='amount'
+ $('send').hidden=!['text','blocked','amount'].includes(current.step)
+ $('label').textContent=amount?'Площадь в м²':'Что сделали за день?'
+ $('field').value='';$('field').placeholder=amount?'Например, 18,5':'Уложили плитку'
+ $('field').inputMode=amount?'decimal':'text'
+ $('status').textContent={site:'Объект',work:'Работа',amount:'Площадь',text:'Начало',done:'Записано',cancel:'Отмена',blocked:'Уточнение',summary:'Проверка'}[current.step]
+}
+function respond(input,label){
+ let {row,state,note,stale}=Crew.move(current,input)
+ if(stale)return
+ bubble(label,'mine');current=state
+ if(row){saved.push(row);table()}
+ ask(note)
+ const focus=$('send').hidden?$('choices').querySelector('button'):$('field')
+ if(focus&&current.step!=='summary')focus.focus({preventScroll:true})
+ if(current.step==='summary')$('messages').focus({preventScroll:true})
+}
+$('send').onsubmit=e=>{e.preventDefault();const s=$('field').value.trim();if(s)respond({text:s},s)}
+function example(s){current=Crew.fresh(++counter+current.rev);$('messages').replaceChildren();respond({text:s},s)}
+for(const msg of ['Сегодня уложили плитку','Парк, покрасили 22,4 м²','На Севере сделали стяжку, 0 м²','Пока не шпаклевали стены']){
+ const b=document.createElement('button');b.textContent=msg;b.onclick=()=>{example(msg);if(innerWidth<771)document.querySelector('.chat').scrollIntoView({block:'start'})};$('shortcuts').append(b)
+}
+$('manual').onclick=()=>{current=Crew.fresh(++counter+current.rev);$('messages').replaceChildren();ask();$('field').focus();if(innerWidth<771)document.querySelector('.chat').scrollIntoView({block:'start'})}
+$('restart').onclick=()=>{saved=[];table();example('Сегодня уложили плитку')}
+$('csv').onclick=()=>{
+ if(!saved.length)return
+ const content=['Объект;Работа;м²',...saved.map(r=>[r.site,r.work,Crew.amount(r.amount)].join(';'))].join('\r\n')
+ const link=document.createElement('a');link.download='Смена.csv';const url=URL.createObjectURL(new Blob(['\ufeff'+content+'\r\n'],{type:'text/csv;charset=utf-8'}))
+ link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
+}
+example('Сегодня уложили плитку')
+</script></body></html>

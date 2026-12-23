@@ -24,6 +24,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Midnight Post](./midnight/) is an illustrated bilingual quiz. Read the postcard, ask the room to vote and press 1, 2 or 3. Enter advances after voting. The clock is optional. The help panel links to the sources.
 
+- [Shift report](./crew/) shows how a short daily work message becomes one approved row. A small local classifier suggests one of four job types. Rule-based checks and a confirmation step handle missing or ambiguous quantities. This example runs entirely in memory and has no Telegram connection.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
