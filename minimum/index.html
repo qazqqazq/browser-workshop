@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does the minimum apply?</title>
+<meta name="description" content="Compare a minimum per visit, a minimum on cleaning only and separate service minimums. A worked example using fictional rates for a cleaning quote.">
+<style>*{box-sizing:border-box}
+:root{--ink:#172e36;--muted:#465f64;--warm:#aa4118;--edge:#bfcbc7;--rust:#be4c1c;--paper:#fbfaf6;--teal:#165560;--pale:#eaf1ed}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1110px,91%);margin:0 auto}
+header,footer,.brand,.strip,.pair,.heading,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--ink)}
+.brand{font-weight:680;letter-spacing:-.03em}.brand svg{fill:var(--teal);width:35px;height:30px}
+button,a{color:inherit;background:none;border:none;padding:0;cursor:pointer;font:inherit;text-underline-offset:4px;text-decoration:underline}
+a:hover,button:hover{color:var(--warm)}
+nav a{font-size:14px;display:inline-block;padding:11px 0}nav a+a{margin-left:17px}
+nav a[aria-current]{font-weight:650;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #cb5726;outline-offset:3px}
+h1,h2,p{margin:0}
+.intro{display:grid;grid-template-columns:1.55fr 1fr;gap:6%;align-items:center;padding:clamp(25px,3vw,48px) 0}
+h1{font:normal clamp(48px,5vw,71px)/.99 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+:lang(ru) h1{font-size:clamp(45px,4.2vw,63px)}
+.intro p{font-size:clamp(16px,1.35vw,19px);color:var(--muted);max-width:49ch}
+.grid{display:grid;grid-template-columns:35% minmax(0,1fr);border:1px solid var(--edge);background:#fff;font-variant-numeric:tabular-nums}
+.inputs,.chart{padding:24px clamp(21px,2.1vw,32px)}
+.inputs{background:var(--pale);border-right:1px solid var(--edge)}
+.strip,.receipt h2,.result h2{font:630 12px/1.38 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-transform:uppercase;letter-spacing:.078em}
+.strip{min-height:31px;flex-wrap:wrap}
+.strip button,.key{font-size:13px;font-weight:450;letter-spacing:normal;color:var(--muted);text-transform:none}
+.key{flex-wrap:wrap;gap:6px 16px}
+.key span:before{content:'';display:inline-block;width:12px;height:10px;background:var(--teal);margin-right:6px}
+.key span+span:before,.plus{background:repeating-linear-gradient(120deg,#ffdfb4 0 4px,#c05214 4px 6px)}
+.questions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:17px 0 25px}
+.control{min-width:0}
+.control label{display:block;font-size:15px;font-weight:550;margin-bottom:6px}
+.control span{display:block;color:var(--muted);margin-top:5px;font-size:13px}
+input{display:block;width:100%;font:bold 26px/1.2 -apple-system,BlinkMacSystemFont,Arial,sans-serif;border:1px solid #8a9e97;border-radius:4px;background:white;color:var(--ink);padding:10px 12px}
+input[aria-invalid=true]{border:2px solid #aa2314}
+.receipt{border-top:1px dashed #91a5a0;padding-top:22px}
+.receipt h2{margin-bottom:13px}
+.pair{font-size:15px;padding:4px 0}
+.pair b{font-weight:600;white-space:nowrap}
+.sum{border-top:1px solid #b9c9c4;margin-top:8px;padding-top:10px;font-weight:600}
+#terms{font-size:14px;margin-top:20px;color:var(--muted);line-height:1.47}
+#bars{margin:13px 0 20px;display:grid;gap:14px}
+.heading{font-weight:640;line-height:1.22;letter-spacing:-.02em}
+.heading h2{font-size:17px;font-weight:580}
+.heading b{font-size:23px;white-space:nowrap}
+.track{margin:7px 0 5px;background:#edf1ef;display:flex;height:13px}
+.track i{display:block}.normal{background:var(--teal)}
+.method p,.result p{font-size:14px;color:var(--muted)}
+.result{display:flex;align-items:center;gap:26px;background:#fff2df;padding:14px 18px}
+.result h2{color:#8e3716}.result strong{display:block;color:#a33d12;font-size:32px;line-height:1.25;white-space:nowrap;letter-spacing:-.03em}
+.result p{color:#57331c}
+.message{margin:30px 0;font-weight:580;color:#a32216}
+.note{display:grid;grid-template-columns:35% 1fr;align-items:start;padding:25px 0;gap:0}
+.note h2{font:normal 25px/1.22 Georgia,serif;letter-spacing:-.025em;padding-right:25px}
+.note p{padding:0 10px 0 clamp(21px,2.1vw,32px);max-width:68ch;font-size:16px}
+footer{border-top:1px solid var(--edge);font-size:13px;color:var(--muted);padding:17px 0 26px}
+footer button{white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:980px){
+ .grid{grid-template-columns:39% 61%}.intro{gap:4%;grid-template-columns:1.2fr 1fr}.note{grid-template-columns:39% 1fr}
+ .heading h2{font-size:16px}.heading b{font-size:20px}.key{width:100%}.result{flex-wrap:wrap;gap:7px}.inputs .strip{min-height:47px}
+}
+@media(max-width:800px){
+ .grid,.intro,.note{grid-template-columns:1fr}.intro{gap:15px}h1,:lang(ru) h1{font-size:clamp(37px,7vw,50px)}
+ .inputs{border:0;border-bottom:1px solid var(--edge)}.inputs .strip{min-height:30px}
+ .chart,.inputs{padding:18px 22px}.receipt{padding-top:17px}#terms{margin-top:12px}.questions{padding:10px 0 18px}
+ .note{gap:12px}.note p{padding:0}.key{width:auto}.result{gap:12px 23px}.result p{flex:1;min-width:170px}
+}
+@media(max-width:495px){
+ main{width:92%}header{height:66px}.brand{gap:6px;font-size:14px;max-width:50%;line-height:1.18}
+ .brand svg{width:26px;flex-shrink:0}nav{white-space:nowrap}nav a{font-size:13px}nav a+a{margin-left:8px}
+ .inputs,.chart{padding:15px 16px}.control label{font-size:14px}.questions{gap:12px}.pair{font-size:14px}
+ .strip,.key{gap:6px 12px}.strip{font-size:11px}.heading{align-items:flex-start;gap:6px}
+ .heading h2{font-size:15px}.heading b{font-size:18px}.track{height:12px}.result{padding:12px 14px;gap:6px 16px}
+ .result strong{font-size:28px}.note{padding:21px 0}footer{align-items:flex-start;flex-direction:column}
+ .note p,.intro p{font-size:15px}.intro{padding:24px 0}
+}
+@media print{
+ @page{size:A4;margin:13mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:white}main{width:100%}header{height:46px}header a,nav,button,footer button,.control span{display:none}
+ .intro{padding:26px 0 22px;display:block}.intro p{max-width:none;margin-top:11px;font-size:16px}
+ h1,:lang(ru) h1{font-size:39px}
+ .grid{grid-template-columns:1fr}.inputs{border:0;border-bottom:1px solid var(--edge);padding:12px 18px;display:grid;grid-template-columns:34% 1fr;gap:6px 22px}
+ .inputs .strip{min-height:0;grid-column:1}
+ .questions{grid-column:1;grid-row:2;display:block;padding:0}
+ .control{display:flex;justify-content:space-between;align-items:center}.control label{margin:0}
+ input{width:68px;font-size:20px;text-align:right;background:none;border:none;padding:0;appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+ .receipt{grid-column:2;grid-row:1/3;border:0;padding:0 0 0 16px;border-left:1px solid #aebdb9}.pair{font-size:14px;padding:1px 0}.sum{margin-top:5px;padding-top:5px}.receipt h2{margin:0 0 4px}
+ #terms{font-size:13px;margin-top:6px}
+ .chart{padding:14px 18px}.key{width:auto}.result{flex-wrap:nowrap;gap:20px}.result p{flex:1}
+ .heading h2{font-size:17px}.heading b{font-size:21px}
+ .note{padding:18px 0;gap:9px;display:block}.note p{margin:6px 0 0;padding:0;font-size:15px;max-width:none}
+ footer{padding:9px 0}.method,.receipt,.note,.result{break-inside:avoid}
+}</style>
+</head>
+<body><main><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 42 32"><rect y="2" width="21" height="6"/><rect y="13" width="29" height="6"/><rect y="24" width="41" height="6"/><path d="M22 2h10v6H22zM30 13h8v6h-8z" fill="#c14e18"/></svg><span data-copy="tag">Field notes on pricing</span></div>
+<nav aria-label="Language"><a href="#en" lang="en" id="en">English</a><a href="#ru" lang="ru" id="ru">Русский</a></nav></header>
+<article>
+<div class="intro"><h1 data-copy="title">Where does the minimum apply?</h1>
+<p data-copy="lead"></p></div>
+<section class="grid">
+<div class="inputs">
+<div class="strip"><span data-copy="job"></span><button type="button" id="reset" data-copy="reset"></button></div>
+<div class="questions">
+<div class="control"><label for="area" data-copy="area"></label><div class="number"><input id="area" type="number" step="1" min="1" max="500" inputmode="numeric" value="40" aria-describedby="hint-area"></div><span id="hint-area" data-copy="arange"></span></div>
+<div class="control"><label for="windows" data-copy="windows"></label><div class="number"><input id="windows" type="number" step="1" min="0" max="99" inputmode="numeric" value="1" aria-describedby="hint-win"></div><span id="hint-win" data-copy="wrange"></span></div>
+</div>
+<div class="receipt"><h2 data-copy="list"></h2>
+<div class="pair"><span id="areaRate"></span><b id="aCost"></b></div>
+<div class="pair"><span id="winRate"></span><b id="wCost"></b></div>
+<div class="pair sum"><span data-copy="total"></span><b id="list"></b></div>
+<p id="terms"></p></div>
+</div>
+<section class="chart">
+<div class="strip"><span data-copy="compare"></span><div class="key"><span data-copy="raw"></span><span data-copy="top"></span></div></div>
+<div class="message" hidden role="alert" data-copy="warn"></div>
+<div id="bars"></div>
+<div class="result" aria-live="polite"><div><h2 data-copy="difference"></h2><strong id="diff"></strong></div><p id="why"></p></div>
+</section>
+</section>
+<div class="note"><h2 data-copy="tip"></h2><p data-copy="note"></p></div>
+</article>
+<footer><span data-copy="fine"></span><button type="button" id="print" data-copy="print"></button></footer>
+</main><script>'use strict';
+function compareMinimums(area,windows,locale='en'){
+ if(!Number.isInteger(area)||!Number.isInteger(windows)||area<1||area>500||windows<0||windows>99||!['en','ru'].includes(locale))return null;
+ const [perArea,perWindow,minimum,extraMin]=locale==='en'?[120,900,6500,1800]:[7500,50000,400000,100000];
+ const base=area*perArea,extra=windows*perWindow,list=base+extra;
+ const baseApplied=Math.max(base,minimum),extraApplied=windows>0?Math.max(extra,extraMin):0;
+ const visit=Math.max(list,minimum),clean=baseApplied+extra,each=baseApplied+extraApplied;
+ return {area,windows,perArea,perWindow,minimum,extraMin,base,extra,list,baseApplied,extraApplied,visit,clean,each,difference:each-visit};
+}
+if(typeof module!=='undefined')module.exports=compareMinimums;
+</script><script>'use strict';
+const byId=id=>document.getElementById(id);
+const copy={
+ en:{tag:'Field notes on pricing',title:'Where does the minimum apply?',lead:'Three estimators use the same rates for the same job. Each applies the minimum charge at a different step. Change the floor area or window count to see what the client pays.',
+ job:'The job',reset:'Reset example',area:'Floor area, m²',windows:'Windows',arange:'1 to 500 m²',wrange:'0 to 99',list:'Before minimums',total:'Line items',compare:'Three quotes',raw:'At unit rates',top:'Minimum adjustment',
+ warn:'Enter a whole number from 1 to 500 for area and from 0 to 99 for windows.',
+ visit:'One minimum per visit',clean:'Minimum on cleaning only',each:'Separate minimums',difference:'Price gap',
+ tip:'A quick check for the team',note:'Ask two people to quote for 40 m² with zero, one and two windows. Compare the three pairs of results. If any totals differ, specify in writing which lines count towards each minimum and when an extra starts to apply.',
+ fine:'Illustrative rates in Australian dollars. No taxes or travel charges in this example. Created with Codex, an AI assistant.',print:'Print this example'},
+ ru:{tag:'Как устроена цена',title:'К чему применяют минимальную цену?',lead:'Три менеджера считают один заказ по одному прайсу. Каждый учитывает минимум на своём этапе. Измените площадь или число окон и сравните суммы для клиента.',
+ job:'Параметры заказа',reset:'Сбросить',area:'Площадь, м²',windows:'Окна',arange:'От 1 до 500 м²',wrange:'От 0 до 99',list:'До применения минимума',total:'По прайсу',compare:'Три сметы',raw:'По прайсу',top:'Доплата до минимума',
+ warn:'Введите целые числа. Для площади допустимо от 1 до 500, для окон от 0 до 99.',
+ visit:'Минимум на весь заказ',clean:'Минимум только на уборку',each:'Минимум на каждую услугу',difference:'Разница',
+ tip:'Как проверить свой прайс',note:'Попросите двух менеджеров независимо рассчитать уборку 40 м² без окон, с одним окном и с двумя. Сравните три пары ответов. Если суммы различаются, укажите в прайсе, к каким услугам относится минимум и с какого момента он действует.',
+ fine:'Учебные тарифы в рублях. Налоги и проезд в расчёт не включены. Создано при помощи ИИ Codex.',print:'Распечатать пример'}
+};
+let locale='en';
+const money=n=>new Intl.NumberFormat(locale==='ru'?'ru-RU':'en-AU',{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2}).format(n/100);
+const fmt=n=>locale==='ru'?money(n)+' ₽':'A$'+money(n);
+const pick=(ru,en)=>locale==='ru'?ru:en;
+const slots=['visit','clean','each'];
+for (const name of slots){
+ const entry=document.createElement('div');entry.className='method';
+ entry.innerHTML='<div class="heading"><h2 data-copy="'+name+'"></h2><b id="'+name+'"></b></div><div class="track" aria-hidden="true"><i class="normal"></i><i class="plus"></i></div><p id="'+name+'Desc"></p>';
+ byId('bars').append(entry);
+}
+const put=(key,v)=>byId(key).textContent=v;
+const scale=(v,max)=>100*v/max+'%';
+function calc(){
+ const inputs=['area','windows'].map(byId);
+ for(const el of inputs)el.setAttribute('aria-invalid',String(!el.value.trim()||!el.validity.valid));
+ const q=compareMinimums(inputs[0].valueAsNumber,inputs[1].valueAsNumber,locale);
+ document.querySelector('.message').hidden=!!q;
+ for(const el of document.querySelectorAll('#bars,.result,.receipt'))el.hidden=!q;
+ byId('print').disabled=!q;
+ if(!q)return;
+ put('areaRate',q.area+pick(' м² × ',' m² × ')+fmt(q.perArea));put('aCost',fmt(q.base));
+ put('winRate',q.windows+' × '+fmt(q.perWindow));put('wCost',fmt(q.extra));put('list',fmt(q.list));
+ put('terms',pick('Основной минимум '+fmt(q.minimum)+'. Для окон отдельный минимум '+fmt(q.extraMin)+' действует только в третьей смете и только при заказе этой услуги.','The main minimum is '+fmt(q.minimum)+'. Only the third quote has a separate '+fmt(q.extraMin)+' minimum for windows, and only when ordered.'));
+ for(const name of slots){
+  put(name,fmt(q[name]));
+  const tr=byId(name).closest('.method').querySelector('.track');
+  tr.querySelector('.normal').style.width=scale(q.list,q.each);
+  tr.querySelector('.plus').style.width=scale(q[name]-q.list,q.each);
+ }
+ put('visitDesc',pick('Сначала сложить обе строки. Сравнить '+fmt(q.list)+' и '+fmt(q.minimum)+' и взять большую сумму.','Add both lines first. Charge the greater of '+fmt(q.list)+' and '+fmt(q.minimum)+'.'));
+ put('cleanDesc',pick('Уборка с учётом минимума '+fmt(q.baseApplied)+'. За окна ещё '+fmt(q.extra)+'.','Cleaning after the minimum is '+fmt(q.baseApplied)+'. Add '+fmt(q.extra)+' for windows at unit rates.'));
+ put('eachDesc',pick('Уборка '+fmt(q.baseApplied)+'. '+(q.windows?'Окна с учётом их минимума '+fmt(q.extraApplied)+'.':'Мойка окон не заказана.'),'Cleaning comes to '+fmt(q.baseApplied)+'. '+(q.windows?'Windows after their own minimum come to '+fmt(q.extraApplied)+'.':'No windows were ordered.')));
+ put('diff',fmt(q.difference));
+ const f=q.clean-q.visit,g=q.each-q.clean;
+ put('why',!q.difference?pick('При этих параметрах все три способа дают один итог.','All three rules give the same total for this job.'):
+ [f?pick('Если считать окна отдельно, сумма вырастет на '+fmt(f)+'.','Charging for windows outside the main minimum adds '+fmt(f)+'.'):'',
+ g?pick('Минимум за окна добавляет ещё '+fmt(g)+'.','The window minimum adds '+fmt(g)+'.'):''].filter(Boolean).join(' '));
+}
+function change(){
+ locale=location.hash==='#ru'?'ru':'en';document.documentElement.lang=pick('ru','en-AU');
+ document.title=copy[locale].title;
+ for(const key of ['en','ru']){if(key===locale)byId(key).setAttribute('aria-current','page');else byId(key).removeAttribute('aria-current')}
+ document.querySelectorAll('[data-copy]').forEach(n=>n.textContent=copy[locale][n.dataset.copy]);
+ calc();
+}
+byId('reset').addEventListener('click',()=>{byId('area').value=40;byId('windows').value=1;calc()});
+byId('print').addEventListener('click',()=>window.print());
+for(const key of ['area','windows'])byId(key).addEventListener('input',calc);
+window.addEventListener('hashchange',change);change();
+</script>
+</body></html>
