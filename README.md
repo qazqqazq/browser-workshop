@@ -36,6 +36,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Strata](./strata/) is a bilingual viewer for four Blender stills. It illustrates the neck, cranium and mandible pivots of an original stylized skeleton. The model was checked with the Khronos glTF validator and reimported into Blender. Only rendered views are included here.
 
+- [City rhythm](./rooftop/) is a three-round visual clapping game for a shared screen. It has a manual mode and needs no sound or network access.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
