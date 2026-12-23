@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e5"><title>Что в посылке? · Лесная почта</title>
+<style>*{box-sizing:border-box} :root{--ink:#103741;--red:#b8391e;--mint:#dceee9;--green:#206153;--gold:#ffdf86;--paper:#fffdf6;--border:#c8d3c9;color:var(--ink);background:#e5ebe4;font:16px/1.36 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+body,article,h1,p,section,h2{margin:0}body{min-width:306px}main{width:min(1060px,100%);padding:24px 16px 36px;margin:auto}article{padding:25px clamp(24px,4vw,48px) 20px;background:var(--paper);border:1px solid #bccdc3;border-radius:20px;box-shadow:0 12px 30px #1b433e0b}
+button,input{font:inherit;color:inherit;padding:0;margin:0;border:0;background:none;font-size:inherit;line-height:inherit;border-radius:0;-webkit-appearance:none;appearance:none}button{cursor:pointer;min-height:40px}button:focus-visible{outline:3px solid #2e7fb3;outline-offset:2px}button:active{scale:.99}.bar,.brand,.tools,footer,.key,.solution,.switcher{display:flex;align-items:center}.bar,.brand,footer,.key{justify-content:space-between;gap:14px}.bar{color:var(--red);font-size:13px;font-weight:800;letter-spacing:1.55px;text-transform:uppercase}.dash{flex:1;background:repeating-linear-gradient(120deg,var(--red) 0px 10px,transparent 11px 17px,var(--green) 18px 28px,transparent 29px 35px);height:6px;border-radius:2px}.brand{gap:9px}
+header{margin:21px 0 24px;display:grid;align-items:center;grid-template-columns:1.08fr 1fr;gap:4%}h1{font:700 clamp(38px,4.7vw,54px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.043em}header p{font-size:16px;line-height:1.44}
+.cols{display:grid;grid-template-columns:1.08fr 1fr;gap:4%}.grid{container-type:inline-size;display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);position:relative;aspect-ratio:1/1;width:100%;isolation:isolate;margin:2px 0;scroll-margin-block:14px}.cell{display:grid;position:relative;background:white;outline:1.15px solid var(--ink);min-width:0;min-height:0}.cell input,.written{width:100%;min-width:0;height:100%;min-height:0;position:absolute;inset:0;text-align:center;outline:none;font-size:clamp(16px,5.25cqw,26px);font-weight:700;line-height:1.1;letter-spacing:0;padding:1.75cqw 0 0;caret-color:#103741;text-transform:uppercase}
+.num{left:.65cqw;top:.42cqw;font-size:clamp(9px,2.25cqw,12px);position:absolute;font-weight:700;line-height:1;pointer-events:none}.tag{position:absolute;width:1.4cqw;aspect-ratio:1;border-radius:50%;right:.53cqw;top:.53cqw;background:var(--red);pointer-events:none}.special{background:#ffedb9}.cell.hot{background:var(--mint)}.cell.hot.special{background:#fada78}.cell:focus-within{box-shadow:inset 0 0 0 3px var(--green);z-index:3}.cell.bad{background:#ffe5de;color:#9a2900}.bad:after{content:"";position:absolute;bottom:.4cqw;left:25%;right:25%;height:2px;background:#a6331b;pointer-events:none}
+.grid svg{display:block;width:100%;height:100%;max-height:100%;position:absolute;pointer-events:none}.grid .van{grid-area:1/1/3/7;padding:0 1.7% .45% 0}.grid .box{grid-area:10/6/12/12;padding:.5% 0 0 1.5%}.grid .route{grid-area:6/2/7/11;padding:.36%}
+.clues{min-width:0}.clues h2{color:var(--green);font:700 22px/1.18 Georgia,'Times New Roman',serif;display:flex;align-items:center;gap:8px;padding:0 0 6px;border-bottom:1px solid var(--ink);margin-bottom:4px}.clues section+section h2{margin-top:18px}.clues h2 i{font:600 19px/1.15 Arial,sans-serif}.clue{display:grid;grid-template-columns:1.2em 1fr;gap:6px;padding:6px 6px 6px 4px;line-height:1.35;align-items:baseline;text-align:left;width:100%;border-radius:8px;margin:2px 0;font-size:15px;min-height:34px}.clue b{color:var(--red);text-align:center}.active{background:var(--mint)}.clue:hover{background:#edf4ee}.clue.active:hover{background:var(--mint)}
+.switcher{background:#eff4ed;border-radius:12px;padding:6px;gap:9px;min-height:74px;margin-top:18px;font-size:15px}.switcher div{flex:1;text-align:center}.switcher b{color:var(--green);margin-right:5px}.arrow{width:40px;flex-shrink:0;height:44px;background:white;border-radius:8px;font-size:27px;font-weight:bold;line-height:1;color:var(--green)}.arrow:hover{background:var(--mint)}
+.key{margin:14px 0;gap:7px}.secret b{font:700 21px/1.2 Georgia,'Times New Roman',serif}.secret span{color:#4a645c;display:block;font-size:13px}.solution{gap:3px}.solution i{display:grid;place-items:center;position:relative;font-size:21px;font-weight:700;font-style:normal;width:clamp(26px,4vw,39px);aspect-ratio:1;border:1.6px solid var(--ink);border-radius:4px;background:#ffedb9}.solution i:after{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:var(--red)}
+.tools{gap:9px}.tools button{padding:0 16px;min-height:45px;border-radius:9px;font-weight:650;font-size:15px}.tools .clear{border:1px solid var(--border)}#check{background:var(--green);color:white}#check:hover{background:#104942}.clear:hover{background:#faede1}#score{font-variant-numeric:tabular-nums;margin-left:auto;color:#49635c;font-size:14px}#status{font-size:14px;min-height:26px;margin-top:7px}#status.success{color:var(--green);font-weight:700}
+footer{padding-top:12px;border-top:1px dashed #91a599;margin-top:15px;font-size:13px;color:#4d635c}#print{font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:3px;line-height:1.4}.printnote{display:none}aside{font-size:14px;max-width:740px;margin:16px auto;text-align:center;color:#47665c}
+@media screen and (max-width:830px){main{width:min(610px,100%);padding:10px 6px 24px}article{padding:18px 18px 12px;border-radius:15px}.bar{font-size:12px;gap:9px}.brand{gap:6px}header,.cols{display:block}header{margin:13px 0 16px}header p{margin-top:9px;font-size:15px}h1{font-size:clamp(31px,8.35vw,46px)}.tools button{padding:0 12px}.clues h2{font-size:21px}.clue{min-height:43px}.clue:nth-of-type(6){margin-bottom:20px}.solution i{width:clamp(25px,8vw,40px)}footer{line-height:1.45;gap:12px}#print{text-align:right;max-width:120px}.switcher{margin-top:13px}.aside{padding:8px}}
+@media screen and (max-width:415px){main{padding:0 0 15px}article{border:0;border-radius:0;padding:15px 14px}.bar{gap:8px;font-size:11.5px;letter-spacing:1.2px}.bar svg{width:21px}.switcher{gap:6px;min-height:79px;font-size:14px}.arrow{width:34px}.secret b{font-size:19px}.solution i{font-size:17px}.solution i:after{width:3px;height:3px}.tools{gap:6px}.tools button{font-size:14px;padding:0 10px}#score{font-size:13px}.clue{font-size:15px}.cell:focus-within{box-shadow:inset 0 0 0 2px var(--green)}.num{font-size:9px}.cell input{font-size:clamp(16px,5cqw,20px)}aside{padding:0 12px}}
+@page{size:A4;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}:root,html,body,main{background:white;padding:0;margin:0;width:210mm}aside,.tools,#status,.switcher,#print,.cell input,.bad:after{display:none!important}.printnote{display:block}article{border:0;border-radius:0;box-shadow:none;background:white;width:210mm;padding:12mm 16mm 10mm;break-after:page}article:last-of-type{break-after:auto}.bar{font-size:10pt}header{display:block;text-align:center;margin:6mm 0 5mm}h1{font-size:29pt}header p{font-size:11pt;margin:2mm auto 0;line-height:1.33;max-width:162mm}.cols{display:block}.grid{width:113mm;margin:auto}.cell,.cell.hot,.cell.bad{background:white;color:var(--ink);box-shadow:none!important}.cell.special,.cell.hot.special{background:#ffedb9}.cell .tag,.solution i:after{background:#8c210a}.num{font-size:8pt}.written{display:grid;place-items:center;padding-top:1mm;font-size:15pt}.key{width:113mm;margin:4mm auto 5.2mm}.secret b{font-size:14pt}.secret span{font-size:9pt}.solution i{width:9mm;font-size:14pt}.clues{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}.clues section{break-inside:avoid}.clues section+section h2{margin-top:0}.clues h2{font-size:14pt;line-height:1.1;padding-bottom:1mm;margin-bottom:1mm}.clue,.clue:hover,.clue.active:hover{padding:1.1mm 0;min-height:0;font-size:10.8pt;line-height:1.25;margin:0;background:none}.printempty .solution i{font-size:0}.answer .solution i{font-size:14pt}footer{margin-top:5mm;padding-top:2mm;font-size:9pt}}</style>
+</head><body>
+<main><article id="paper">
+<div class="bar"><span class="brand"><svg width="25" height="19" viewBox="0 0 25 19" fill="none" aria-hidden="true"><rect x="1.25" y="1.5" width="22.5" height="16" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="m2 3 10.5 8L23 3" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Лесная почта</span><span class="dash"></span><span>Зима · 01</span><span>8+</span></div>
+<header><h1>Что в посылке?</h1><p>На почту привезли коробку без подписи. Впиши 12 слов и прочитай отмеченные буквы сверху вниз. Узнаешь, что лежит внутри.</p></header>
+<div class="cols"><section aria-label="Поле и проверка">
+ <div class="grid" id="grid" aria-label="Кроссворд из 12 слов"><svg class="van" xmlns="http://www.w3.org/2000/svg" width="528" height="184" viewBox="0 0 264 92" fill="none" aria-hidden="true">
+<path d="M7 80Q28 54 46 61Q102 5 163 39Q189 21 233 48L260 80" fill="#c6e4ec"/>
+<g fill="#22625a">
+<path d="m25 16 -11 23h6L9 55h7L4 76h42L35 55h6L30 39h5Z"/>
+<path d="m53 3 -12 23h6L34 44h7L28 63h7l-6 14h49L65 56h6L60 42h6L57 25h5Z" fill="#113e46"/>
+<path d="m204 14 -11 18h6l-12 17h7l-14 24h48l-15-23h6l-10-19h5Z"/>
+</g><path fill="#fffdf3" d="M25 14 15 36l10-7 11 8ZM53 3 40 27l14-7 8 6Zm151 10-10 19 10-7 10 5Z"/>
+<path d="M2 80Q22 63 58 76T144 78T200 77Q225 65 262 80Z" fill="#fffdf8"/>
+<path d="M8 80h240" stroke="#22625a" stroke-width="2.5" stroke-linecap="round"/>
+<g stroke="#113846" stroke-width="2.5" stroke-linejoin="round">
+<rect x="83" y="12" width="71" height="54" rx="8" fill="#dd4927"/>
+<path d="M153 23h26l14 23 10 4q4 2 4 7v9h-54Z" fill="#fcb440"/>
+<path d="M160 30h16l10 17h-26Z" fill="#eaf7f9"/>
+<path d="M160 54h7M81 67h127" stroke-linecap="round"/>
+<rect x="100" y="27" width="36" height="23" rx="2" fill="#fffbed"/><path d="m102 29 16 12 16-12"/>
+<circle cx="102" cy="69" r="11" fill="#113846"/><circle cx="184" cy="69" r="11" fill="#113846"/>
+<circle cx="102" cy="69" r="5" fill="#f9f8e7"/><circle cx="184" cy="69" r="5" fill="#f9f8e7"/>
+<path d="M85 17Q86 9 98 11Q109 4 116 10Q123 12 125 17Z" fill="#fffdf8" stroke="none"/>
+</g>
+<path d="M68 39h8M61 49h17M68 58h9" stroke="#fffdf8" stroke-width="2" stroke-linecap="round"/><path d="M230 79V36" stroke="#113846" stroke-width="4"/><path d="M222 35h25l9 8-9 7h-25Z" fill="#dd4927" stroke="#113846" stroke-width="2"/><path d="M229 42.5h15m-4-4 5 4-5 4" stroke="#fffef0" stroke-width="2.5"/>
+<g fill="#db472b"><path d="m176 3 1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8Z"/><circle cx="9" cy="8" r="2"/><circle cx="71" cy="14" r="2"/></g></svg><svg class="box" xmlns="http://www.w3.org/2000/svg" width="528" height="184" viewBox="0 0 264 92" fill="none" aria-hidden="true"><g transform="translate(55 2) rotate(-7 38 38)" stroke="#123b46" stroke-linejoin="round" stroke-width="2.5"><rect x="0" y="15" width="80" height="58" rx="4" fill="#ffbe57"/><path d="M0 29h80M20 15v58" stroke="#123b46" stroke-width="2.4"/><path d="M0 33h80M24 15v58" stroke="#cf442a" stroke-width="5"/><path d="M24 34C-2 21 16 13 24 31 22 17 42 13 24 34Z" fill="#df4824" stroke="#a53118"/><rect x="43" y="41" width="27" height="19" rx="3" fill="#fffbea"/><path d="M48 48h17m-17 6h13" stroke-width="1.8"/><path d="M8 10C10 1 32-1 35 6c3-4 16-4 19 5" stroke-width="0" fill="#fff"/></g>
+<g stroke="#24665c" opacity=".92" transform="translate(186 45) rotate(11)"><path d="M-22-9C-41-12-47 1-62-8m40 8C-41-3-47 10-62 1m40 8C-41 6-47 19-62 10" stroke-width="2" stroke-linecap="round"/><circle r="35.5" stroke-width="2" stroke-dasharray="2.3 2.8"/><circle r="31" stroke-width="2"/><path d="m0-16 0 33M-14-8 14 8M-14 8 14-8M-4-14l4 4 4-4M-4 14l4-4 4 4M-14-4l5-1-1-6M14-4 9-5l1-6M14 4 9 5l1 6M-14 4l5 1-1 6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16-16Q0-28 16-16M-16 16Q0 28 16 16" stroke-width="2"/></g><path fill="#dd4927" d="m30 30 2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM230 55l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg><svg class="route" viewBox="0 0 400 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M25 29c87-29 85 34 145 11S248-3 282 15C328 47 341 42 375 26" stroke="#3b7c73" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 10"/><circle cx="25" cy="29" r="6" fill="#d84e2a"/><circle cx="375" cy="26" r="6" fill="#d84e2a"/><g transform="translate(183 4) rotate(-10 25 15)" stroke="#113846" stroke-width="2.3"><rect x="0" y="0" width="51" height="33" rx="4" fill="#fff9de"/><path d="m3 2 22 17L48 2" stroke-linejoin="round"/><circle r="4" fill="#d8462b" stroke="none" cx="25" cy="19"/></g></svg><div class="cell special" style="grid-area:1/7/2/8"><input type="text" inputmode="text" data-key="6" data-tag="1" aria-label="Строка 1, столбец 7. 1 по горизонтали. 1 по вертикали. Буква с точкой" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">1</span><span class="tag"></span></div>
+<div class="cell" style="grid-area:1/8/2/9"><input type="text" inputmode="text" data-key="7" aria-label="Строка 1, столбец 8. 1 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:1/9/2/10"><input type="text" inputmode="text" data-key="8" aria-label="Строка 1, столбец 9. 1 по горизонтали. 2 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">2</span></div>
+<div class="cell" style="grid-area:1/10/2/11"><input type="text" inputmode="text" data-key="9" aria-label="Строка 1, столбец 10. 1 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:1/11/2/12"><input type="text" inputmode="text" data-key="10" aria-label="Строка 1, столбец 11. 1 по горизонтали. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">3</span></div>
+<div class="cell" style="grid-area:2/7/3/8"><input type="text" inputmode="text" data-key="17" aria-label="Строка 2, столбец 7. 1 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:2/9/3/10"><input type="text" inputmode="text" data-key="19" aria-label="Строка 2, столбец 9. 2 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:2/11/3/12"><input type="text" inputmode="text" data-key="21" aria-label="Строка 2, столбец 11. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/1/4/2"><input type="text" inputmode="text" data-key="22" aria-label="Строка 3, столбец 1. 4 по горизонтали. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">4</span></div>
+<div class="cell" style="grid-area:3/2/4/3"><input type="text" inputmode="text" data-key="23" aria-label="Строка 3, столбец 2. 4 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/3/4/4"><input type="text" inputmode="text" data-key="24" aria-label="Строка 3, столбец 3. 4 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/4/4/5"><input type="text" inputmode="text" data-key="25" aria-label="Строка 3, столбец 4. 4 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/5/4/6"><input type="text" inputmode="text" data-key="26" aria-label="Строка 3, столбец 5. 4 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/6/4/7"><input type="text" inputmode="text" data-key="27" aria-label="Строка 3, столбец 6. 4 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/7/4/8"><input type="text" inputmode="text" data-key="28" aria-label="Строка 3, столбец 7. 4 по горизонтали. 1 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/9/4/10"><input type="text" inputmode="text" data-key="30" aria-label="Строка 3, столбец 9. 2 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:3/11/4/12"><input type="text" inputmode="text" data-key="32" aria-label="Строка 3, столбец 11. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:4/1/5/2"><input type="text" inputmode="text" data-key="33" aria-label="Строка 4, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:4/7/5/8"><input type="text" inputmode="text" data-key="39" aria-label="Строка 4, столбец 7. 1 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:4/9/5/10"><input type="text" inputmode="text" data-key="41" aria-label="Строка 4, столбец 9. 2 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:4/11/5/12"><input type="text" inputmode="text" data-key="43" aria-label="Строка 4, столбец 11. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/1/6/2"><input type="text" inputmode="text" data-key="44" aria-label="Строка 5, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/3/6/4"><input type="text" inputmode="text" data-key="46" aria-label="Строка 5, столбец 3. 5 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">5</span></div>
+<div class="cell" style="grid-area:5/4/6/5"><input type="text" inputmode="text" data-key="47" aria-label="Строка 5, столбец 4. 5 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/5/6/6"><input type="text" inputmode="text" data-key="48" aria-label="Строка 5, столбец 5. 5 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/6/6/7"><input type="text" inputmode="text" data-key="49" aria-label="Строка 5, столбец 6. 5 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/7/6/8"><input type="text" inputmode="text" data-key="50" aria-label="Строка 5, столбец 7. 5 по горизонтали. 1 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/8/6/9"><input type="text" inputmode="text" data-key="51" aria-label="Строка 5, столбец 8. 5 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:5/9/6/10"><input type="text" inputmode="text" data-key="52" aria-label="Строка 5, столбец 9. 5 по горизонтали. 2 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell special" style="grid-area:5/11/6/12"><input type="text" inputmode="text" data-key="54" data-tag="1" aria-label="Строка 5, столбец 11. 3 по вертикали. Буква с точкой" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="tag"></span></div>
+<div class="cell" style="grid-area:6/1/7/2"><input type="text" inputmode="text" data-key="55" aria-label="Строка 6, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:6/11/7/12"><input type="text" inputmode="text" data-key="65" aria-label="Строка 6, столбец 11. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:7/1/8/2"><input type="text" inputmode="text" data-key="66" aria-label="Строка 7, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:7/3/8/4"><input type="text" inputmode="text" data-key="68" aria-label="Строка 7, столбец 3. 6 по горизонтали. 6 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">6</span></div>
+<div class="cell special" style="grid-area:7/4/8/5"><input type="text" inputmode="text" data-key="69" data-tag="1" aria-label="Строка 7, столбец 4. 6 по горизонтали. Буква с точкой" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="tag"></span></div>
+<div class="cell" style="grid-area:7/5/8/6"><input type="text" inputmode="text" data-key="70" aria-label="Строка 7, столбец 5. 6 по горизонтали. 7 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">7</span></div>
+<div class="cell" style="grid-area:7/6/8/7"><input type="text" inputmode="text" data-key="71" aria-label="Строка 7, столбец 6. 6 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:7/7/8/8"><input type="text" inputmode="text" data-key="72" aria-label="Строка 7, столбец 7. 6 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:7/8/8/9"><input type="text" inputmode="text" data-key="73" aria-label="Строка 7, столбец 8. 6 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:7/9/8/10"><input type="text" inputmode="text" data-key="74" aria-label="Строка 7, столбец 9. 6 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:7/11/8/12"><input type="text" inputmode="text" data-key="76" aria-label="Строка 7, столбец 11. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:8/1/9/2"><input type="text" inputmode="text" data-key="77" aria-label="Строка 8, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:8/3/9/4"><input type="text" inputmode="text" data-key="79" aria-label="Строка 8, столбец 3. 6 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:8/5/9/6"><input type="text" inputmode="text" data-key="81" aria-label="Строка 8, столбец 5. 7 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:8/11/9/12"><input type="text" inputmode="text" data-key="87" aria-label="Строка 8, столбец 11. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:9/1/10/2"><input type="text" inputmode="text" data-key="88" aria-label="Строка 9, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:9/3/10/4"><input type="text" inputmode="text" data-key="90" aria-label="Строка 9, столбец 3. 6 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:9/5/10/6"><input type="text" inputmode="text" data-key="92" aria-label="Строка 9, столбец 5. 8 по горизонтали. 7 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">8</span></div>
+<div class="cell" style="grid-area:9/6/10/7"><input type="text" inputmode="text" data-key="93" aria-label="Строка 9, столбец 6. 8 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:9/7/10/8"><input type="text" inputmode="text" data-key="94" aria-label="Строка 9, столбец 7. 8 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell special" style="grid-area:9/8/10/9"><input type="text" inputmode="text" data-key="95" data-tag="1" aria-label="Строка 9, столбец 8. 8 по горизонтали. Буква с точкой" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="tag"></span></div>
+<div class="cell" style="grid-area:9/9/10/10"><input type="text" inputmode="text" data-key="96" aria-label="Строка 9, столбец 9. 8 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:9/10/10/11"><input type="text" inputmode="text" data-key="97" aria-label="Строка 9, столбец 10. 8 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:9/11/10/12"><input type="text" inputmode="text" data-key="98" aria-label="Строка 9, столбец 11. 8 по горизонтали. 3 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:10/1/11/2"><input type="text" inputmode="text" data-key="99" aria-label="Строка 10, столбец 1. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:10/3/11/4"><input type="text" inputmode="text" data-key="101" aria-label="Строка 10, столбец 3. 6 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:10/5/11/6"><input type="text" inputmode="text" data-key="103" aria-label="Строка 10, столбец 5. 7 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:11/1/12/2"><input type="text" inputmode="text" data-key="110" aria-label="Строка 11, столбец 1. 9 по горизонтали. 4 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="num">9</span></div>
+<div class="cell special" style="grid-area:11/2/12/3"><input type="text" inputmode="text" data-key="111" data-tag="1" aria-label="Строка 11, столбец 2. 9 по горизонтали. Буква с точкой" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/><span class="tag"></span></div>
+<div class="cell" style="grid-area:11/3/12/4"><input type="text" inputmode="text" data-key="112" aria-label="Строка 11, столбец 3. 9 по горизонтали. 6 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:11/4/12/5"><input type="text" inputmode="text" data-key="113" aria-label="Строка 11, столбец 4. 9 по горизонтали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+<div class="cell" style="grid-area:11/5/12/6"><input type="text" inputmode="text" data-key="114" aria-label="Строка 11, столбец 5. 9 по горизонтали. 7 по вертикали" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off"/></div>
+</div>
+ <div class="switcher">
+  <button type="button" class="arrow" id="prev" aria-label="Предыдущий вопрос">‹</button>
+  <div id="current" aria-live="polite"></div><button type="button" class="arrow" id="next" aria-label="Следующий вопрос">›</button>
+ </div>
+ <div class="key"><div class="secret"><b>В посылке</b><span>Буквы с точкой</span></div><div class="solution" aria-label="Ответ из пяти букв"><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="tools"><button id="check">Проверить</button><button id="clear" class="clear">Очистить</button><span id="score"></span></div>
+ <div id="status" role="status"></div>
+</section>
+<section class="clues" aria-label="Все вопросы"><section><h2><i aria-hidden="true">→</i>По горизонтали</h2><button type="button" class="clue"><b>1</b><span>Чаша, которую капитан команды поднимает над головой после победы.</span></button><button type="button" class="clue"><b>4</b><span>Судья дует в него, чтобы остановить игру.</span></button><button type="button" class="clue"><b>5</b><span>Зимняя спальня медведя.</span></button><button type="button" class="clue"><b>6</b><span>Птица во фраке, которая «летает» под водой.</span></button><button type="button" class="clue"><b>8</b><span>Зимой клюёт рябину. У самца красная грудка.</span></button><button type="button" class="clue"><b>9</b><span>Ледяная площадка, куда приходят с коньками.</span></button></section><section><h2><i aria-hidden="true">↓</i>По вертикали</h2><button type="button" class="clue"><b>1</b><span>Шоколадный напиток из порошка и тёплого молока.</span></button><button type="button" class="clue"><b>2</b><span>Хозяйка дупла с пушистым хвостом грызёт орехи.</span></button><button type="button" class="clue"><b>3</b><span>У отрывного с каждым днём на листок меньше.</span></button><button type="button" class="clue"><b>4</b><span>Кто сочиняет истории о коврах-самолётах и волшебных палочках?</span></button><button type="button" class="clue"><b>6</b><span>Бумажная сумка с ручками для подарка.</span></button><button type="button" class="clue"><b>7</b><span>У него есть пятка, а после стирки ему часто ищут пару.</span></button></section></section></div>
+<footer><span class="caption">Учебный образец · Сделано с ИИ в Codex</span><button id="print" aria-label="Печать пустой сетки и вопросов">Напечатать задание</button><span class="printnote">Задание</span></footer>
+</article><aside>Выбери вопрос или клетку. Чтобы сменить направление, нажми на пересечение ещё раз. Можно ввести слово целиком. Введённые буквы исчезнут при обновлении страницы.</aside>
+</main><script>const rows=[{"n": 1, "axis": 0, "w": "КУБОК", "t": "Чаша, которую капитан команды поднимает над головой после победы.", "sp": [6, 7, 8, 9, 10]}, {"n": 4, "axis": 0, "w": "СВИСТОК", "t": "Судья дует в него, чтобы остановить игру.", "sp": [22, 23, 24, 25, 26, 27, 28]}, {"n": 5, "axis": 0, "w": "БЕРЛОГА", "t": "Зимняя спальня медведя.", "sp": [46, 47, 48, 49, 50, 51, 52]}, {"n": 6, "axis": 0, "w": "ПИНГВИН", "t": "Птица во фраке, которая «летает» под водой.", "sp": [68, 69, 70, 71, 72, 73, 74]}, {"n": 8, "axis": 0, "w": "СНЕГИРЬ", "t": "Зимой клюёт рябину. У самца красная грудка.", "sp": [92, 93, 94, 95, 96, 97, 98]}, {"n": 9, "axis": 0, "w": "КАТОК", "t": "Ледяная площадка, куда приходят с коньками.", "sp": [110, 111, 112, 113, 114]}, {"n": 1, "axis": 1, "w": "КАКАО", "t": "Шоколадный напиток из порошка и тёплого молока.", "sp": [6, 17, 28, 39, 50]}, {"n": 2, "axis": 1, "w": "БЕЛКА", "t": "Хозяйка дупла с пушистым хвостом грызёт орехи.", "sp": [8, 19, 30, 41, 52]}, {"n": 3, "axis": 1, "w": "КАЛЕНДАРЬ", "t": "У отрывного с каждым днём на листок меньше.", "sp": [10, 21, 32, 43, 54, 65, 76, 87, 98]}, {"n": 4, "axis": 1, "w": "СКАЗОЧНИК", "t": "Кто сочиняет истории о коврах-самолётах и волшебных палочках?", "sp": [22, 33, 44, 55, 66, 77, 88, 99, 110]}, {"n": 6, "axis": 1, "w": "ПАКЕТ", "t": "Бумажная сумка с ручками для подарка.", "sp": [68, 79, 90, 101, 112]}, {"n": 7, "axis": 1, "w": "НОСОК", "t": "У него есть пятка, а после стирки ему часто ищут пару.", "sp": [70, 81, 92, 103, 114]}];const q=(s,p=document)=>p.querySelector(s),all=(s,p=document)=>Array.from(p.querySelectorAll(s));
+const inputs=all('#grid input'), boxes=all('.solution i'), clickers=all('.clue'), targets=inputs.filter(f=>f.hasAttribute('data-tag'));
+const els=new Map(inputs.map(el=>[+el.dataset.key,el])), actual=new Map(), byCell=new Map();
+for (const [j,line] of rows.entries()) line.sp.forEach((v,k)=>{actual.set(v,line.w[k]);if(!byCell.has(v))byCell.set(v,[]);byCell.get(v).push(j)});
+const mood=(s='',win=false)=>{q('#status').textContent=s;q('#status').classList.toggle('success',win)};
+let active=0,arm=false,aim=null,pending=-1;
+function change(j,focus,point){
+ active=(j+rows.length)%rows.length;
+ const l=rows[active],b=document.createElement('b');
+ b.textContent=l.n+' '+(l.axis?'↓':'→');
+ q('#current').replaceChildren(b,document.createTextNode(l.t));
+ inputs.forEach(f=>f.parentElement.classList.toggle('hot',l.sp.includes(+f.dataset.key)));
+ clickers.forEach((v,i)=>{v.classList.toggle('active',i===active);v.setAttribute('aria-pressed',String(i===active))});
+ if(focus){
+  const k=point??l.sp[0];
+  const el=els.get(k);el.focus({preventScroll:true});el.select();
+  const r=q('#grid').getBoundingClientRect();
+  if (r.top<0||r.bottom>innerHeight) q('#grid').scrollIntoView({block:'center'});
+ }
+}
+function redraw(){
+ const n=inputs.filter(v=>v.value).length;
+ q('#score').textContent=n+' / '+inputs.length;
+ boxes.forEach((v,k)=>v.textContent=targets[k].value);
+ return n;
+}
+function clearArm(){arm=false;q('#clear').textContent='Очистить'}
+function editing(){
+ clearArm();mood();inputs.forEach(f=>{f.parentElement.classList.remove('bad');f.removeAttribute('aria-invalid')});
+}
+function grade(){
+ clearArm();const n=redraw();const total=inputs.length;let bad=0;
+ for(const f of inputs){
+  const err=Boolean(f.value)&&actual.get(+f.dataset.key)!==f.value;
+  f.parentElement.classList.toggle('bad',err);
+  if(err){bad++;f.setAttribute('aria-invalid','true')}else f.removeAttribute('aria-invalid');
+ }
+ if(bad){mood('Проверь подчёркнутые буквы. Ошибок — '+bad+'.');return}
+ if(n<total){mood(n?'Пока всё верно. Осталось заполнить '+(total-n)+' из '+total+'.':'Впиши хотя бы одну букву.');return}
+ mood('Все 12 слов верны! В посылке книга. Можно распаковывать!',true);
+}
+function inputText(f,text){
+ const from="QWERTYUIOP[]ASDFGHJKL;'ZXCVBNM,.", to="ЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ";
+ const letters=[...text.toUpperCase()].map(c=>from.includes(c)?to[from.indexOf(c)]:c).filter(c=>/[А-ЯЁ]/.test(c));
+ if(!letters.length){f.value=f.dataset.before||'';mood('Нужны русские буквы.');return}
+ editing();const pos=+f.dataset.key;const l=rows[active].sp;
+ const st=letters.length===l.length?0:l.indexOf(pos);if(st<0)return;
+ if(st!==l.indexOf(pos))f.value=f.dataset.before||'';
+ letters.slice(0,l.length-st).forEach((ch,r)=>els.get(l[st+r]).value=ch);
+ const next=l[st+letters.length];
+ if(next!=null){els.get(next).focus({preventScroll:true});els.get(next).select()}else{f.select()}
+ if(redraw()===inputs.length)grade();
+}
+for(const f of inputs){
+ const v=+f.dataset.key,lines=byCell.get(v);
+ f.addEventListener('pointerdown',()=>{aim=f;pending=document.activeElement===f?active:-1});
+ f.addEventListener('click',()=>{
+  if(aim===f&&pending===active&&lines.length>1)change(lines.find(i=>i!==active),false);
+  aim=null;pending=-1;f.select();
+ });
+ f.addEventListener('focus',()=>{if(!lines.includes(active))change(lines[0],false);f.select()});
+ f.addEventListener('beforeinput',()=>{f.dataset.before=f.value});
+ f.addEventListener('input',e=>{
+  if(e.isComposing)return;
+  if(e.inputType?.startsWith('delete')||!f.value){f.value='';editing();redraw();return}
+  inputText(f,e.data||f.value)
+ });
+ f.addEventListener('paste',e=>{
+  if(!e.clipboardData)return;e.preventDefault();f.dataset.before=f.value;inputText(f,e.clipboardData.getData('text'))
+ });
+ f.addEventListener('keydown',e=>{
+  if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+  const k=e.key;
+  if(k==='Enter'){e.preventDefault();change(active+1,true)}
+  if(k===' '){e.preventDefault();change(lines.length===2?lines.find(i=>i!==active):active,true,v)}
+  if(k==='Delete'||k==='Backspace'){
+   e.preventDefault();const line=rows[active].sp,j=line.indexOf(v);
+   const target=k==='Backspace'&&!f.value&&j>0?els.get(line[j-1]):f;
+   target.value='';target.focus({preventScroll:true});editing();redraw();return
+  }
+  if(k.startsWith('Arrow')){
+   e.preventDefault();
+   const step={ArrowLeft:-1,ArrowRight:1,ArrowDown:11,ArrowUp:-11}[k];
+   const pick=lines.find(i=>rows[i].axis===+(Math.abs(step)===11));
+   if(pick===undefined)return;const next=rows[pick].sp.includes(v+step)?v+step:v;change(pick,true,next);
+  }
+ });
+}
+clickers.forEach((el,k)=>el.addEventListener('click',()=>change(k,true)));
+q('#next').onclick=()=>change(active+1,true);q('#prev').onclick=()=>change(active-1,true);
+q('#check').onclick=grade;
+q('#clear').onclick=()=>{
+ if(!arm&&inputs.some(f=>f.value)){arm=true;q('#clear').textContent='Да, стереть';mood('Стереть все буквы? Для отмены продолжи решать.');return}
+ inputs.forEach(f=>f.value='');editing();redraw();change(0,false);mood('Сетка очищена.');
+};
+q('#print').onclick=()=>window.print();q('#paper').classList.add('printempty');
+change(0,false);redraw();</script></body></html>
