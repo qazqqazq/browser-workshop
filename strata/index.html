@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Tyrannosaur study</title><meta name="description" content="Four stills of an original stylized 3D skeleton. Inspect the head and jaw pivots at two angles.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sand:#f5debb;--paper:#f0ede7;--fog:#b8c5cc;--line:#36434a}
+body{margin:0;background:#0d191f;color:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1210px,93%);margin:0 auto;padding:26px 0 42px}
+h1,h2,p,figure{margin:0}a{color:inherit;text-underline-offset:4px}a:hover{color:var(--sand)}
+header,.badge,.language,.view,.head,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:26px;border-bottom:1px solid var(--line);padding-bottom:17px}
+.badge{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:650;color:var(--fog);gap:10px}
+.badge svg{height:25px;width:33px}
+button{color:var(--fog);font:inherit;border:0;background:transparent;cursor:pointer;font-size:15px}
+button:hover{color:white}button:focus-visible, a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.language{gap:4px}.language button{padding:9px 13px;border-radius:6px;min-width:43px;font-weight:bold;font-size:13px}.language button[aria-pressed=true]{color:#10232d;background:var(--sand)}
+.head{justify-content:flex-start;align-items:baseline;gap:21px;margin:17px 0 21px;flex-wrap:wrap}
+h1{font-family:Georgia,serif;font-size:clamp(54px,6.6vw,88px);line-height:1;letter-spacing:-.05em;font-weight:400;color:var(--sand)}
+h2{font-size:clamp(19px,2.4vw,27px);letter-spacing:-.03em;line-height:1.13;font-weight:500}
+.layout{display:grid;grid-template-columns:1.54fr 1fr;gap:28px;align-items:start}
+figure{min-width:0}.plate{display:block;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:11px;background:#142028}
+.plate img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+.plate[data-mode=detail] img{aspect-ratio:1.408/1}
+.view{padding:13px 3px;color:var(--fog);font-size:13px}.view a{white-space:nowrap}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.controls button{border:1px solid #36444a;border-radius:9px;font-size:15px;padding:12px 14px;text-align:left;min-height:51px;line-height:1.17}
+.controls button[aria-pressed=true]{color:var(--sand);border-color:#cfb58f;background:#302c25}
+.controls button::before{content:attr(data-key);padding-right:10px;color:#90a2ad;font-size:12px;letter-spacing:.07em}
+.controls button[aria-pressed=true]::before{color:#dfbd8d}
+p{color:var(--fog);margin:13px 0}
+#note{color:var(--paper);font-size:18px;line-height:1.5;margin:0 0 20px}
+dl{margin:0;font-size:15px;line-height:1.4}dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+dt{color:#b6c4ca}dd{color:var(--sand);margin:0;text-align:right;font-variant-numeric:tabular-nums}
+footer{padding-top:19px;border-top:1px solid var(--line);margin-top:27px;font-size:13px;gap:8%;align-items:flex-start}
+footer p{margin:0 0 9px}footer>div:first-child{width:63%}footer>div:last-child{flex-grow:1}footer a{color:var(--fog);display:inline-block;margin-bottom:5px}
+@media(max-width:980px){.layout{grid-template-columns:1.22fr 1fr;gap:20px}.controls button{padding:10px;font-size:14px}.controls button::before{display:none}.plate img{aspect-ratio:1.4/1}}
+@media(max-width:800px){main{width:min(94%,650px);padding-top:15px}.layout{grid-template-columns:1fr;gap:0}header{margin-bottom:20px;padding-bottom:13px}.head{gap:4px 17px;margin:0 0 19px}.plate img{aspect-ratio:16/10}.controls{margin:5px 0 19px;grid-template-columns:1fr 1fr}.controls button{text-align:center}.view{gap:12px;font-size:13px}.badge{font-size:10px}.language button{min-width:37px}.badge svg{flex-shrink:0;width:27px}footer{display:block}footer>div:first-child{width:100%}footer>div+div{margin-top:15px}}
+@media(max-width:400px){h1{font-size:52px}.badge{font-size:9px;letter-spacing:.08em}.controls button{font-size:14px}.view{align-items:flex-start}dl{font-size:14px}.plate[data-mode=detail] img{aspect-ratio:1.408/1}}
+</style></head>
+<body><main>
+<header><div class="badge"><svg viewBox="0 0 33 25" aria-hidden="true"><path stroke="#eacb9f" stroke-linecap="round" stroke-width="2.4" d="M2 9Q14 2 30 3M5 15Q17 8 30 10M10 21Q19 16 28 17"/></svg><span data-i="badge">3D collection · 01</span></div><div class="language"><button data-lang="en" aria-pressed="true" lang="en">EN</button><button data-lang="ru" aria-pressed="false" lang="ru">RU</button></div></header>
+<div class="head"><h1>Strata</h1><h2 data-i="title">A tyrannosaur in four poses</h2></div>
+<div class="layout">
+<figure>
+<a id="full" class="plate" href="standing.jpg" target="_blank" rel="noopener"><img src="standing.jpg" alt="Tyrannosaur skeleton with head rotated, viewed from the front right" id="still"></a>
+<figcaption class="view"><span id="position"></span><a id="open" href="standing.jpg" target="_blank" rel="noopener" data-i="open">Full size ↗</a></figcaption>
+</figure>
+<section>
+<div class="controls" role="group" aria-label="View">
+<button data-key="01" aria-pressed="true">Three-quarter</button><button data-key="02" aria-pressed="false">Profile</button><button data-key="03" aria-pressed="false">Jaw at 5°</button><button data-key="04" aria-pressed="false">Jaw at 21°</button>
+</div>
+<p id="note" aria-live="polite"></p>
+<dl>
+<div><dt data-i="format">Format</dt><dd>Blender 5.2 · GLB</dd></div>
+<div><dt data-i="rig">Rigid controls</dt><dd data-i="joints">Neck, head, jaw</dd></div>
+<div><dt data-i="mesh">Meshes / triangles</dt><dd>14 / 91 822</dd></div>
+<div><dt data-i="asset">GLB size</dt><dd data-i="size">5.07 MB</dd></div>
+</dl>
+</section>
+</div>
+<footer><div><p data-i="info"></p><p data-i="credit"></p></div><div><p data-i="refs">Anatomical references</p>
+<a href="https://www.fieldmuseum.org/blog/fresh-science-makeover-sue" target="_blank" rel="noopener noreferrer">Field Museum ↗</a><br>
+<a href="https://www.amnh.org/exhibitions/permanent/saurischian-dinosaurs/tyrannosaurus-rex" target="_blank" rel="noopener noreferrer">American Museum of Natural History ↗</a></div></footer>
+</main><script>
+const files=['standing','profile','quiet','details'];
+const ui={
+en:{title:'A tyrannosaur in four poses',badge:'3D collection · 01',open:'Full size ↗',format:'Format',rig:'Rigid controls',joints:'Neck, head, jaw',mesh:'Meshes / triangles',asset:'GLB size',size:'5.07 MB',info:'A stylized reconstruction built in Blender with AI assistance. All geometry and the mineral surface were generated procedurally. The images are still renders. The model has no animation clips.',credit:'The GLB was checked with the Khronos validator and reimported into Blender. Unity and AR device testing are outside this study.',refs:'Anatomical references',group:'View',names:['Three-quarter','Profile','Jaw at 5°','Jaw at 21°'],label:['Three-quarter view · Jaw at 22°','Profile · Jaw at 23°','Skull detail · Jaw at 5°','Skull detail · Jaw at 21°'],notes:['Turn the head and the mandible travels with it. Open the jaw and only the lower jaw and its teeth move. The neck has its own pivot.','The tail balances the long body. Look beneath the curved ribs for a second, finer series of bones running along the belly.','At five degrees the lower teeth sit inside the upper row. Both sets of teeth are separate meshes attached to their own jaw.','The lower jaw turns around a pivot behind the last tooth. The skull openings are part of the mesh, so you can see through them from either side.'],alt:['Tyrannosaur skeleton with the head angled toward the viewer','Side view showing a long tail, short forelimbs and large hindlimbs','Profile of a fossil skull with the jaws nearly closed','Close view of the skull, large openings and curved teeth']},
+ru:{title:'Тираннозавр в четырёх позах',badge:'3D-коллекция · 01',open:'Оригинал ↗',format:'Формат',rig:'Подвижные части',joints:'Шея, голова, челюсть',mesh:'Объекты / треугольники',asset:'Размер GLB',size:'5,07 МБ',info:'Стилизованная реконструкция в Blender. Геометрия и текстура минерала созданы программно с помощью ИИ. Показаны статичные изображения. В модели нет клипов анимации.',credit:'GLB проверен валидатором Khronos и повторно импортирован в Blender. В Unity и на устройствах дополненной реальности проверок не было.',refs:'Материалы о строении скелета',group:'Выбрать вид',names:['В три четверти','В профиль','Челюсть 5°','Челюсть 21°'],label:['В три четверти · Угол 22°','В профиль · Угол 23°','Череп · Угол 5°','Череп · Угол 21°'],notes:['При повороте головы нижняя челюсть следует за ней. При открывании рта движется только нижняя челюсть с её зубами. Шея поворачивается отдельно.','Длинный хвост уравновешивает корпус. Под изогнутыми рёбрами вдоль живота виден второй ряд более тонких костей.','При угле в пять градусов нижние зубы находятся внутри верхнего ряда. Зубы каждой челюсти собраны в отдельный объект.','Нижняя челюсть вращается вокруг точки за последним зубом. Сквозные отверстия в черепе видны с обеих сторон.'],alt:['Скелет с головой, повёрнутой к зрителю','Скелет сбоку, длинный хвост, короткие передние лапы и мощные задние ноги','Череп с почти сомкнутыми челюстями','Череп крупным планом, сквозные отверстия и загнутые зубы']}}
+let lang=location.hash==='#ru'?'ru':'en',index=0;
+const el=k=>document.getElementById(k);
+const btns=[...document.querySelectorAll('[data-key]')];
+function display(){const t=ui[lang];document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t[n.dataset.i]);
+ document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)));
+ document.querySelector('.controls').setAttribute('aria-label',t.group);
+ btns.forEach((v,i)=>{v.setAttribute('aria-pressed',String(i===index));v.textContent=t.names[i]});
+ const name=files[index]+'.jpg';el('still').src=name;el('still').alt=t.alt[index];
+ el('full').href=el('open').href=name;el('full').dataset.mode=index>1?'detail':'full';
+ el('position').textContent=t.label[index];el('note').textContent=t.notes[index];
+}
+document.querySelectorAll('[data-lang]').forEach(n=>n.onclick=()=>{lang=n.dataset.lang;display()});
+btns.forEach((n,i)=>n.onclick=()=>{index=i;display()});
+display()
+</script></body></html>

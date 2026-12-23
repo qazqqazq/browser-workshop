@@ -34,6 +34,8 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 
 - [Stretch film selector](./wrap/) prepares a local request for a price quote. Changing the wrapping method clears assumptions about pack sizes, with a separate option for a custom gauge. Sample values are based on a linked public catalogue. The form has no connection to a vendor.
 
+- [Strata](./strata/) is a bilingual viewer for four Blender stills. It illustrates the neck, cranium and mandible pivots of an original stylized skeleton. The model was checked with the Khronos glTF validator and reimported into Blender. Only rendered views are included here.
+
 ## Checks to run
 
 Run all local JavaScript checks with `node --test */*.test.cjs` using Node.js 22 or later. To check the two estimate tools in a browser, follow these steps.
