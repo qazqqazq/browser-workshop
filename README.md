@@ -18,7 +18,7 @@ Standalone, AI-assisted examples of user interface behavior. Open each folder’
 - [Graphic design studies](./studies/) includes four slides, two story layouts and a poster for fictional companies.
 
 - [Sales mix](./mix/en.html) includes a chart and a short article in English and Russian. Adjust the share of each type of enquiry to test how the total changes.
-- [Orchard and Orbit](./stationery/) demonstrates fitting short and long names on illustrated place cards and gift stationery.
+- [Orchard and Orbit](./stationery/) demonstrates fitting short and long names on illustrated place cards and gift stationery. [A bracelet insert](./stationery/links/) has space for three handwritten memories.
 - [Minimum charges](./minimum/) compares three ways of pricing the same job. The rates in each language are independent teaching examples.
 - [Berry express](./train/) is a printable railway puzzle. Try the six possible routes, then look for the only one that costs exactly ten pieces of coal.
 
