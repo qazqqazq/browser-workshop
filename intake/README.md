@@ -13,4 +13,4 @@ The example routes a batch of ten synthetic submissions into four queues. It can
 
 ## Boundaries
 
-This is a manual batch demonstration built with AI assistance. It marks candidates for human review and creates no messages, records or drafts in external systems. Request IDs are synthetic. Duplicate checks apply only within a single run. On a live project, the ingestion layer would also need persistent IDs, access controls, a retention policy and a fresh permission check before any outbound communication.
+This is a manual batch demonstration. It marks candidates for human review and creates no messages, records or drafts in external systems. Request IDs are synthetic. Duplicate checks apply only within a single run. On a live project, the ingestion layer would also need persistent IDs, access controls, a retention policy and a fresh permission check before any outbound communication.

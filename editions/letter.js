@@ -30,7 +30,7 @@ function renderLetter(ids){
  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
 ${rows}
  </table></td></tr>
- <tr><td bgcolor="#e5e1fb" style="padding:17px 20px;color:#473e60;font:14px/21px Arial,sans-serif;border-radius:0 0 16px 16px;">Учебный пример с вымышленными работами. Подготовлен с помощью ИИ. Письмо остаётся в браузере.</td></tr>
+ <tr><td bgcolor="#e5e1fb" style="padding:17px 20px;color:#473e60;font:14px/21px Arial,sans-serif;border-radius:0 0 16px 16px;">Учебный пример с вымышленными работами. Письмо остаётся в браузере.</td></tr>
 </table>
 <!--[if mso]></td></tr></table><![endif]-->
 </td></tr>

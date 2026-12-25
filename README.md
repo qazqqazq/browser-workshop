@@ -2,7 +2,7 @@
 
 [Open the interactive examples](https://qazqqazq.github.io/browser-workshop/)
 
-Standalone, AI-assisted examples of user interface behavior. Open each folder’s `index.html` in a browser, or serve this directory as a static site. The demos need no accounts, payment details, third-party scripts or backend services.
+Standalone examples of user interface behavior. Open each folder’s `index.html` in a browser, or serve this directory as a static site. The demos need no accounts, payment details, third-party scripts or backend services.
 
 - [Fence planner](https://qazqqazq.github.io/browser-workshop/fence/) changes a simple SVG preview, converts units without accumulating round-off and creates a project summary for copying.
 - [Cleaning estimate](https://qazqqazq.github.io/browser-workshop/cleaning/) calculates in integer cents, applies per-service minimums only when selected, and exposes English and Russian interfaces with a print view.

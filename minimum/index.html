@@ -141,13 +141,13 @@ const copy={
  warn:'Enter a whole number from 1 to 500 for area and from 0 to 99 for windows.',
  visit:'One minimum per visit',clean:'Minimum on cleaning only',each:'Separate minimums',difference:'Price gap',
  tip:'A quick check for the team',note:'Ask two people to quote for 40 m² with zero, one and two windows. Compare the three pairs of results. If any totals differ, specify in writing which lines count towards each minimum and when an extra starts to apply.',
- fine:'Illustrative rates in Australian dollars. No taxes or travel charges in this example. Created with Codex, an AI assistant.',print:'Print this example'},
+ fine:'Illustrative rates in Australian dollars. No taxes or travel charges in this example.',print:'Print this example'},
  ru:{tag:'Как устроена цена',title:'К чему применяют минимальную цену?',lead:'Три менеджера считают один заказ по одному прайсу. Каждый учитывает минимум на своём этапе. Измените площадь или число окон и сравните суммы для клиента.',
  job:'Параметры заказа',reset:'Сбросить',area:'Площадь, м²',windows:'Окна',arange:'От 1 до 500 м²',wrange:'От 0 до 99',list:'До применения минимума',total:'По прайсу',compare:'Три сметы',raw:'По прайсу',top:'Доплата до минимума',
  warn:'Введите целые числа. Для площади допустимо от 1 до 500, для окон от 0 до 99.',
  visit:'Минимум на весь заказ',clean:'Минимум только на уборку',each:'Минимум на каждую услугу',difference:'Разница',
  tip:'Как проверить свой прайс',note:'Попросите двух менеджеров независимо рассчитать уборку 40 м² без окон, с одним окном и с двумя. Сравните три пары ответов. Если суммы различаются, укажите в прайсе, к каким услугам относится минимум и с какого момента он действует.',
- fine:'Учебные тарифы в рублях. Налоги и проезд в расчёт не включены. Создано при помощи ИИ Codex.',print:'Распечатать пример'}
+ fine:'Учебные тарифы в рублях. Налоги и проезд в расчёт не включены.',print:'Распечатать пример'}
 };
 let locale='en';
 const money=n=>new Intl.NumberFormat(locale==='ru'?'ru-RU':'en-AU',{minimumFractionDigits:n%100?2:0,maximumFractionDigits:2}).format(n/100);

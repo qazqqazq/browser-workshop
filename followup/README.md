@@ -25,4 +25,4 @@ To run the checks with Node.js 22 or later, use `node --test check.test.cjs` fro
 - The lookups are simulated. No accounts, phone numbers, recipients or credentials are needed. Nothing is sent.
 - Repeated timers are deduplicated within each run by organization, branch, quote and reminder step. Version conflicts block release. A previous stop is retained across the two reads.
 - A real implementation needs a reliable source of current replies, bookings and permission changes. It also needs a persistent record for each step, a single atomic claim for the worker and reconciliation of uncertain provider outcomes. A change can still occur between a check and an external action. A draft decision alone cannot guarantee delivery or prevent every race.
-- This is an independent, AI-assisted illustration. It does not include a live integration with a CRM, calendar or messaging service.
+- This is an independent illustration. It does not include a live integration with a CRM, calendar or messaging service.

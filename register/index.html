@@ -74,7 +74,7 @@ table{table-layout:fixed}th:first-child{width:12%}th:nth-child(2){width:24%}th:n
 <details open><summary>Исходные строки и результат</summary><p class="muted">Порядок строк не влияет на результат. В реестре шесть записей от В-201 до В-206.</p>
 <table><thead><tr><th>№</th><th>Было</th><th>В расчёте</th><th>Проверка</th></tr></thead><tbody id="source"></tbody></table>
 </details>
-<footer><p>Иллюстрация на вымышленных номерах. Все изменения действуют до перезагрузки. Сервис работает локально, без подключения к системам перевозчика.</p><span>Пример с помощью ИИ · <a href="../" id="back">Другие работы</a></span></footer>
+<footer><p>Иллюстрация на вымышленных номерах. Все изменения действуют до перезагрузки. Сервис работает локально, без подключения к системам перевозчика.</p><span>Учебный пример · <a href="../" id="back">Другие работы</a></span></footer>
 </main>
 <script>
 'use strict';
@@ -160,7 +160,7 @@ $('save').onclick=()=>{
  const url=URL.createObjectURL(new Blob([Inventory.csv(Inventory.report(state))],{type:'text/csv;charset=utf-8'}));
  link.href=url;link.download='register-check.csv';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)
 };
-if(location.protocol==='file:')$('back').parentElement.textContent='Пример подготовлен с помощью ИИ';
+if(location.protocol==='file:')$('back').parentElement.textContent='Учебный пример';
 draw();
 
 </script>
