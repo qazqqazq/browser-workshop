@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Смета и детектив · Два проекта Alesha</title>
+  <meta name="description" content="Два собственных продукта Alesha. Посмотрите, как меняется смета на уборку, и решите загадку с четырьмя чашками.">
+  <meta property="og:title" content="Смета и детектив · Два проекта Alesha">
+  <meta property="og:description" content="От задачи до работающего интерфейса. Калькулятор для клининга и детектив за столом.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="alesha.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="cases.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#work">Перейти к проектам</a>
+<div class="frame">
+<header>
+  <a class="brand" href="#top"><img src="alesha.svg" alt="" width="31" height="31">Alesha</a>
+  <nav aria-label="Разделы"><a href="#clean-quote">Clean Quote</a><a href="#star">Пропала звезда</a></nav>
+  <a class="outside" href="https://qazqqazq.github.io/browser-workshop/" target="_blank" rel="noopener noreferrer">Все работы <span aria-hidden="true">↗</span></a>
+</header>
+<main id="work">
+  <div class="lead">
+    <h1>Смета <i>и</i> детектив</h1>
+    <p>Два собственных продукта. От первой схемы до интерфейса, который можно попробовать прямо здесь.</p>
+  </div>
+  <div class="covers">
+    <a class="cover" href="#clean-quote">
+      <div class="scene mint" aria-hidden="true">
+        <svg class="floor" viewBox="0 0 640 400" fill="none" stroke="currentColor" stroke-width="2">
+          <g transform="rotate(13 320 200)">
+            <path d="M-25 34H245V-63M-35 295H36M111 295H237V410M236 203V34M237 295H420M522 295H680M481 -21V152H689M481 152V218M481 280V472M430 -22V52H344"/>
+            <g stroke-width="10"><path d="M-25 34H245V-63M-35 295H36M111 295H237V410M237 203V34M237 295H420M522 295H680M481 -21V152H689M481 152V218M481 280V472"/></g>
+            <path d="M36 295v-75a75 75 0 0 1 75 75M481 218h62a62 62 0 0 1-62 62M237 203h75a75 75 0 0 1-75 75"/>
+            <path d="M-10 57H96V161H-30M-10 65H88V153H-16M497 148V67H626V148M508 137V79H615V137Z"/>
+            <circle cx="561" cy="106" r="15"/><path d="M10 308H178V420M14 319H167V417"/>
+          </g>
+        </svg>
+        <div class="receipt">
+          <b><img src="house.svg" alt=""> Clean Quote</b>
+          <div class="line"><span>Уборка · 60 м²</span><strong>72 $</strong></div>
+          <div class="line"><span>Два окна</span><strong>18 $</strong></div>
+          <div class="line total"><span>Итого</span><strong>90 $</strong></div>
+          <div class="barcode"></div>
+        </div>
+        <svg class="shine" viewBox="0 0 90 94" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M34 21Q37 49 67 53Q38 56 34 85Q30 56 3 53Q30 50 34 21Z" fill="currentColor"/><path d="M68 4v26m-13-13h26M77 67v13m-6.5-6.5h13"/></svg>
+      </div>
+      <div class="caption"><div><h2 lang="en">Clean Quote</h2><p>Калькулятор стоимости уборки</p></div><span class="jump" aria-hidden="true">↓</span></div>
+    </a>
+    <a class="cover" href="#star">
+      <div class="scene snow"><img src="station.svg" alt="Ночной поезд на заснеженном вокзале" width="840" height="540"></div>
+      <div class="caption"><div><h2>Пропала звезда</h2><p>Новогодний детектив за столом</p></div><span class="jump" aria-hidden="true">↓</span></div>
+    </a>
+  </div>
+
+  <article id="clean-quote" class="case" aria-labelledby="title-cq">
+    <div class="story">
+      <p class="kicker"><span>01</span> Сервис для бизнеса</p>
+      <h2 id="title-cq" lang="en">Clean Quote</h2>
+      <p class="question">Почему второе окно не меняет цену?</p>
+      <p>У уборки и мытья окон разные минимальные цены. Если показывать только итог, клиент может принять неизменную сумму за ошибку.</p>
+      <p>В смете у каждой услуги своя строка. Видно, когда действует минимум и как меняется цена. Компания настраивает тарифы в отдельном редакторе и выгружает страницу для клиента.</p>
+      <p class="role"><strong>Роль Alesha</strong> Сценарии расчёта, дизайн форм, адаптивная вёрстка и проверка формул. Две языковые версии.</p>
+      <a class="live" href="https://clean-quote-kit.quickyew1024.chatgpt.site/?lang=ru" target="_blank" rel="noopener noreferrer">Открыть сайт продукта <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="demo">
+      <div class="calc shell">
+        <div class="calcHead"><b><img src="house.svg" alt="" width="34" height="34">Clean Quote</b><button type="button" class="reset" id="clearQuote">Сбросить</button></div>
+        <div class="rangeRow line"><label for="area">Площадь</label><output id="squares" for="area">60 м²</output></div>
+        <input type="range" min="1" max="120" value="60" step="1" id="area" aria-describedby="areaInfo">
+        <div class="line ends" aria-hidden="true"><span>1 м²</span><span>120 м²</span></div>
+        <div class="line control"><span id="glassLabel">Окна</span><div class="step" role="group" aria-labelledby="glassLabel">
+          <button type="button" id="minus" aria-label="Убрать окно">−</button>
+          <output id="windows" aria-label="Количество окон">1</output>
+          <button type="button" id="plus" aria-label="Добавить окно">+</button>
+        </div></div>
+        <div class="breakdown" aria-live="polite" aria-atomic="true">
+          <div class="line"><span id="areaInfo">60 м² × 1,20 $</span><b id="floorCost">72 $</b></div>
+          <div class="line"><span id="glassInfo">1 окно · минимум</span><b id="glassCost">18 $</b></div>
+          <div class="line sum"><span>Итого</span><b id="price">90 $</b></div>
+        </div>
+      </div>
+      <p class="hint">Добавьте второе окно, затем третье. В примере окно стоит 9 $, а минимум за мытьё окон — 18 $.</p>
+      <details>
+        <summary>Логика и граничные значения</summary>
+        <div class="spec"><p>Уборка стоит 1,20 $ за м², минимум — 65 $. При 54 м² расчёт даёт 64,80 $, поэтому в смете остаётся 65 $. При 55 м² цена вырастет до 66 $.</p><p>Без окон доплаты нет. Суммы считаются в центах. В этом примере ползунок ограничен 120 м², счётчик — 12 окнами.</p></div>
+      </details>
+    </div>
+  </article>
+  <article id="star" class="case flipped" aria-labelledby="title-star">
+    <div class="story">
+      <p class="kicker"><span>02</span> Игра для компании</p>
+      <h2 id="title-star">Пропала звезда</h2>
+      <p class="question">Как дать попробовать детектив и сохранить интригу?</p>
+      <p>В полной игре ведущий читает историю с телефона, а компания обсуждает улики. Хотелось показать ход игры и оставить все шесть загадок для вечера за столом.</p>
+      <p>Так появилась отдельная сцена в вокзальном буфете. Двумя нажатиями игрок меняет чашки местами. Если решение не сошлось, игра подсказывает, какую примету проверить.</p>
+      <p class="role"><strong>Роль Alesha</strong> Сценарий, иллюстрации, игровая логика и интерфейс для телефона и компьютера.</p>
+      <a class="live" href="https://propala-zvezda.quickyew1024.chatgpt.site/" target="_blank" rel="noopener noreferrer">Открыть сайт игры <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="demo">
+      <div class="buffet shell" role="group" aria-labelledby="cupsTitle">
+        <div class="line"><h3 id="cupsTitle">Четыре чашки</h3><button class="reset" id="clearGame" type="button">Сначала</button></div>
+        <ol id="clues">
+          <li>Ёлка сразу слева от поезда.</li>
+          <li>Бубенец с краю, но не рядом с поездом.</li>
+          <li>Луна левее ёлки.</li>
+        </ol>
+        <div id="cups" aria-label="Полка с чашками" role="group"></div>
+        <p id="feedback" role="status">Выберите две чашки, чтобы поменять их местами.</p>
+        <div class="gameBtns">
+          <button id="check" type="button">Проверить</button>
+          <button id="tip" class="reset" type="button" aria-expanded="false" aria-controls="hint">Подсказка</button>
+        </div>
+        <p hidden id="hint">Считайте ёлку с поездом одной парой. Какой край остаётся для бубенца, если луна должна быть левее этой пары?</p>
+      </div>
+      <p class="hint">Все четыре чашки доступны с клавиатуры. Повторное нажатие на выбранную чашку отменяет выбор.</p>
+      <details>
+        <summary>Как проверить, что решение одно</summary>
+        <div class="spec"><p>У четырёх чашек 24 возможных порядка. Первое правило оставляет шесть, первые два вместе — три. После третьего остаётся ровно один.</p><p>При ошибке подсказка указывает на первое нарушенное правило. Остальные чашки сохраняют свои места.</p></div>
+      </details>
+    </div>
+  </article>
+  <noscript><p>Для интерактивных примеров включите JavaScript. Страницы обоих продуктов доступны по ссылкам выше.</p></noscript>
+</main>
+<footer><span>Alesha · Дизайн и разработка</span><a href="#top">Наверх ↑</a></footer>
+</div>
+</body>
+</html>
